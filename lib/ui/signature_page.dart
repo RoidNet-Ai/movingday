@@ -181,49 +181,54 @@ class SignaturePage extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 18),
-          SectionCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(s.t('legend'), style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                for (final id in states)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 18,
-                          height: 18,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: colorFor(id),
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: p.line),
-                          ),
-                          child: Text(
-                            markFor(id),
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              color: inkFor(id),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(labelFor(id), style: theme.textTheme.bodyMedium),
-                        const SizedBox(width: 8),
-                        Text(
-                          '· ${counts[id] ?? 0}',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: p.inkSoft,
-                          ),
-                        ),
-                      ],
-                    ),
+          // The key is a row of chips on the page itself, not a card of
+          // stacked rows: four short labels fit on two lines, so the whole
+          // key is readable at rest instead of being sliced by the fold. The
+          // tiles carry their letters, so the key only has to name them.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final id in states)
+                Container(
+                  padding: const EdgeInsets.fromLTRB(5, 3, 9, 3),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: p.line),
                   ),
-              ],
-            ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 16,
+                        height: 16,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colorFor(id),
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: p.line),
+                        ),
+                        child: Text(
+                          markFor(id),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w800,
+                            color: inkFor(id),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(labelFor(id), style: theme.textTheme.bodySmall),
+                      const SizedBox(width: 4),
+                      Text(
+                        '· ${counts[id] ?? 0}',
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: p.inkSoft),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
           ),
           ],
         ),
