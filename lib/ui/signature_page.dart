@@ -49,6 +49,16 @@ class SignaturePage extends StatelessWidget {
       return id;
     }
 
+    // A tile carries its state twice: in colour and in a mark that survives
+    // colour blindness and a badly lit screen. The mark is the state's own
+    // first letter, so it is correct in both languages without a second table.
+    Color inkFor(String id) => id == 'delivered' ? p.card : p.ink;
+
+    String markFor(String id) {
+      final label = labelFor(id).trim();
+      return label.isEmpty ? '?' : String.fromCharCode(label.runes.first);
+    }
+
     final fragile = boxes.where((b) => b['fragile'] == true).length;
     // One state set: the spec's own status options, in their own order. The
     // legend, the counts and the tile colours all read from this list, so the
@@ -115,27 +125,51 @@ class SignaturePage extends StatelessWidget {
                         builder: (_) => RecordEditorPage(record: boxes[i]),
                       ),
                     ),
-                    child: Container(
-                      width: 62,
-                      height: 62,
-                      decoration: BoxDecoration(
-                        color: colorFor('${boxes[i]['status'] ?? ''}'),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: p.line),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            '${i + 1}',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              color: p.ink,
+                    child: Semantics(
+                      label: '${i + 1} ${labelFor('${boxes[i]['status'] ?? ''}')}'
+                          '${boxes[i]['fragile'] == true ? ' · ${s.t('fragileCount')}' : ''}',
+                      button: true,
+                      child: Container(
+                        width: 62,
+                        height: 62,
+                        decoration: BoxDecoration(
+                          color: colorFor('${boxes[i]['status'] ?? ''}'),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: p.line),
+                        ),
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              top: 2,
+                              left: 5,
+                              child: Text(
+                                markFor('${boxes[i]['status'] ?? ''}'),
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: inkFor('${boxes[i]['status'] ?? ''}'),
+                                ),
+                              ),
                             ),
-                          ),
-                          if (boxes[i]['fragile'] == true)
-                            Icon(Icons.warning_amber_rounded,
-                                size: 12, color: p.accent),
-                        ],
+                            Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    '${i + 1}',
+                                    style:
+                                        theme.textTheme.titleMedium?.copyWith(
+                                      color: inkFor('${boxes[i]['status'] ?? ''}'),
+                                    ),
+                                  ),
+                                  if (boxes[i]['fragile'] == true)
+                                    Icon(Icons.warning_amber_rounded,
+                                        size: 12, color: p.accent),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -154,12 +188,21 @@ class SignaturePage extends StatelessWidget {
                     child: Row(
                       children: [
                         Container(
-                          width: 14,
-                          height: 14,
+                          width: 18,
+                          height: 18,
+                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: colorFor(id),
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(color: p.line),
+                          ),
+                          child: Text(
+                            markFor(id),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: inkFor(id),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
