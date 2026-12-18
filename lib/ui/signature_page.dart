@@ -76,8 +76,13 @@ class SignaturePage extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+      // The add button floats in the last strip of the screen, so the list
+      // stops above it: no card can ever run under the button, at any scroll
+      // position and whatever the legend's length.
+      body: Padding(
+        padding: const EdgeInsets.only(bottom: 92),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
           PageHeader(kicker: c.spec.name(arabic), title: s.t('boxWall')),
           const SizedBox(height: 6),
@@ -220,7 +225,8 @@ class SignaturePage extends StatelessWidget {
               ],
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
