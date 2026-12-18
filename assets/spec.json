@@ -1,0 +1,325 @@
+{
+ "id": "movingday",
+ "package": "com.roidnet.movingday",
+ "nameEn": "Moving Day: Checklist & Boxes",
+ "nameAr": "يوم الانتقال: قائمة وصناديق",
+ "taglineEn": "Every box labelled, every task dated, nothing left behind",
+ "taglineAr": "كل صندوق مسمّى وكل مهمة بتاريخ، ولا شيء يُنسى",
+ "descriptionEn": "A moving checklist with dates plus a box inventory: what is in each box, which room it belongs to, and what it is worth. Works offline, Arabic and English.",
+ "readmeEn": "Two things go wrong in every move: a task nobody wrote down, and a box nobody can identify. This app holds both. The checklist is dated by phase, the box list records what is inside each one and where it goes, and the totals tell you what the move is costing before the last van leaves.",
+ "motif": "boxes",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#F6F1E8",
+  "ink": "#1C1913",
+  "primary": "#7A4B22",
+  "accent": "#3C6E63"
+ },
+ "record": {
+  "oneEn": "Box",
+  "oneAr": "صندوق",
+  "manyEn": "Boxes",
+  "manyAr": "صناديق",
+  "titleField": "label",
+  "amountField": "value",
+  "dateField": "needed",
+  "groupField": "room",
+  "doneField": "done"
+ },
+ "fields": [
+  {
+   "id": "label",
+   "type": "text",
+   "labelEn": "Box label",
+   "labelAr": "اسم الصندوق",
+   "required": true,
+   "hintEn": "Kitchen 3, books 1",
+   "hintAr": "مطبخ 3، كتب 1"
+  },
+  {
+   "id": "room",
+   "type": "choice",
+   "labelEn": "Goes to",
+   "labelAr": "إلى غرفة",
+   "options": [
+    {
+     "id": "living",
+     "en": "Living room",
+     "ar": "الصالة"
+    },
+    {
+     "id": "bedroom",
+     "en": "Bedroom",
+     "ar": "غرفة النوم"
+    },
+    {
+     "id": "kitchen",
+     "en": "Kitchen",
+     "ar": "المطبخ"
+    },
+    {
+     "id": "bath",
+     "en": "Bathroom",
+     "ar": "الحمام"
+    },
+    {
+     "id": "office",
+     "en": "Office",
+     "ar": "المكتب"
+    },
+    {
+     "id": "storage",
+     "en": "Storage",
+     "ar": "المخزن"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "type": "choice",
+   "labelEn": "Status",
+   "labelAr": "الحالة",
+   "options": [
+    {
+     "id": "packed",
+     "en": "Packed",
+     "ar": "مغلّف"
+    },
+    {
+     "id": "loaded",
+     "en": "On the van",
+     "ar": "في الشاحنة"
+    },
+    {
+     "id": "delivered",
+     "en": "Delivered",
+     "ar": "وصل"
+    },
+    {
+     "id": "unpacked",
+     "en": "Unpacked",
+     "ar": "أُفرغ"
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "type": "money",
+   "labelEn": "Contents value",
+   "labelAr": "قيمة المحتوى"
+  },
+  {
+   "id": "needed",
+   "type": "date",
+   "labelEn": "Needed by",
+   "labelAr": "مطلوب قبل",
+   "required": true
+  },
+  {
+   "id": "fragile",
+   "type": "bool",
+   "labelEn": "Fragile",
+   "labelAr": "قابل للكسر"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "What is inside",
+   "labelAr": "ما بداخله"
+  },
+  {
+   "id": "photo",
+   "type": "photo",
+   "labelEn": "Photo of contents",
+   "labelAr": "صورة المحتوى"
+  }
+ ],
+ "tools": [
+  {
+   "id": "van",
+   "titleEn": "Van size from box count",
+   "titleAr": "حجم الشاحنة من عدد الصناديق",
+   "bodyEn": "A rough rule: a small van takes about 15 boxes, a medium 30, a large 60. Use it to compare quotes, not to replace one.",
+   "bodyAr": "قاعدة تقريبية: شاحنة صغيرة نحو 15 صندوقاً، متوسطة 30، كبيرة 60. استخدمها لمقارنة العروض لا لتحل محلها.",
+   "inputs": [
+    {
+     "id": "boxes",
+     "labelEn": "Number of boxes",
+     "labelAr": "عدد الصناديق",
+     "type": "number"
+    },
+    {
+     "id": "per",
+     "labelEn": "Boxes per van",
+     "labelAr": "صناديق لكل شاحنة",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Vans needed",
+   "resultLabelAr": "عدد الشاحنات",
+   "unit": "number",
+   "noteEn": "Furniture counts as several boxes.",
+   "noteAr": "الأثاث يُحسب عدة صناديق."
+  },
+  {
+   "id": "budget",
+   "titleEn": "Move cost so far",
+   "titleAr": "تكلفة الانتقال حتى الآن",
+   "bodyEn": "Add the quotes you have paid and the extras you bought. This is the number to compare against the budget you set.",
+   "bodyAr": "اجمع العروض التي دفعت ثمنها والإضافات التي اشتريتها. هذا الرقم تقارنه بالميزانية التي حددتها.",
+   "inputs": [
+    {
+     "id": "van",
+     "labelEn": "Van or movers",
+     "labelAr": "الشاحنة أو العمال",
+     "type": "number"
+    },
+    {
+     "id": "materials",
+     "labelEn": "Boxes and tape",
+     "labelAr": "صناديق ولاصق",
+     "type": "number"
+    },
+    {
+     "id": "other",
+     "labelEn": "Other",
+     "labelAr": "أخرى",
+     "type": "number"
+    }
+   ],
+   "formula": "sum",
+   "resultLabelEn": "Total spent",
+   "resultLabelAr": "إجمالي المصروف",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "perbox",
+   "titleEn": "Cost per box",
+   "titleAr": "تكلفة الصندوق",
+   "bodyEn": "What the move costs divided by the number of boxes. It makes two quotes comparable even when their totals differ.",
+   "bodyAr": "تكلفة الانتقال مقسومة على عدد الصناديق. تجعل عرضين قابلين للمقارنة حتى لو اختلف إجماليهما.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Move cost",
+     "labelAr": "تكلفة الانتقال",
+     "type": "number"
+    },
+    {
+     "id": "boxes",
+     "labelEn": "Boxes",
+     "labelAr": "الصناديق",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Per box",
+   "resultLabelAr": "لكل صندوق",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "Nothing forgotten, nothing lost",
+   "intro1Body": "A dated checklist by phase and a box list with what is inside each one.",
+   "intro2Title": "Know which box has the kettle",
+   "intro2Body": "Room, contents, fragile flag and a photo, so the first night does not involve opening twelve boxes.",
+   "intro3Title": "The cost, before the last van",
+   "intro3Body": "Van, materials and extras in one total, so the move does not end with a surprise.",
+   "tabSignature": "Box wall",
+   "boxWall": "Box wall",
+   "boxWallBody": "Every box as a tile in the colour of its state, and the count of each state beside it. Tap one to open it.",
+   "boxesCount": "Boxes",
+   "fragileCount": "Fragile",
+   "legend": "Legend",
+   "tabRecords": "Boxes",
+   "tabLibrary": "Guide",
+   "tabTools": "Load",
+   "tabSettings": "Setup"
+  },
+  "ar": {
+   "intro1Title": "لا شيء يُنسى ولا شيء يُفقد",
+   "intro1Body": "قائمة مؤرخة بالمراحل وقائمة صناديق بما بداخل كل واحد.",
+   "intro2Title": "اعرف أي صندوق فيه الغلاية",
+   "intro2Body": "الغرفة والمحتوى وعلامة القابل للكسر وصورة، فلا تفتح اثني عشر صندوقاً في أول ليلة.",
+   "intro3Title": "التكلفة قبل مغادرة آخر شاحنة",
+   "intro3Body": "الشاحنة والمواد والإضافات في إجمالي واحد، فلا ينتهي الانتقال بمفاجأة.",
+   "tabSignature": "جدار الصناديق",
+   "boxWall": "جدار الصناديق",
+   "boxWallBody": "كل صندوق مربّع بلون حالته، وعدد كل حالة بجانبها. اضغط لفتحه.",
+   "boxesCount": "صناديق",
+   "fragileCount": "قابل للكسر",
+   "legend": "الدليل",
+   "tabRecords": "الصناديق",
+   "tabLibrary": "دليل",
+   "tabTools": "التحميل",
+   "tabSettings": "الإعداد"
+  }
+ },
+ "nav": [
+  "signature",
+  "records",
+  "library",
+  "tools",
+  "settings"
+ ],
+ "signatureIcon": "wall",
+ "example": [
+  {
+   "label": "K-01",
+   "room": "Kitchen",
+   "status": "packed",
+   "value": 0,
+   "needed": "2026-12-20",
+   "fragile": false
+  },
+  {
+   "label": "K-02",
+   "room": "Kitchen",
+   "status": "loaded",
+   "value": 0,
+   "needed": "2026-12-20",
+   "fragile": true
+  },
+  {
+   "label": "L-01",
+   "room": "Living room",
+   "status": "delivered",
+   "value": 0,
+   "needed": "2026-12-20",
+   "fragile": false
+  },
+  {
+   "label": "B-01",
+   "room": "Bedroom",
+   "status": "unpacked",
+   "value": 0,
+   "needed": "2026-12-21",
+   "fragile": false
+  },
+  {
+   "label": "S-01",
+   "room": "Study",
+   "status": "packed",
+   "value": 0,
+   "needed": "2026-12-21",
+   "fragile": true
+  },
+  {
+   "label": "H-01",
+   "room": "Hall",
+   "status": "loaded",
+   "value": 0,
+   "needed": "2026-12-22",
+   "fragile": false
+  }
+ ]
+}

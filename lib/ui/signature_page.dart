@@ -1,0 +1,184 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../core/theme.dart';
+import '../ui/record_editor.dart';
+import '../ui/widgets.dart';
+
+/// The box wall: every box as a numbered tile in the colour of its state, so
+/// "which boxes are still on the van" is one look instead of a search.
+class SignaturePage extends StatelessWidget {
+  const SignaturePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    final arabic = c.arabic;
+
+    final boxes = c.sortedRecords;
+    final statusField = c.spec.field('status');
+    final counts = <String, int>{};
+    for (final box in boxes) {
+      final id = '${box['status'] ?? ''}';
+      counts[id] = (counts[id] ?? 0) + 1;
+    }
+
+    Color colorFor(String id) {
+      switch (id) {
+        case 'packed':
+          return p.cardDeep;
+        case 'loaded':
+          return p.accentSoft;
+        case 'delivered':
+          return p.primary;
+        case 'unpacked':
+          return p.card;
+        default:
+          return p.cardDeep;
+      }
+    }
+
+    String labelFor(String id) {
+      if (statusField == null) return id;
+      for (final option in statusField.options) {
+        if (option.id == id) return option.label(arabic);
+      }
+      return id;
+    }
+
+    final fragile = boxes.where((b) => b['fragile'] == true).length;
+    // One state set: the spec's own status options, in their own order. The
+    // legend, the counts and the tile colours all read from this list, so the
+    // wall cannot promise a colour the tiles do not show.
+    final states = statusField == null
+        ? const ['packed', 'loaded', 'delivered', 'unpacked']
+        : [for (final o in statusField.options) o.id];
+
+    return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const RecordEditorPage()),
+        ),
+        icon: const Icon(Icons.add),
+        label: Text(s.t('addRecord')),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+        children: [
+          PageHeader(kicker: c.spec.name(arabic), title: s.t('boxWall')),
+          const SizedBox(height: 6),
+          Text(s.t('boxWallBody'), style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 16),
+          SectionCard(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Figure(
+                    value: '${boxes.length}',
+                    label: s.t('boxesCount'),
+                    size: 26,
+                  ),
+                ),
+                Expanded(
+                  child: Figure(
+                    value: '$fragile',
+                    label: s.t('fragileCount'),
+                    color: p.accent,
+                    size: 26,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (boxes.isEmpty)
+            SectionCard(
+              child: EmptyState(
+                title: s.t('homeEmptyTitle'),
+                body: s.t('boxWallBody'),
+                icon: Icons.inventory_2_outlined,
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < boxes.length; i++)
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => RecordEditorPage(record: boxes[i]),
+                      ),
+                    ),
+                    child: Container(
+                      width: 62,
+                      height: 62,
+                      decoration: BoxDecoration(
+                        color: colorFor('${boxes[i]['status'] ?? ''}'),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: p.line),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${i + 1}',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: p.ink,
+                            ),
+                          ),
+                          if (boxes[i]['fragile'] == true)
+                            Icon(Icons.warning_amber_rounded,
+                                size: 12, color: p.accent),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          const SizedBox(height: 18),
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.t('legend'), style: theme.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                for (final id in states)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 14,
+                          height: 14,
+                          decoration: BoxDecoration(
+                            color: colorFor(id),
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(color: p.line),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(labelFor(id), style: theme.textTheme.bodyMedium),
+                        const SizedBox(width: 8),
+                        Text(
+                          '· ${counts[id] ?? 0}',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: p.inkSoft,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
