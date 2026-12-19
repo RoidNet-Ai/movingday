@@ -325,7 +325,7 @@
  "example": [
   {
    "label": "K-01",
-   "room": "Kitchen",
+   "room": "kitchen",
    "status": "packed",
    "value": 0,
    "needed": "2026-12-20",
@@ -333,7 +333,7 @@
   },
   {
    "label": "K-02",
-   "room": "Kitchen",
+   "room": "kitchen",
    "status": "loaded",
    "value": 0,
    "needed": "2026-12-20",
@@ -341,7 +341,7 @@
   },
   {
    "label": "L-01",
-   "room": "Living room",
+   "room": "living",
    "status": "delivered",
    "value": 0,
    "needed": "2026-12-20",
@@ -349,7 +349,7 @@
   },
   {
    "label": "B-01",
-   "room": "Bedroom",
+   "room": "bedroom",
    "status": "unpacked",
    "value": 0,
    "needed": "2026-12-21",
@@ -357,7 +357,7 @@
   },
   {
    "label": "S-01",
-   "room": "Study",
+   "room": "office",
    "status": "packed",
    "value": 0,
    "needed": "2026-12-21",
@@ -365,7 +365,7 @@
   },
   {
    "label": "H-01",
-   "room": "Hall",
+   "room": "living",
    "status": "loaded",
    "value": 0,
    "needed": "2026-12-22",
@@ -401,5 +401,115 @@
    "No address-change filing with companies; the guide lists who to tell."
   ]
  },
- "descriptionAr": "قائمة انتقال بتواريخ، وجرد صناديق يقول ما في كل صندوق وإلى أي غرفة يعود وما قيمته. يعمل دون إنترنت."
+ "descriptionAr": "قائمة انتقال بتواريخ، وجرد صناديق يقول ما في كل صندوق وإلى أي غرفة يعود وما قيمته. يعمل دون إنترنت.",
+ "exampleI18n": {
+  "en": [
+   {
+    "label": "K-01",
+    "room": "kitchen",
+    "status": "packed",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": false
+   },
+   {
+    "label": "K-02",
+    "room": "kitchen",
+    "status": "loaded",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": true
+   },
+   {
+    "label": "L-01",
+    "room": "living",
+    "status": "delivered",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": false
+   },
+   {
+    "label": "B-01",
+    "room": "bedroom",
+    "status": "unpacked",
+    "value": 0,
+    "needed": "2026-12-21",
+    "fragile": false
+   },
+   {
+    "label": "S-01",
+    "room": "office",
+    "status": "packed",
+    "value": 0,
+    "needed": "2026-12-21",
+    "fragile": true
+   },
+   {
+    "label": "H-01",
+    "room": "living",
+    "status": "loaded",
+    "value": 0,
+    "needed": "2026-12-22",
+    "fragile": false
+   }
+  ],
+  "ar": [
+   {
+    "label": "K-01",
+    "room": "kitchen",
+    "status": "packed",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": false
+   },
+   {
+    "label": "K-02",
+    "room": "kitchen",
+    "status": "loaded",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": true
+   },
+   {
+    "label": "L-01",
+    "room": "living",
+    "status": "delivered",
+    "value": 0,
+    "needed": "2026-12-20",
+    "fragile": false
+   },
+   {
+    "label": "B-01",
+    "room": "bedroom",
+    "status": "unpacked",
+    "value": 0,
+    "needed": "2026-12-21",
+    "fragile": false
+   },
+   {
+    "label": "S-01",
+    "room": "office",
+    "status": "packed",
+    "value": 0,
+    "needed": "2026-12-21",
+    "fragile": true
+   },
+   {
+    "label": "H-01",
+    "room": "living",
+    "status": "loaded",
+    "value": 0,
+    "needed": "2026-12-22",
+    "fragile": false
+   }
+  ]
+ },
+ "seedLatinOk": [
+  "K-01",
+  "K-02",
+  "L-01",
+  "B-01",
+  "S-01",
+  "H-01"
+ ]
 }
