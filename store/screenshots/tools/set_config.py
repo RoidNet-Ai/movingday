@@ -1,0 +1,111 @@
+# -*- coding: utf-8 -*-
+"""The Moving Day store set, frame by frame.
+
+Every frame is a real capture from store/captures, written by the app's own
+widget test (test/store_shots_test.dart) at the head named in captures_commit.
+Nothing here draws an app screen: a missing capture stops the build.
+
+`offset` and `bottom` are rows of the capture itself: the frame opens at
+`offset` and stops at `bottom`, cropped with PIL before the card is built.
+Both are per store and per language. Every number here was measured on this
+app's own captures, by finding the blank paper bands between blocks:
+
+  - The top cut lands in a gap between two blocks, never inside a card's top
+    border and never through a line of text.
+  - The bottom cut lands in the paper below a card's closing border, so no row,
+    border or button is sliced. The Arabic page runs taller than the English
+    one - Arabic labels wrap to more lines and the home screen's status legend
+    sits lower - so its bands sit at different rows and are measured separately.
+  - The Play canvas is shorter than the App Store one, so the same screen stops
+    at a different row: a 1177-1688 row crop fits a Play card, a 1736-2210 row
+    crop an App Store card. A crop shorter than the floor leaves a strip of
+    blank paper under the app; a crop taller than the cap pushes the phone past
+    the canvas edge and clips it sideways.
+
+The captures are seeded by the harness, not by hand: ten boxes across six
+rooms, all four statuses, three fragile, every box carrying its own value.
+"""
+
+APP = {
+    "name_en": "Moving Day",
+    "name_ar": "يوم الانتقال",
+    "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
+    "motif": "boxes",
+    "captures_dir": "store/captures",
+    "captures_commit": "31e597c",
+}
+
+# One entry per frame. capture/offset/bottom take either one value or a dict
+# keyed by store, and any of them can be a (en, ar) pair for the two languages.
+FRAMES = [
+    # The box wall: the count card, ten boxes in six rooms, three marked fragile,
+    # and the legend under them with every state counted. The frame opens below
+    # the app's own header (which prints the app name a second time) and stops in
+    # the paper under the legend, so the add button is out of the crop.
+    dict(
+        capture="home",
+        offset={"apple": (195, 210), "play": (195, 210)},
+        bottom={"apple": (2110, 2110), "play": (1855, 1870)},
+        cap_en="Ten boxes, three of them fragile, and every state counted",
+        cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
+    ),
+    # The records list scrolled to its end: the last boxes with their rooms,
+    # dates and values, the export row, and the running total by group. The
+    # unscrolled list clips its own last row inside the card, which would put a
+    # sliced row in the frame; this state ends in paper below the group card.
+    dict(
+        capture="records_b",
+        offset={"apple": (60, 130), "play": (580, 640)},
+        bottom={"apple": (2210, 2280), "play": (2240, 2300)},
+        cap_en="Every box, where it goes, and the day it is needed",
+        cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
+    ),
+    # The moving guide: the first step opened with its tasks ticked, the rest
+    # still to come. The ticks are the point of the frame.
+    dict(
+        capture="chapter",
+        offset={"apple": (0, 0), "play": (35, 295)},
+        bottom={"apple": (2150, 2150), "play": (1695, 1955)},
+        cap_en="A checklist that keeps its ticks, week by week",
+        cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
+    ),
+    # The box form filled in: label, room, status, and the note written as the
+    # box was sealed.
+    dict(
+        capture="editor",
+        offset={"apple": (0, 0), "play": (390, 390)},
+        bottom={"apple": (2150, 2150), "play": (2050, 2050)},
+        cap_en="A box written up as it is sealed, before it reaches the van",
+        cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
+    ),
+    # The load tools: how much the van holds, what the move costs to run, and
+    # the weight of each box, worked out from the boxes already listed.
+    dict(
+        capture="tools",
+        offset={"apple": (0, 0), "play": (100, 200)},
+        bottom={"apple": (2100, 2100), "play": (1760, 1860)},
+        cap_en="What the van holds, and what each box adds to the load",
+        cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
+    ),
+]
+
+SEARCH = {
+    "capture": "records_b",
+    # The phone in this graphic shows 1764 rows of the capture before its frame
+    # clips the rest, so the crop starts at a blank band that puts that clip
+    # inside the 2318-2355 band: 575 + 1764 = 2339. Cutting at a computed offset
+    # instead put the frame's edge through the last row's date.
+    "offset": 560,
+    "bottom": 2400,
+    "claim_en": "One list of every box you own",
+    "claim_ar": "قائمة واحدة بكل صندوق تملكه",
+    "phone_top": 1080,
+    "headline_size": 124,
+}
+FEATURE = {
+    "capture": "home",
+    "offset": 210,
+    "bottom": 2400,
+    "promise_en": "The boxes, the rooms they go to, and the checklist that gets you out",
+    "promise_ar": "الصناديق والغرف التي تذهب إليها وقائمة الخطوات التي تُخرجك",
+}

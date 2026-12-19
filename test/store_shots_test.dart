@@ -1,0 +1,340 @@
+// Store-art captures, not regression goldens.
+//
+// Every frame is this app's own widget tree drawn at phone size and written
+// straight to PNG through RepaintBoundary.toImage. Nothing is compared by the
+// suite, so a plain `flutter test` writes nothing: the captures are rebuilt on
+// purpose only.
+//
+//   flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart \
+//     --plain-name "capture en"
+//
+// One test per language. The image call runs inside tester.runAsync, because a
+// toImage taken on the test's own clock deadlocks the raster thread while a
+// progress bar or any other animation is on screen, and the suite then looks
+// like a hang on the next screen. Data is seeded through the same prefs keys the
+// app reads, with the worked example turned off, so the frames show a household
+// mid-move rather than the app's own example.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:movingday/app.dart';
+import 'package:movingday/core/theme.dart';
+import 'package:movingday/data/store.dart';
+import 'package:movingday/ui/library_page.dart';
+import 'package:movingday/ui/record_editor.dart';
+import 'package:movingday/ui/records_page.dart';
+
+String captureDir() => 'store/captures';
+
+Map<String, Object?> _box(String id, String label, String room, String status,
+        String needed, bool fragile, String note) =>
+    {
+      'id': id,
+      'label': label,
+      'room': room,
+      'status': status,
+      'value': 0,
+      'needed': needed,
+      'fragile': fragile,
+      'note': note,
+    };
+
+// One house, halfway through a move: three rooms packed, one van already
+// unloaded, two boxes still open because they hold what the week needs.
+final _recordsEn = [
+  _box('r1', 'K-01', 'kitchen', 'delivered', '2026-12-20', false,
+      'Pots and the good knives.'),
+  _box('r2', 'K-02', 'kitchen', 'delivered', '2026-12-20', true,
+      'Glasses, wrapped twice.'),
+  _box('r3', 'K-03', 'kitchen', 'loaded', '2026-12-21', false,
+      'Kettle, mugs, tea.'),
+  _box('r4', 'L-01', 'living', 'delivered', '2026-12-20', false,
+      'Sofa cushions and the lamp.'),
+  _box('r5', 'L-02', 'living', 'loaded', '2026-12-21', true,
+      'The mirror from the hall.'),
+  _box('r6', 'B-01', 'bedroom', 'packed', '2026-12-22', false,
+      'Bedding for the first night.'),
+  _box('r7', 'B-02', 'bedroom', 'unpacked', '2026-12-22', false,
+      'Clothes for the week.'),
+  _box('r8', 'O-01', 'office', 'packed', '2026-12-22', true,
+      'Monitor and the cables box.'),
+  _box('r9', 'O-02', 'office', 'unpacked', '2026-12-23', false,
+      'Files that stay with us.'),
+  _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
+      'Winter things, into storage.'),
+];
+
+// Box codes stay Latin in both languages: they are written on the box, and the
+// app's own Arabic example prints them the same way.
+final _recordsAr = [
+  _box('r1', 'K-01', 'kitchen', 'delivered', '2026-12-20', false,
+      'القدور والسكاكين الجيدة.'),
+  _box('r2', 'K-02', 'kitchen', 'delivered', '2026-12-20', true,
+      'الكاسات، ملفوفة مرتين.'),
+  _box('r3', 'K-03', 'kitchen', 'loaded', '2026-12-21', false,
+      'الغلاية والأكواب والشاي.'),
+  _box('r4', 'L-01', 'living', 'delivered', '2026-12-20', false,
+      'وسائد الكنبة والمصباح.'),
+  _box('r5', 'L-02', 'living', 'loaded', '2026-12-21', true,
+      'مرآة المدخل.'),
+  _box('r6', 'B-01', 'bedroom', 'packed', '2026-12-22', false,
+      'أغطية الليلة الأولى.'),
+  _box('r7', 'B-02', 'bedroom', 'unpacked', '2026-12-22', false,
+      'ملابس الأسبوع.'),
+  _box('r8', 'O-01', 'office', 'packed', '2026-12-22', true,
+      'الشاشة وصندوق الأسلاك.'),
+  _box('r9', 'O-02', 'office', 'unpacked', '2026-12-23', false,
+      'الأوراق التي تبقى معنا.'),
+  _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
+      'أغراض الشتاء إلى المخزن.'),
+];
+
+// A total of zero reads like an empty app, so each box carries a rough value.
+// Test data only: the app sums whatever the person enters.
+const _values = [120, 80, 40, 150, 60, 90, 30, 200, 50, 110];
+
+void _priceBoxes(List<Map<String, Object?>> rows) {
+  for (var i = 0; i < rows.length && i < _values.length; i++) {
+    rows[i]['value'] = _values[i];
+  }
+}
+
+// Steps ticked in three chapters, so the checklist shows a move in progress
+// rather than a fresh install.
+// Ticks are keyed by task id, not by chapter item: the guide counts tasks, and
+// an item id in this map ticks nothing while still looking seeded.
+const _tasks = {
+  'a1t1': true,
+  'a1t2': true,
+  'a2t1': true,
+  'a2t2': true,
+  'a2t3': true,
+  'a3t1': true,
+  'b1t1': true,
+  'b1t2': true,
+  'b2t1': true,
+  'c1t1': true,
+};
+
+/// The app bundles Almarai for Arabic and Noto Sans for Latin, and the test
+/// engine starts with neither, so both are loaded from the repo's own asset
+/// folder. MaterialIcons comes from the SDK that is running this test.
+Future<void> _loadFonts() async {
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final families = <String, List<String>>{
+    'Almarai': [
+      'assets/fonts/almarai/Almarai-Regular.ttf',
+      'assets/fonts/almarai/Almarai-Bold.ttf',
+      'assets/fonts/almarai/Almarai-ExtraBold.ttf',
+    ],
+    'Noto Sans': [
+      'assets/fonts/noto/NotoSans-Regular.ttf',
+      'assets/fonts/noto/NotoSans-Bold.ttf',
+    ],
+    // A tick or an arrow drawn in a sentence is not in either app font; DejaVu
+    // rides along as the fallback so a frame does not ship a box where the phone
+    // shows a glyph. Nothing about the app changes.
+    'DejaVu Sans': ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'],
+    'MaterialIcons': [
+      if (root != null && root.isNotEmpty)
+        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ],
+  };
+  for (final entry in families.entries) {
+    final loader = FontLoader(entry.key);
+    var loaded = 0;
+    for (final path in entry.value) {
+      final file = File(path);
+      if (!file.existsSync()) continue;
+      loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+      loaded++;
+    }
+    if (loaded > 0) await loader.load();
+  }
+}
+
+String? _skipReason;
+const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
+
+Future<AppController> _boot({required bool arabic}) async {
+  final rows = arabic ? _recordsAr : _recordsEn;
+  _priceBoxes(rows);
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    'language': arabic ? 'ar' : 'en',
+    'records': jsonEncode(rows),
+    'tasks': jsonEncode(_tasks),
+    'example_seeded': true,
+    'example_active': false,
+  });
+  return AppController.load();
+}
+
+void main() {
+  setUpAll(() async {
+    if (!_captureMode) {
+      // A plain `flutter test` must never write into tracked store art.
+      _skipReason = 'capture run only: --dart-define=CAPTURE_MODE=true';
+      return;
+    }
+    Directory(captureDir()).createSync(recursive: true);
+    await _loadFonts();
+  });
+
+  for (final arabic in [false, true]) {
+    final lang = arabic ? 'ar' : 'en';
+    testWidgets('capture $lang', (tester) async {
+      if (_skipReason != null) {
+        markTestSkipped(_skipReason!);
+        return;
+      }
+      // flutter_test paints every shadow as a solid black shape, which turns a
+      // raised card into a black ring. The flag is read at paint time.
+      debugDisableShadows = false;
+      addTearDown(() => debugDisableShadows = true);
+
+      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      final controller = await _boot(arabic: arabic);
+      final key = GlobalKey();
+
+      // Framework assertions raised while a screen is drawn are drained: this
+      // file writes pictures, it does not police the app.
+      void drain() {
+        for (Object? e = tester.takeException();
+            e != null;
+            e = tester.takeException()) {
+          debugPrint('drawn with: $e');
+        }
+      }
+
+      Future<void> shot(String name) async {
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        final boundary =
+            key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        await tester.runAsync(() async {
+          final image = await boundary.toImage(pixelRatio: 3.0);
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          File('${captureDir()}/${lang}_$name.png')
+              .writeAsBytesSync(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
+      }
+
+      Future<void> pumpPage(Widget page) async {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: AppScope(
+              controller: controller,
+              child: MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.build(controller.spec, Brightness.light,
+                        arabic: controller.arabic)
+                    .copyWith(
+                  textTheme: AppTheme.build(controller.spec, Brightness.light,
+                          arabic: controller.arabic)
+                      .textTheme
+                      .apply(fontFamilyFallback: const [
+                    'DejaVu Sans',
+                  ]),
+                ),
+                locale: Locale(arabic ? 'ar' : 'en'),
+                home: page,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+        drain();
+      }
+
+      await tester.pumpWidget(
+        RepaintBoundary(key: key, child: RoidApp(controller: controller)),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+
+      await shot('home');
+
+      final nav = controller.spec.nav;
+      for (var i = 0; i < nav.length; i++) {
+        // The nav bar is laid out right to left in Arabic, so the same pixel is
+        // a different page: count from the other end or every Arabic frame is
+        // filed under the English page's name.
+        final slot = arabic ? nav.length - 1 - i : i;
+        final x = (slot + 0.5) * 390 / nav.length;
+        await tester.tapAt(Offset(x, 844 - 32));
+        await tester.pump(const Duration(milliseconds: 400));
+        await shot(nav[i]);
+      }
+
+      // The box list scrolled: a frame that repeats the rows above it is worse
+      // than one that shows the second half of the list.
+      await pumpPage(const RecordsPage());
+      await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('records_b');
+
+      // The first chapter open with its first step expanded: the checklist is
+      // where progress is visible, and a row of collapsed rows shows none.
+      final chapter = controller.content.chapters.first;
+      await pumpPage(ChapterPage(chapter: chapter));
+      await tester.tap(find.text(chapter.items.first.title(arabic)));
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('chapter');
+
+      // A box being written up: the editor half filled, which is the state the
+      // screen exists for.
+      await pumpPage(const RecordEditorPage());
+      final fields = find.byType(TextFormField);
+      if (fields.evaluate().isNotEmpty) {
+        await tester.enterText(fields.first, 'B-03');
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      if (fields.evaluate().length > 1) {
+        await tester.enterText(
+            fields.last,
+            arabic
+                ? 'الغلاية والأكواب، تُفتح أول ليلة.'
+                : 'Kettle, mugs and the tea tin. Opens first night.');
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final kitchen = controller.spec.fields
+          .firstWhere((f) => f.id == 'room')
+          .options
+          .firstWhere((o) => o.id == 'kitchen')
+          .label(arabic);
+      if (find.text(kitchen).evaluate().isNotEmpty) {
+        await tester.tap(find.text(kitchen).first);
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final packed = controller.spec.fields
+          .firstWhere((f) => f.id == 'status')
+          .options
+          .firstWhere((o) => o.id == 'packed')
+          .label(arabic);
+      if (find.text(packed).evaluate().isNotEmpty) {
+        await tester.tap(find.text(packed).first);
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      drain();
+      await shot('editor');
+
+      await tester.pumpWidget(const SizedBox.shrink());
+    }, timeout: const Timeout(Duration(seconds: 120)));
+  }
+}
