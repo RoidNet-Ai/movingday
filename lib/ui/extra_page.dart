@@ -48,8 +48,19 @@ class ExtraPage extends StatelessWidget {
       }
     }
 
+    int byDate(Map<String, dynamic> a, Map<String, dynamic> b) {
+      final da = parseDate(a[dateField]) ?? DateTime(9999);
+      final db = parseDate(b[dateField]) ?? DateTime(9999);
+      return da.compareTo(db);
+    }
+
     Widget bucket(String title, List<Map<String, dynamic>> rows) {
       if (rows.isEmpty) return const SizedBox.shrink();
+      final sorted = [...rows]..sort(byDate);
+      // Whole rows only: a bucket shows at most five, and the rest are named
+      // rather than sliced by the edge of the card.
+      final shown = sorted.take(5).toList();
+      final hidden = sorted.length - shown.length;
       return Padding(
         padding: const EdgeInsets.only(bottom: 16),
         child: SectionCard(
@@ -65,14 +76,43 @@ class ExtraPage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              for (final r in rows)
-                FactRow(
-                  label: '${r[c.spec.record.titleField] ?? ''}',
-                  value: _dateLine(c, r, dateField),
+              for (final r in shown)
+                InkWell(
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => RecordEditorPage(record: r),
                     ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 9),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${r[c.spec.record.titleField] ?? ''}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          _dateLine(c, r, dateField),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: p.inkSoft),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (hidden > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    s.t('tlMore', {'n': '$hidden'}),
+                    style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
                   ),
                 ),
             ],
@@ -161,7 +201,7 @@ String _dateLine(
   final parts = <String>[];
   if (date != null) parts.add(formatDate(date, c.arabic));
   if (room.isNotEmpty) parts.add(_optionLabel(c, c.spec.record.groupField, room));
-  if (status.isNotEmpty) {
+  if (status.isNotEmpty && status != 'delivered') {
     parts.add(_optionLabel(c, 'status', status));
   }
   return parts.join(' · ');

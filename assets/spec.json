@@ -254,7 +254,8 @@
    "tlEmpty": "Add a box with the day you need it and the timeline builds itself.",
    "tlOpen": "Open the timeline",
    "tlOpenBody": "What is due this week, what is late, and what can wait.",
-   "tlTab": "Timeline"
+   "tlTab": "Timeline",
+   "tlMore": "and {n} more"
   },
   "ar": {
    "intro1Title": "لا شيء يُنسى ولا شيء يُفقد",
@@ -283,7 +284,8 @@
    "tlEmpty": "أضف صندوقاً بتاريخ الحاجة إليه فيُبنى الخط الزمني نفسه.",
    "tlOpen": "افتح الخط الزمني",
    "tlOpenBody": "ما هو مطلوب هذا الأسبوع، وما تأخر، وما يمكن أن ينتظر.",
-   "tlTab": "الخط الزمني"
+   "tlTab": "الخط الزمني",
+   "tlMore": "و{n} أخرى"
   }
  },
  "nav": [
