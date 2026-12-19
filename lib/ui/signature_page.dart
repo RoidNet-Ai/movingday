@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/l10n.dart';
+import '../data/store.dart';
 import '../core/theme.dart';
 import '../ui/extra_page.dart';
 import '../ui/record_editor.dart';
@@ -99,6 +103,8 @@ class SignaturePage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(s.t('boxWallBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
+          _MoveDateCard(boxCount: boxes.length),
+
           SectionCard(
             child: Row(
               children: [
@@ -243,6 +249,103 @@ class SignaturePage extends StatelessWidget {
           ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The date the move happens, and the days left to it. It is deliberately not
+/// stored on a box: a move that slips is the normal case, and re-dating the
+/// plan must not touch what has already been packed.
+class _MoveDateCard extends StatefulWidget {
+  const _MoveDateCard({required this.boxCount});
+
+  final int boxCount;
+
+  @override
+  State<_MoveDateCard> createState() => _MoveDateCardState();
+}
+
+class _MoveDateCardState extends State<_MoveDateCard> {
+  static const _key = 'movedate';
+  DateTime? _date;
+  var _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((prefs) {
+      if (!mounted) return;
+      final raw = prefs.getString(_key);
+      setState(() {
+        _date = raw == null ? null : DateTime.tryParse(raw);
+        _loaded = true;
+      });
+    });
+  }
+
+  Future<void> _pick() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date ?? now.add(const Duration(days: 30)),
+      firstDate: DateTime(now.year - 1),
+      lastDate: DateTime(now.year + 5),
+    );
+    if (picked == null) return;
+    setState(() => _date = picked);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_key, picked.toIso8601String());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    final date = _date;
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(s.t('moveDate'), style: theme.textTheme.labelLarge),
+              ),
+              TextButton(
+                onPressed: _loaded ? _pick : null,
+                child: Text(s.t(date == null ? 'setDate' : 'changeDate')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          if (date == null)
+            Text(
+              s.t('dateKeepsBoxes'),
+              style: theme.textTheme.bodySmall,
+            )
+          else ...[
+            // Stacked rather than side by side: a full Arabic date and a
+            // countdown in one row ellipsize the date, and a truncated date is
+            // worse than no date.
+            Figure(
+              value: formatDate(date, c.arabic),
+              label: s.t('moveDate'),
+              size: 22,
+            ),
+            const SizedBox(height: 6),
+            Figure(
+              value: dueStateLabel(s, date, DateTime.now()),
+              label: '${widget.boxCount} ${c.spec.record.many(c.arabic)}',
+              size: 22,
+              color: p.accent,
+            ),
+            const SizedBox(height: 6),
+            Text(s.t('dateKeepsBoxes'), style: theme.textTheme.bodySmall),
+          ],
+        ],
       ),
     );
   }
