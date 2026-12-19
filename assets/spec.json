@@ -243,7 +243,18 @@
    "tabRecords": "Boxes",
    "tabLibrary": "Guide",
    "tabTools": "Load",
-   "tabSettings": "Setup"
+   "tabSettings": "Setup",
+   "tlTitle": "Moving timeline",
+   "tlBody": "Every box against the day it is needed, so the next thing to do sits at the top.",
+   "tlOverdue": "Overdue",
+   "tlThisWeek": "Needed this week",
+   "tlLater": "Later",
+   "tlNoDate": "No date yet",
+   "tlDelivered": "Delivered",
+   "tlEmpty": "Add a box with the day you need it and the timeline builds itself.",
+   "tlOpen": "Open the timeline",
+   "tlOpenBody": "What is due this week, what is late, and what can wait.",
+   "tlTab": "Timeline"
   },
   "ar": {
    "intro1Title": "لا شيء يُنسى ولا شيء يُفقد",
@@ -261,7 +272,18 @@
    "tabRecords": "الصناديق",
    "tabLibrary": "دليل",
    "tabTools": "التحميل",
-   "tabSettings": "الإعداد"
+   "tabSettings": "الإعداد",
+   "tlTitle": "خط زمني للانتقال",
+   "tlBody": "كل صندوق مقابل اليوم الذي تحتاجه فيه، فيكون ما عليك فعله تالياً في الأعلى.",
+   "tlOverdue": "متأخر",
+   "tlThisWeek": "مطلوب هذا الأسبوع",
+   "tlLater": "لاحقاً",
+   "tlNoDate": "بلا تاريخ بعد",
+   "tlDelivered": "وصل",
+   "tlEmpty": "أضف صندوقاً بتاريخ الحاجة إليه فيُبنى الخط الزمني نفسه.",
+   "tlOpen": "افتح الخط الزمني",
+   "tlOpenBody": "ما هو مطلوب هذا الأسبوع، وما تأخر، وما يمكن أن ينتظر.",
+   "tlTab": "الخط الزمني"
   }
  },
  "nav": [

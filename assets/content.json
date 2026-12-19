@@ -111,6 +111,63 @@
        "ar": "غيّر عنوان البنك"
       }
      ]
+    },
+    {
+     "id": "p4",
+     "titleEn": "Count backwards from the van",
+     "titleAr": "اعدد بالعكس من يوم الشاحنة",
+     "bodyEn": "Start at the moving date and work backwards: the day before is cleaning and keys, three days before is the kitchen, a week before is anything you will not use again. A calendar with four dates beats a list of forty jobs.",
+     "bodyAr": "ابدأ من يوم الانتقال وارجع للخلف: اليوم السابق للتنظيف والمفاتيح، وقبله بثلاثة أيام للمطبخ، وقبله بأسبوع لكل ما لن تستخدمه مرة أخرى. تقويم فيه أربعة تواريخ أفضل من قائمة بأربعين مهمة.",
+     "tasks": [
+      {
+       "id": "p4t1",
+       "en": "Pick the four key dates",
+       "ar": "حدّد التواريخ الأربعة المهمة"
+      },
+      {
+       "id": "p4t2",
+       "en": "Put them in the timeline",
+       "ar": "ضعها في الخط الزمني"
+      }
+     ]
+    },
+    {
+     "id": "p5",
+     "titleEn": "Pack one room at a time, to the end",
+     "titleAr": "احزم غرفة كاملة حتى النهاية",
+     "bodyEn": "Half-packed rooms are how things get lost: a charger in the kitchen box, the remote in a coat pocket. Finish a room, label its boxes with the room and a number, and only then start the next. The wall shows you which rooms are done.",
+     "bodyAr": "الغرف نصف المحزومة هي سبب ضياع الأشياء: شاحن في صندوق المطبخ، وجهاز تحكم في جيب معطف. أنهِ غرفة، وعلّم صناديقها بالغرفة ورقم، ثم ابدأ التالية. ويعرض لك الجدار أي الغرف انتهت.",
+     "tasks": [
+      {
+       "id": "p5t1",
+       "en": "Finish one room before starting the next",
+       "ar": "أنهِ غرفة قبل بدء التالية"
+      },
+      {
+       "id": "p5t2",
+       "en": "Label each box with room and number",
+       "ar": "علّم كل صندوق بالغرفة والرقم"
+      }
+     ]
+    },
+    {
+     "id": "p6",
+     "titleEn": "Book the van for the real size",
+     "titleAr": "احجز الشاحنة بالحجم الحقيقي",
+     "bodyEn": "The box count on the wall is a better estimate than a feeling. Count boxes, add a fifth for the furniture and the awkward things, and book that size. Upgrading on the morning costs more than booking right the first time.",
+     "bodyAr": "عدد الصناديق على الجدار تقدير أفضل من الإحساس. اعدد الصناديق، وأضف خمساً للأثاث والأشياء الصعبة، واحجز ذلك الحجم. الترقية في الصباح تكلف أكثر من الحجز الصحيح من البداية.",
+     "tasks": [
+      {
+       "id": "p6t1",
+       "en": "Count the boxes on the wall",
+       "ar": "اعدد الصناديق على الجدار"
+      },
+      {
+       "id": "p6t2",
+       "en": "Book the size with the extra fifth",
+       "ar": "احجز الحجم مع الخمس الإضافي"
+      }
+     ]
     }
    ]
   },
@@ -895,6 +952,129 @@
        "id": "ad-8-1",
        "en": "Set up redirection",
        "ar": "فعّل إعادة التوجيه"
+      }
+     ]
+    },
+    {
+     "id": "ad4",
+     "titleEn": "Change the addresses that charge you",
+     "titleAr": "غيّر العناوين التي تحاسبك",
+     "bodyEn": "Banks, insurers, the tax office and the doctor charge a fee or lose your post when they hold the wrong address; the gym and the streaming account only need a card. Do the first four in the first week, the rest whenever, and tick them off here so you can see what is left.",
+     "bodyAr": "البنوك والمؤمِّنون ومكتب الضرائب والطبيب يتقاضون رسماً أو يفقدون بريدك حين يكون عنوانهم خاطئاً؛ أما النادي وحساب المشاهدة فيحتاجان البطاقة فقط. أنهِ الأربعة الأولى في الأسبوع الأول، والباقي متى شئت، وعلّمها هنا لترى ما بقي.",
+     "tasks": [
+      {
+       "id": "ad4t1",
+       "en": "Change bank and insurer first",
+       "ar": "غيّر البنك والمؤمِّن أولاً"
+      },
+      {
+       "id": "ad4t2",
+       "en": "Tick each one off here",
+       "ar": "علّم كل واحد هنا"
+      }
+     ]
+    },
+    {
+     "id": "ad5",
+     "titleEn": "Leave a forwarding note for the next tenant",
+     "titleAr": "اترك ملاحظة تحويل للقادم",
+     "bodyEn": "The next tenant will get your post for a month. A single note in the meter cupboard - who to contact, where the stopcock is, when the bins go out - saves them a bad first week and saves you a phone call from a stranger.",
+     "bodyAr": "المستأجر التالي سيستلم بريدك شهراً. ملاحظة واحدة في خزانة العدادات - بمن يتصل، وأين محبس الماء، ومتى تُخرج القمامة - توفّر عليه أسبوعاً سيئاً وتوفّر عليك مكالمة من غريب.",
+     "tasks": [
+      {
+       "id": "ad5t1",
+       "en": "Write the note",
+       "ar": "اكتب الملاحظة"
+      },
+      {
+       "id": "ad5t2",
+       "en": "Leave it where it is found",
+       "ar": "اتركها حيث تُوجد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schedule",
+   "titleEn": "The week the boxes move",
+   "titleAr": "الأسبوع الذي تتحرك فيه الصناديق",
+   "subtitleEn": "A dated order that survives a late van, a lost key or a rainy morning.",
+   "subtitleAr": "ترتيب بالتواريخ يصمد أمام تأخر الشاحنة أو ضياع مفتاح أو صباح ممطر.",
+   "items": [
+    {
+     "id": "w1",
+     "titleEn": "Date every box, not just the day",
+     "titleAr": "ضع تاريخاً لكل صندوق لا يوماً واحداً",
+     "bodyEn": "One moving date makes everything urgent on the same morning. Give each box the day it is actually needed: the kitchen on the last day, the winter coats last, the kettle first. The timeline then tells you what to carry and what can wait for the second trip.",
+     "bodyAr": "تاريخ انتقال واحد يجعل كل شيء عاجلاً في الصباح نفسه. أعطِ كل صندوق اليوم الذي يحتاجه فيه فعلاً: المطبخ في اليوم الأخير، والمعاطف الشتوية في الآخر، والغلاية أولاً. حينها يخبرك الخط الزمني بما تحمله الآن وما ينتظر الرحلة الثانية.",
+     "tasks": [
+      {
+       "id": "w1t1",
+       "en": "Give every box a needed date",
+       "ar": "أعطِ كل صندوق تاريخ حاجة"
+      },
+      {
+       "id": "w1t2",
+       "en": "Mark the first-night box",
+       "ar": "علّم صندوق الليلة الأولى"
+      }
+     ]
+    },
+    {
+     "id": "w2",
+     "titleEn": "The first-night box is not a box",
+     "titleAr": "صندوق الليلة الأولى ليس صندوقاً",
+     "bodyEn": "It is the one thing that must not go on the van last: sheets, towels, chargers, medication, a change of clothes, the kettle, two cups, toilet paper and the tool that reassembles the bed. Label it, keep it with you, and do not let a helper load it.",
+     "bodyAr": "هو الشيء الوحيد الذي يجب ألا يُحمَّل أخيراً: ملاءات ومناشف وشواحن ودواء وملابس تغيير وغلاية وكوبان وورق تواليت والأداة التي تعيد تركيب السرير. علّمه واحفظه معك ولا تدع مساعداً يحمّله.",
+     "tasks": [
+      {
+       "id": "w2t1",
+       "en": "Pack the first-night box",
+       "ar": "جهّز صندوق الليلة الأولى"
+      },
+      {
+       "id": "w2t2",
+       "en": "Keep it out of the van",
+       "ar": "أبقه خارج الشاحنة"
+      }
+     ]
+    },
+    {
+     "id": "w3",
+     "titleEn": "Two days before, walk the flat",
+     "titleAr": "قبل يومين، امشِ في الشقة",
+     "bodyEn": "Walk every room with the timeline open and ask one question per box: is this the day it leaves? Anything undated is a decision you have not made yet, and undated boxes are what turn a move into three trips and a late-night shop.",
+     "bodyAr": "امشِ في كل غرفة والخط الزمني مفتوح واسأل عن كل صندوق سؤالاً واحداً: هل هذا يوم خروجه؟ وكل ما بلا تاريخ قرار لم تتخذه بعد، والصناديق بلا تاريخ هي ما يحوّل الانتقال إلى ثلاث رحلات وتسوق في الليل.",
+     "tasks": [
+      {
+       "id": "w3t1",
+       "en": "Walk each room with the timeline",
+       "ar": "امشِ في كل غرفة مع الخط الزمني"
+      },
+      {
+       "id": "w3t2",
+       "en": "Date every undated box",
+       "ar": "ضع تاريخاً لكل صندوق بلا تاريخ"
+      }
+     ]
+    },
+    {
+     "id": "w4",
+     "titleEn": "Keep one list of what is late",
+     "titleAr": "احتفظ بقائمة واحدة لما تأخر",
+     "bodyEn": "Something always slips. The overdue list is that something, in one place: a box that missed its day, a key not returned, a meter not read. Clear it in the evening of the move, not the week after, while the van's number is still in your phone.",
+     "bodyAr": "ثمة ما يتأخر دائماً. قائمة المتأخر هي ذلك الشيء في مكان واحد: صندوق فات يومه، أو مفتاح لم يُعد، أو عداد لم يُقرأ. أنهاها في مساء الانتقال لا في الأسبوع التالي، ورقم الشاحنة ما زال في هاتفك.",
+     "tasks": [
+      {
+       "id": "w4t1",
+       "en": "Check the overdue list on moving day",
+       "ar": "راجع قائمة المتأخر يوم الانتقال"
+      },
+      {
+       "id": "w4t2",
+       "en": "Close it before the week ends",
+       "ar": "أغلقها قبل نهاية الأسبوع"
       }
      ]
     }

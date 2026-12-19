@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/theme.dart';
+import '../ui/extra_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
 
@@ -84,7 +85,17 @@ class SignaturePage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
-          PageHeader(kicker: c.spec.name(arabic), title: s.t('boxWall')),
+          PageHeader(
+            kicker: c.spec.name(arabic),
+            title: s.t('boxWall'),
+            trailing: TextButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ExtraPage()),
+              ),
+              icon: const Icon(Icons.event_note_outlined, size: 18),
+              label: Text(s.t('tlTab')),
+            ),
+          ),
           const SizedBox(height: 6),
           Text(s.t('boxWallBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
