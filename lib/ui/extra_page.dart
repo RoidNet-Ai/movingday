@@ -201,7 +201,7 @@ String _dateLine(
   final parts = <String>[];
   if (date != null) parts.add(formatDate(date, c.arabic));
   if (room.isNotEmpty) parts.add(_optionLabel(c, c.spec.record.groupField, room));
-  if (status.isNotEmpty && status != 'delivered') {
+  if (status.isNotEmpty) {
     parts.add(_optionLabel(c, 'status', status));
   }
   return parts.join(' · ');
