@@ -40,6 +40,23 @@ while the edge is in the middle of the line, so the frame ends through a line of
 text and the capture looks sliced. The ink-both-sides test catches it; a
 blank-row test does not.
 
+### Inner edges
+
+The test is not only for the outer edge of a frame. Any edge the picture itself
+draws is an edge: the top and bottom of a card that holds a scrolling list, the
+edge of a table, the row where a graphic's phone opens. The graphic's crop rows
+are edges in exactly the same sense, so they are measured with the same rule
+before the graphic is called done.
+
+This is not theoretical. The search graphic's phone opens at the crop's first
+row, and the same crop offset was used for both languages. In English that row
+sat in a gap between two rows; in Arabic the rows sit at different heights and
+the row landed inside one, so the card's top edge cut a row in half - the amount
+and the date of the row above K-01 were visible with their tops missing - while
+both outer edges passed. The ink test on that inner edge (ink 0 rows above and
+0 below) is what names it. Arabic now opens at 640, where the nearest ink is 9
+rows above and 66 below, and the first whole row is K-01 in both languages.
+
 ## Canvas geometry
 
 App Store, 1290x2796, `phone_scale` 2.9242, phone 1158 px wide, phone top 660:

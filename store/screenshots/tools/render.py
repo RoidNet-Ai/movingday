@@ -105,6 +105,13 @@ def frame(shot_cfg, lang, out, profile="apple"):
     return shot(html, out, size)
 
 
+def pick_lang(value, lang):
+    """One value per language, for the graphics: a plain value or an (en, ar) pair."""
+    if isinstance(value, (tuple, list)):
+        return value[0] if lang == "en" else value[1]
+    return value
+
+
 def cropped(src, offset, bottom, tag):
     """The same window a frame gets, for the two graphics."""
     if not offset and not bottom:
@@ -118,7 +125,8 @@ def cropped(src, offset, bottom, tag):
 
 def graphics(lang, out_dir):
     src = cropped(capture_path(cfg.FEATURE["capture"], lang),
-                  cfg.FEATURE.get("offset"), cfg.FEATURE.get("bottom"), "feature_" + lang)
+                  pick_lang(cfg.FEATURE.get("offset"), lang),
+                  pick_lang(cfg.FEATURE.get("bottom"), lang), "feature_" + lang)
     p = pal()
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
@@ -166,7 +174,8 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
 
     claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
     src = cropped(capture_path(cfg.SEARCH["capture"], lang),
-                  cfg.SEARCH.get("offset"), cfg.SEARCH.get("bottom"), "search_" + lang)
+                  pick_lang(cfg.SEARCH.get("offset"), lang),
+                  pick_lang(cfg.SEARCH.get("bottom"), lang), "search_" + lang)
     inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
     html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
                                phone_top=cfg.SEARCH["phone_top"],

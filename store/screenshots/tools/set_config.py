@@ -91,11 +91,12 @@ FRAMES = [
 
 SEARCH = {
     "capture": "records_b",
-    # The phone in this graphic shows 1764 rows of the capture before its frame
-    # clips the rest, so the crop starts at a blank band that puts that clip
-    # inside the 2318-2355 band: 575 + 1764 = 2339. Cutting at a computed offset
-    # instead put the frame's edge through the last row's date.
-    "offset": 560,
+    # The graphic's phone opens at the crop's first row, so that row is an edge
+    # like any other and gets the same test: the card's top must land in the gap
+    # between two rows, in each language. 560 sits in an English gap; Arabic rows
+    # sit at different heights and 560 lands inside one, cutting the row above
+    # K-01 in half, so Arabic opens at 640.
+    "offset": (560, 640),
     "bottom": 2300,
     "claim_en": "One list of every box you own",
     "claim_ar": "قائمة واحدة بكل صندوق تملكه",
