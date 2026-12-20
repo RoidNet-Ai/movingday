@@ -142,11 +142,6 @@ Future<void> _loadFonts() async {
     // rides along as the fallback so a frame does not ship a box where the phone
     // shows a glyph. Nothing about the app changes.
     'DejaVu Sans': ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'],
-    'MaterialIcons': [
-      if (root != null && root.isNotEmpty)
-        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-    ],
   };
   for (final entry in families.entries) {
     final loader = FontLoader(entry.key);
@@ -159,6 +154,19 @@ Future<void> _loadFonts() async {
     }
     if (loaded > 0) await loader.load();
   }
+  // MaterialIcons comes from the SDK that is running this test, and it is not
+  // optional. A frame drawn without it shows an empty box wherever the app shows
+  // an icon, and the render still passes, so a capture that quietly ships boxes
+  // looks exactly like one that worked. A missing font is an error, not a skip.
+  final icons = root == null || root.isEmpty
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons == null || !icons.existsSync()) {
+    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
+  }
+  final iconLoader = FontLoader('MaterialIcons')
+    ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+  await iconLoader.load();
 }
 
 String? _skipReason;
