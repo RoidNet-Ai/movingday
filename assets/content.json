@@ -10,9 +10,9 @@
     {
      "id": "a1",
      "titleEn": "Fix the date and work backwards",
-     "titleAr": "حدد التاريخ وارجع للخلف",
+     "titleAr": "حدد التاريخ ثم احسب رجوعاً منه",
      "bodyEn": "Every task in a move hangs off one date. Once it is fixed, the checklist order stops being a guess: notice, packing, utilities, cleaning, keys.",
-     "bodyAr": "كل مهمة في الانتقال معلقة بتاريخ واحد. حين يثبت يتوقف ترتيب القائمة عن التخمين: الإشعار، التغليف، الخدمات، التنظيف، المفاتيح.",
+     "bodyAr": "كل مهمة في الانتقال معلّقة بتاريخ واحد. وحين يثبت هذا التاريخ يكفّ ترتيب القائمة عن أن يكون تخميناً: الإشعار، التغليف، الخدمات، التنظيف، المفاتيح.",
      "tasks": [
       {
        "id": "a1t1",
@@ -31,7 +31,7 @@
      "titleEn": "Give notice the way the lease says",
      "titleAr": "قدّم الإشعار كما ينص العقد",
      "bodyEn": "Notice periods are usually counted in whole months and often must arrive before a specific day. A late notice can cost a month's rent.",
-     "bodyAr": "مدد الإشعار تُحسب عادة بأشهر كاملة وغالباً يجب أن تصل قبل يوم محدد. الإشعار المتأخر قد يكلف إيجار شهر.",
+     "bodyAr": "مدد الإشعار تُحسب عادة بأشهر كاملة وغالباً يجب أن تصل قبل يوم محدد. الإشعار المتأخر قد يكلفك إيجار شهر.",
      "tasks": [
       {
        "id": "a2t1",
@@ -53,9 +53,9 @@
     {
      "id": "a3",
      "titleEn": "Book the van before the month fills",
-     "titleAr": "احجز الشاحنة قبل امتلاء الشهر",
+     "titleAr": "احجز الشاحنة قبل أن تمتلئ مواعيد الشهر",
      "bodyEn": "The end of the month is when everyone moves and the price doubles. Booking three weeks ahead is usually the difference between two quotes.",
-     "bodyAr": "نهاية الشهر وقت انتقال الجميع وتتضاعف الأسعار. الحجز قبل ثلاثة أسابيع هو غالباً الفرق بين عرضين.",
+     "bodyAr": "نهاية الشهر وقت انتقال الجميع، وفيها تتضاعف الأسعار. الحجز قبل ثلاثة أسابيع هو عادةً ما يفرق بين عرض وعرض.",
      "tasks": [
       {
        "id": "a3t1",
@@ -93,7 +93,7 @@
      "titleEn": "Move the utilities and the address",
      "titleAr": "انقل الخدمات والعنوان",
      "bodyEn": "Electricity, water, internet, the bank, the doctor. Each one has its own notice period, and the internet is usually the slowest.",
-     "bodyAr": "الكهرباء والماء والإنترنت والبنك والطبيب. لكل واحد مهلة إشعار، والإنترنت عادةً الأبطأ.",
+     "bodyAr": "الكهرباء والماء والإنترنت والبنك والطبيب. لكل واحد منها مهلة إشعار، والإنترنت عادةً الأبطأ.",
      "tasks": [
       {
        "id": "a5t1",
@@ -117,7 +117,7 @@
      "titleEn": "Count backwards from the van",
      "titleAr": "عُدّ تنازلياً من يوم الشاحنة",
      "bodyEn": "Start at the moving date and work backwards: the day before is cleaning and keys, three days before is the kitchen, a week before is anything you will not use again. A calendar with four dates beats a list of forty jobs.",
-     "bodyAr": "ابدأ من يوم الانتقال وارجع للخلف: اليوم السابق للتنظيف والمفاتيح، وقبله بثلاثة أيام للمطبخ، وقبله بأسبوع لكل ما لن تستخدمه مرة أخرى. تقويم فيه أربعة تواريخ أفضل من قائمة بأربعين مهمة.",
+     "bodyAr": "ابدأ من يوم الانتقال وارجع للخلف: اليوم السابق للتنظيف والمفاتيح، وقبل ذلك بثلاثة أيام للمطبخ، وقبله بأسبوع لكل ما لن تستخدمه مرة أخرى. تقويم فيه أربعة تواريخ أفضل من قائمة بأربعين مهمة.",
      "tasks": [
       {
        "id": "p4t1",
@@ -134,9 +134,9 @@
     {
      "id": "p5",
      "titleEn": "Pack one room at a time, to the end",
-     "titleAr": "احزم غرفة كاملة حتى النهاية",
+     "titleAr": "احزم غرفة واحدة حتى النهاية",
      "bodyEn": "Half-packed rooms are how things get lost: a charger in the kitchen box, the remote in a coat pocket. Finish a room, label its boxes with the room and a number, and only then start the next. The wall shows you which rooms are done.",
-     "bodyAr": "الغرف نصف المحزومة هي سبب ضياع الأشياء: شاحن في صندوق المطبخ، وجهاز تحكم في جيب معطف. أنهِ غرفة، وعلّم صناديقها بالغرفة ورقم، ثم ابدأ التالية. ويعرض لك الجدار أي الغرف انتهت.",
+     "bodyAr": "الغرف نصف المحزومة هي سبب ضياع الأشياء: شاحن في صندوق المطبخ، وجهاز تحكم في جيب معطف. أنهِ غرفة، وعلّم صناديقها بالغرفة ورقم، ثم ابدأ التالية. ويعرض لك جدار الصناديق أي الغرف انتهت.",
      "tasks": [
       {
        "id": "p5t1",
@@ -155,7 +155,7 @@
      "titleEn": "Book the van for the real size",
      "titleAr": "احجز الشاحنة بالحجم الحقيقي",
      "bodyEn": "The box count on the wall is a better estimate than a feeling. Count boxes, add a fifth for the furniture and the awkward things, and book that size. Upgrading on the morning costs more than booking right the first time.",
-     "bodyAr": "عدد الصناديق على الجدار تقدير أفضل من الإحساس. اعدد الصناديق، وأضف خمساً للأثاث والأشياء الصعبة، واحجز ذلك الحجم. الترقية في الصباح تكلف أكثر من الحجز الصحيح من البداية.",
+     "bodyAr": "عدد الصناديق على الجدار تقدير أدقّ من الشعور. أحصِ الصناديق، وأضف خُمساً للأثاث والأشياء الصعبة، واحجز ذلك الحجم. الترقية في الصباح تكلف أكثر من الحجز الصحيح من البداية.",
      "tasks": [
       {
        "id": "p6t1",
@@ -183,7 +183,7 @@
      "titleEn": "Pack the room you use least first",
      "titleAr": "غلّف أقل غرفة استخداماً أولاً",
      "bodyEn": "The guest room, the storage cupboard, the seasonal clothes. Finishing a room you do not need gives you a visible win and space for boxes.",
-     "bodyAr": "غرفة الضيوف وخزانة التخزين والملابس الموسمية. إنجاز غرفة لا تحتاجها يمنحك إنجازاً ظاهراً ومساحة للصناديق.",
+     "bodyAr": "غرفة الضيوف وخزانة التخزين والملابس الموسمية. إنهاء غرفة لا تحتاجها يمنحك فوزاً ظاهراً ومساحة للصناديق.",
      "tasks": [
       {
        "id": "b1t1",
@@ -221,7 +221,7 @@
      "titleEn": "Number every box and write what is inside",
      "titleAr": "رقّم كل صندوق واكتب ما بداخله",
      "bodyEn": "A number on the box and the same number in the app. When one goes missing, you know exactly which one and what it was worth.",
-     "bodyAr": "رقم على الصندوق والرقم نفسه في التطبيق. حين يُفقد أحدها تعرف أيها بالضبط وكم كانت قيمته.",
+     "bodyAr": "رقم على الصندوق والرقم نفسه في التطبيق. حين يضيع أحدها تعرف أيّها ضاع وكم كانت قيمته.",
      "tasks": [
       {
        "id": "b3t1",
@@ -240,7 +240,7 @@
      "titleEn": "Pack fragile things with their own label",
      "titleAr": "غلّف القابل للكسر بعلامته",
      "bodyEn": "Mark them in the app and write it on the box. Movers load by label, and a fragile box that looks ordinary gets a fridge on top of it.",
-     "bodyAr": "علّمها في التطبيق واكتبها على الصندوق. العمال يحمّلون حسب العلامة، والصندوق القابل للكسر الذي يبدو عادياً يُوضع تحته ثلاجة.",
+     "bodyAr": "علّمها في التطبيق واكتبها على الصندوق. العمال يحمّلون حسب العلامة، والصندوق القابل للكسر الذي يبدو عادياً يُوضع فوقه ثلاجة.",
      "tasks": [
       {
        "id": "b4t1",
@@ -259,7 +259,7 @@
      "titleEn": "Photograph electronics before they are wrapped",
      "titleAr": "صوّر الإلكترونيات قبل تغليفها",
      "bodyEn": "Screens, cables and serial numbers. A photo of the back of the television saves an argument if the screen arrives cracked.",
-     "bodyAr": "الشاشات والكابلات والأرقام التسلسلية. صورة لظهر التلفاز توفر جدالاً إن وصلت الشاشة مشقوقة.",
+     "bodyAr": "الشاشات والكابلات والأرقام التسلسلية. صورة لظهر التلفاز توفّر عليك جدالاً إن وصلت الشاشة مشقوقة.",
      "tasks": [
       {
        "id": "b5t1",
@@ -282,7 +282,7 @@
      "titleEn": "Walk the van before it leaves",
      "titleAr": "امشِ حول الشاحنة قبل مغادرتها",
      "bodyEn": "Count the boxes against the list in the app, and check that the first-night box is the last one loaded. Two minutes now saves a night.",
-     "bodyAr": "أحصِ الصناديق مقابل القائمة في التطبيق، وتأكد أن صندوق أول ليلة حُمّل أخيراً. دقيقتان الآن توفران ليلة.",
+     "bodyAr": "أحصِ الصناديق مقابل القائمة في التطبيق، وتأكد أن صندوق أول ليلة حُمّل أخيراً. دقيقتان الآن توفّران لك ليلة.",
      "tasks": [
       {
        "id": "c1t1",
@@ -320,7 +320,7 @@
      "titleEn": "Do the handover inspection together",
      "titleAr": "افحص التسليم معاً",
      "bodyEn": "Landlord and tenant walk the empty flat, agree the condition and photograph it. This is the same walk that protects the deposit.",
-     "bodyAr": "المالك والمستأجر يمشيان في الشقة الفارغة ويتفقان على الحالة ويصوّرانها. هذه المشية نفسها تحمي التأمين.",
+     "bodyAr": "المالك والمستأجر يمشيان في الشقة الفارغة ويتفقان على الحالة ويصوّرانها. هذه الجولة نفسها تحمي الوديعة.",
      "tasks": [
       {
        "id": "c3t1",
@@ -441,7 +441,7 @@
     {
      "id": "d4",
      "titleEn": "Keep the receipts until the deposit is back",
-     "titleAr": "احفظ الإيصالات حتى عودة التأمين",
+     "titleAr": "احفظ الإيصالات حتى تعود الوديعة",
      "bodyEn": "Cleaning, the van, the lock change, the repairs you were asked to do. They are the receipts that decide what comes back to you.",
      "bodyAr": "التنظيف والشاحنة وتغيير القفل والإصلاحات المطلوبة منك. هذه الإيصالات تحدد ما يعود إليك.",
      "tasks": [
@@ -475,43 +475,18 @@
      "tasks": [
       {
        "id": "po-kitchen-1",
-       "en": "O",
-       "ar": "p"
+       "en": "Pack the plates and glassware in one box",
+       "ar": "احزم الأطباق والزجاج في صندوق واحد"
       },
       {
        "id": "po-kitchen-2",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Keep the kettle and two cups out of the boxes",
+       "ar": "أبقِ الغلاية وكوبين خارج الصناديق"
       },
       {
        "id": "po-kitchen-3",
-       "en": "P",
-       "ar": "l"
-      },
-      {
-       "id": "po-kitchen-4",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-kitchen-5",
-       "en": "K",
-       "ar": "n"
-      },
-      {
-       "id": "po-kitchen-6",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-kitchen-7",
-       "en": "T",
-       "ar": "h"
-      },
-      {
-       "id": "po-kitchen-8",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Seal every liquid on its own",
+       "ar": "اعزل كل سائل في كيس محكم"
       }
      ]
     },
@@ -524,43 +499,18 @@
      "tasks": [
       {
        "id": "po-bedroom-1",
-       "en": "C",
-       "ar": "l"
+       "en": "Pack clothes on hangers in a wardrobe box",
+       "ar": "احزم الملابس المعلّقة في صندوق خزانة"
       },
       {
        "id": "po-bedroom-2",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Take the bed apart last",
+       "ar": "فكّ السرير أخيراً"
       },
       {
        "id": "po-bedroom-3",
-       "en": "B",
-       "ar": "e"
-      },
-      {
-       "id": "po-bedroom-4",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-bedroom-5",
-       "en": "M",
-       "ar": "a"
-      },
-      {
-       "id": "po-bedroom-6",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-bedroom-7",
-       "en": "B",
-       "ar": "e"
-      },
-      {
-       "id": "po-bedroom-8",
-       "en": "ت",
-       "ar": "ف"
+       "en": "Keep bedding with the bed frame",
+       "ar": "ضع الفراش مع هيكل السرير"
       }
      ]
     },
@@ -573,33 +523,18 @@
      "tasks": [
       {
        "id": "po-bath-1",
-       "en": "L",
-       "ar": "i"
+       "en": "Seal every bottle in a bag before it goes in",
+       "ar": "أحكم إغلاق كل قارورة في كيس قبل وضعها"
       },
       {
        "id": "po-bath-2",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Stand the liquids upright in one crate",
+       "ar": "ضع السوائل منتصبة في صندوق واحد"
       },
       {
        "id": "po-bath-3",
-       "en": "M",
-       "ar": "e"
-      },
-      {
-       "id": "po-bath-4",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-bath-5",
-       "en": "S",
-       "ar": "h"
-      },
-      {
-       "id": "po-bath-6",
-       "en": "س",
-       "ar": "ت"
+       "en": "Use the towels to cushion the glass",
+       "ar": "استخدم المناشف لتبطين الزجاج"
       }
      ]
     },
@@ -612,43 +547,18 @@
      "tasks": [
       {
        "id": "po-living-1",
-       "en": "T",
-       "ar": "e"
+       "en": "Photograph the screens and the cables",
+       "ar": "صوّر الشاشات والكابلات"
       },
       {
        "id": "po-living-2",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Write DO NOT STACK on these boxes",
+       "ar": "اكتب على هذه الصناديق: لا يوضع فوقها شيء"
       },
       {
        "id": "po-living-3",
-       "en": "C",
-       "ar": "a"
-      },
-      {
-       "id": "po-living-4",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-living-5",
-       "en": "B",
-       "ar": "o"
-      },
-      {
-       "id": "po-living-6",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-living-7",
-       "en": "L",
-       "ar": "a"
-      },
-      {
-       "id": "po-living-8",
-       "en": "أ",
-       "ar": "غ"
+       "en": "Wrap the screens upright, never flat",
+       "ar": "غلّف الشاشات منتصبة لا مسطحة"
       }
      ]
     },
@@ -661,43 +571,18 @@
      "tasks": [
       {
        "id": "po-office-1",
-       "en": "D",
-       "ar": "o"
+       "en": "Carry the documents with you",
+       "ar": "احمل الأوراق معك"
       },
       {
        "id": "po-office-2",
-       "en": "ا",
-       "ar": "ل"
+       "en": "Back up the computer before it is packed",
+       "ar": "انسخ الحاسوب احتياطياً قبل تغليفه"
       },
       {
        "id": "po-office-3",
-       "en": "C",
-       "ar": "o"
-      },
-      {
-       "id": "po-office-4",
-       "en": "ن",
-       "ar": "س"
-      },
-      {
-       "id": "po-office-5",
-       "en": "S",
-       "ar": "c"
-      },
-      {
-       "id": "po-office-6",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-office-7",
-       "en": "O",
-       "ar": "n"
-      },
-      {
-       "id": "po-office-8",
-       "en": "ص",
-       "ar": "ن"
+       "en": "Number every box and log it in the app",
+       "ar": "رقّم كل صندوق وسجّله في التطبيق"
       }
      ]
     },
@@ -710,43 +595,18 @@
      "tasks": [
       {
        "id": "po-storage-1",
-       "en": "S",
-       "ar": "o"
+       "en": "Start with the loft or the shed",
+       "ar": "ابدأ بالعلية أو السقيفة"
       },
       {
        "id": "po-storage-2",
-       "en": "ا",
-       "ar": "ف"
+       "en": "Sort into keep, sell and throw",
+       "ar": "افرز إلى: احتفظ، وبِع، وارمِ"
       },
       {
        "id": "po-storage-3",
-       "en": "T",
-       "ar": "o"
-      },
-      {
-       "id": "po-storage-4",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-storage-5",
-       "en": "S",
-       "ar": "e"
-      },
-      {
-       "id": "po-storage-6",
-       "en": "ا",
-       "ar": "ل"
-      },
-      {
-       "id": "po-storage-7",
-       "en": "A",
-       "ar": "n"
-      },
-      {
-       "id": "po-storage-8",
-       "en": "ك",
-       "ar": "ل"
+       "en": "Book the collection before it fills again",
+       "ar": "احجز الاستلام قبل أن يمتلئ من جديد"
       }
      ]
     }
@@ -762,7 +622,7 @@
     {
      "id": "ex-1",
      "titleEn": "Hazardous and flammable",
-     "titleAr": "الخطرة والقابلة للاشتعال",
+     "titleAr": "المواد الخطرة والقابلة للاشتعال",
      "bodyEn": "Paint, solvents, gas cylinders, fireworks, some cleaning products. Most areas have a collection point, and it is not the bin.",
      "bodyAr": "الدهان والمذيبات وأسطوانات الغاز والألعاب النارية وبعض مواد التنظيف. لمعظم المناطق نقطة تجميع، وليست سلة القمامة.",
      "tasks": [
@@ -778,7 +638,7 @@
      "titleEn": "Plants",
      "titleAr": "النباتات",
      "bodyEn": "Usually refused: they leak, they tip, and some countries restrict moving soil. Move them yourself, in the car, upright.",
-     "bodyAr": "تُرفض عادةً: تسيل وتنقلب، وبعض الدول تقيد نقل التربة. انقلها بنفسك في السيارة وواقفة.",
+     "bodyAr": "تُرفض عادةً: تسيل وتنقلب، وبعض الدول تقيد نقل التربة. انقلها بنفسك في السيارة وهي منتصبة.",
      "tasks": [
       {
        "id": "ex-2-1",
@@ -818,7 +678,7 @@
     {
      "id": "ex-5",
      "titleEn": "Pets",
-     "titleAr": "الحيوانات",
+     "titleAr": "الحيوانات الأليفة",
      "bodyEn": "Never in the van. Plan the carrier, the water, and the first hour in the new place before the boxes arrive.",
      "bodyAr": "لا في الشاحنة أبداً. جهّز الحاملة والماء والساعة الأولى في المكان الجديد قبل وصول الصناديق.",
      "tasks": [
@@ -843,7 +703,7 @@
      "titleEn": "Bank and cards",
      "titleAr": "البنك والبطاقات",
      "bodyEn": "Statements, cards and anything with a billing address. Do this first: a card that rejects a delivery is a problem within days.",
-     "bodyAr": "الكشوف والبطاقات وكل ما له عنوان فوترة. ابدأ به: بطاقة ترفض توصيلاً مشكلة في أيام.",
+     "bodyAr": "الكشوف والبطاقات وكل ما له عنوان فوترة. ابدأ به: بطاقة ترفض توصيلاً تصبح مشكلة خلال أيام.",
      "tasks": [
       {
        "id": "ad-1-1",
@@ -890,7 +750,7 @@
      "titleEn": "School and childcare",
      "titleAr": "المدرسة والحضانة",
      "bodyEn": "Emergency contacts and the pickup list matter more than the address itself. Update both in one visit.",
-     "bodyAr": "جهات الطوارئ وقائمة الاستلام أهم من العنوان نفسه. حدّث الاثنين في زيارة واحدة.",
+     "bodyAr": "جهات الاتصال في الطوارئ وقائمة استلام الأطفال أهم من العنوان نفسه. حدّث الاثنين في زيارة واحدة.",
      "tasks": [
       {
        "id": "ad-4-1",
@@ -904,7 +764,7 @@
      "titleEn": "Subscriptions and deliveries",
      "titleAr": "الاشتراكات والتوصيل",
      "bodyEn": "Every subscription with a delivery address, and every shop that ships monthly. A parcel sent to the old flat is usually lost.",
-     "bodyAr": "كل اشتراك له عنوان توصيل، وكل متجر يشحن شهرياً. الطرد إلى الشقة القديمة يُفقد عادةً.",
+     "bodyAr": "كل اشتراك له عنوان توصيل، وكل متجر يشحن شهرياً. الطرد المرسل إلى الشقة القديمة يضيع عادةً.",
      "tasks": [
       {
        "id": "ad-5-1",

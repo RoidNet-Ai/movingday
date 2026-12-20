@@ -143,7 +143,7 @@
    "titleEn": "Van size from box count",
    "titleAr": "حجم الشاحنة من عدد الصناديق",
    "bodyEn": "A rough rule: a small van takes about 15 boxes, a medium 30, a large 60. Use it to compare quotes, not to replace one.",
-   "bodyAr": "قاعدة تقريبية: شاحنة صغيرة نحو 15 صندوقاً، متوسطة 30، كبيرة 60. استخدمها لمقارنة العروض لا لتحل محلها.",
+   "bodyAr": "قاعدة تقريبية: شاحنة صغيرة نحو 15 صندوقاً، متوسطة 30، كبيرة 60. استخدمها لمقارنة العروض، لا بدلاً من الحصول عليها.",
    "inputs": [
     {
      "id": "boxes",
@@ -279,7 +279,7 @@
    "intro3Body": "الشاحنة والمواد والإضافات في إجمالي واحد، فلا ينتهي الانتقال بمفاجأة.",
    "tabSignature": "جدار الصناديق",
    "boxWall": "جدار الصناديق",
-   "boxWallBody": "كل صندوق مربّع بلون حالته، وعدد كل حالة بجانبها. اضغط لفتحه.",
+   "boxWallBody": "كل صندوق مربّع بلون حالته، وعدد كل حالة بجانبه. اضغط على أي صندوق لفتحه.",
    "boxesCount": "صناديق",
    "fragileCount": "قابل للكسر",
    "legend": "الدليل",
@@ -309,7 +309,7 @@
    "dueInDays.few": "بعد {n} أيام",
    "dueInDays.many": "بعد {n} يوماً",
    "dueOverdue.one": "متأخر يوماً واحداً",
-   "dueOverdue.two": "متأخر يومين",
+   "dueOverdue.two": "متأخر بيومين",
    "dueOverdue.few": "متأخر {n} أيام",
    "dueOverdue.many": "متأخر {n} يوماً"
   }
@@ -376,11 +376,11 @@
   "titleEn": "Moving Day: Checklist & Boxes",
   "titleAr": "يوم الانتقال: قائمة وصناديق",
   "subtitleEn": "Dated tasks, labelled boxes",
-  "subtitleAr": "مهام وصناديق بتاريخ",
+  "subtitleAr": "مهام بتاريخ وصناديق مسمّاة",
   "shortEn": "Dated tasks and a box list that says what is inside each one.",
   "shortAr": "مهام بتاريخ وقائمة صناديق تقول ما في كل واحد.",
   "keywordsEn": "moving,checklist,boxes,packing,move day,inventory,removals,offline",
-  "keywordsAr": "انتقال,قائمة,صناديق,تغليف,يوم الانتقال,جرد,نقل,دون,إنترنت",
+  "keywordsAr": "انتقال,قائمة انتقال,صناديق,تغليف,نقل أثاث,جرد,نقل,بدون إنترنت",
   "bodyEn": [
    "A move is two jobs that fail separately: the tasks, which have dates, and the boxes, which have contents. This keeps both.",
    "The checklist runs from the first call to the last key, each task with a date, so the week before the move is a list rather than a memory test.",
@@ -401,7 +401,7 @@
    "No address-change filing with companies; the guide lists who to tell."
   ]
  },
- "descriptionAr": "قائمة انتقال بتواريخ، وجرد صناديق يقول ما في كل صندوق وإلى أي غرفة يعود وما قيمته. يعمل دون إنترنت.",
+ "descriptionAr": "قائمة انتقال بتواريخ، وجرد صناديق يقول ما في كل صندوق وإلى أي غرفة يعود وما قيمته. يعمل دون إنترنت، بالعربية والإنجليزية.",
  "exampleI18n": {
   "en": [
    {
