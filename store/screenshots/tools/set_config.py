@@ -96,16 +96,22 @@ SEARCH = {
     # inside the 2318-2355 band: 575 + 1764 = 2339. Cutting at a computed offset
     # instead put the frame's edge through the last row's date.
     "offset": 560,
-    "bottom": 2400,
+    "bottom": 2300,
     "claim_en": "One list of every box you own",
     "claim_ar": "قائمة واحدة بكل صندوق تملكه",
-    "phone_top": 1080,
-    "headline_size": 124,
+    "phone_top": 900,
+    "headline_size": 104,
 }
 FEATURE = {
+    # Text only: at this size a device box would have to be shrunk or stretched to
+    # hold a real screen, and either tells the reader something untrue about the
+    # app. The promise and the app's own line carry the graphic.
+    "device": False,
     "capture": "home",
     "offset": 210,
     "bottom": 2400,
     "promise_en": "The boxes, the rooms they go to, and the checklist that gets you out",
     "promise_ar": "الصناديق والغرف التي تذهب إليها وقائمة الخطوات التي تُخرجك",
+    "sub_en": "Every box labelled, every task dated, nothing left behind",
+    "sub_ar": "كل صندوق مسمّى وكل مهمة بتاريخ، ولا شيء يُنسى",
 }

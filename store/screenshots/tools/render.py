@@ -126,31 +126,42 @@ def graphics(lang, out_dir):
     promise = cfg.FEATURE["promise_en"] if lang == "en" else cfg.FEATURE["promise_ar"]
     nsize = 27 if len(name) < 30 else 24
     size = 46 if len(promise) < 34 else (40 if len(promise) < 46 else 35)
+    # The feature graphic is text only unless the app's config gives it a device
+    # box that fits its own crops. A stretched or shrunken phone tells the reader
+    # something untrue about the screen, so the line does the work instead.
+    device = cfg.FEATURE.get("device", True)
+    sub = cfg.FEATURE.get("sub_en" if lang == "en" else "sub_ar", "")
+    tw = 560 if device else 880
+    size = (58 if len(promise) < 40 else 50) if not device else size
+    dev_html = ('<div class="dev"><img src="file://%s"></div>' % src) if device else ""
+    sub_html = ('<p class="sub">%s</p>' % sub) if sub else ""
     html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
 <style>%s
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1024px;height:500px;overflow:hidden;font-family:%s}
 .g{position:relative;width:1024px;height:500px;overflow:hidden;
   background:linear-gradient(135deg,%s 0%%,%s 72%%,%s 100%%);color:#fff}
-.txt{position:absolute;inset-inline-start:64px;top:0;bottom:0;width:560px;
+.txt{position:absolute;inset-inline-start:64px;top:0;bottom:0;width:%dpx;
   display:flex;flex-direction:column;justify-content:center}
-.kicker{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .icon{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.18);
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .name{font-size:%dpx;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.95)}
 h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
+.sub{font-size:30px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.86);margin-top:20px}
 .dev{position:absolute;inset-inline-end:58px;top:52px;width:224px;height:448px;
   border-radius:26px;overflow:hidden;background:%s;box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .dev img{display:block;width:224px}
 </style></head><body><div class="g">
 <div class="txt"><div class="kicker"><div class="icon">%s</div>
-<span class="name">%s</span></div><h1>%s</h1></div>
-<div class="dev"><img src="file://%s"></div>
+<span class="name">%s</span></div><h1>%s</h1>%s</div>
+%s
 </div></body></html>""" % (
         lang, "rtl" if rtl else "ltr", fonts_css(rtl), fam,
         p.primary, p.deep, darken(p.deep, 0.22),
-        nsize, size, p.paper,
-        icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
+        tw, nsize, size, p.paper,
+        icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise,
+        sub_html, dev_html)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
     claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
