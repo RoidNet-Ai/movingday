@@ -87,6 +87,30 @@ joint pain came out swapped and sleep agreed, because sleep was the only field
 tapped at its middle, the one position a mirror leaves unchanged. The app was
 correct in both languages. The harness was not.
 
+## Never judge an Arabic string from a frame
+
+A frame proves what rendered, not what the source says. At card size a ض whose
+descender drops reads as a ي, and a final أ reads as an إ, so an imperative can
+look like a first person verb and a right word can look wrong. Both mistakes
+happened in one night, on rendered strings that were correct in the source, and
+both cost a change to copy that was already right.
+
+Read the source: grep the key, then print the code points. A string is a
+sequence of numbers, and the numbers do not depend on a font, a scale or a
+reader's eye.
+
+    python3 - <<'PY'
+    import re
+    s = open('lib/core/l10n/strings.dart', encoding='utf-8').read()
+    seg = re.search(r"'add_entry':\s*\{[^}]*\}", s).group(0)
+    w = re.search(r"'ar':\s*'([^']*)'", seg).group(1)
+    print(' '.join(f'{ord(c):04x}' for c in w))
+    PY
+
+This is the same rule as not calling a stale capture a defect, turned on the
+reader: the picture is evidence about the picture, and the source is evidence
+about the words.
+
 ## The nav bar mirrors
 
 The bottom nav mirrors in RTL: index the nav taps from the leading edge of the
