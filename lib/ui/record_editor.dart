@@ -170,7 +170,16 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_isNew
-            ? '${s.t('addRecord')} · ${c.spec.record.one(arabic)}'
+            // One sentence from the strings table. Two strings welded with a
+            // middot read as a breadcrumb, and "إضافة · صندوق" is worse: a
+            // construct with a separator inside it is not something anyone
+            // writes. The noun keeps its Arabic form and loses its capital in
+            // English, where it is no longer the first word.
+            ? s.t('addRecordNamed', {
+                'noun': arabic
+                    ? c.spec.record.one(true)
+                    : c.spec.record.one(false).toLowerCase(),
+              })
             : s.t('editRecord')),
         actions: [
           if (!_isNew)

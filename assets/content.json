@@ -3,7 +3,7 @@
   {
    "id": "plan",
    "titleEn": "Six weeks out",
-   "titleAr": "قبل ستة أسابيع",
+   "titleAr": "قبل الانتقال بستة أسابيع",
    "subtitleEn": "The move is decided by what you do before you pack a single box.",
    "subtitleAr": "الانتقال يُحدد بما تفعله قبل تغليف أول صندوق.",
    "items": [
@@ -115,7 +115,7 @@
     {
      "id": "p4",
      "titleEn": "Count backwards from the van",
-     "titleAr": "اعدد بالعكس من يوم الشاحنة",
+     "titleAr": "عُدّ تنازلياً من يوم الشاحنة",
      "bodyEn": "Start at the moving date and work backwards: the day before is cleaning and keys, three days before is the kitchen, a week before is anything you will not use again. A calendar with four dates beats a list of forty jobs.",
      "bodyAr": "ابدأ من يوم الانتقال وارجع للخلف: اليوم السابق للتنظيف والمفاتيح، وقبله بثلاثة أيام للمطبخ، وقبله بأسبوع لكل ما لن تستخدمه مرة أخرى. تقويم فيه أربعة تواريخ أفضل من قائمة بأربعين مهمة.",
      "tasks": [

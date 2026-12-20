@@ -150,6 +150,8 @@ const Map<String, Map<String, String>> baseStrings = {
     'recordsCount.few': '{n} records',
     'recordsCount.many': '{n} records',
     'addRecord': 'Add',
+    // One string, not two welded with a middot: "Add · Box" is a breadcrumb.
+    'addRecordNamed': 'Add a {noun}',
     'editRecord': 'Edit',
     'save': 'Save',
       'startFromExample': 'Start from this example',
@@ -311,6 +313,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'recordsCount.few': '{n} سجلات',
     'recordsCount.many': '{n} سجلاً',
     'addRecord': 'إضافة',
+    'addRecordNamed': 'إضافة {noun}',
     'editRecord': 'تعديل',
     'save': 'حفظ',
       'startFromExample': 'ابدأ من هذا المثال',
