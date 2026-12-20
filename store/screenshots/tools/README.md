@@ -67,6 +67,26 @@ second screen when the first one already landed. Wrapping the call takes ten
 captures from 100 seconds to about 8. The same shape explains a real export
 Future awaited straight inside `testWidgets`.
 
+## Never derive a value from a tap position
+
+Seed a field by setting the value the widget reports, not by tapping where that
+value ought to be. A slider's 60% of its width is a different number in RTL than
+in LTR, because the track mirrors with the reading direction; the same is true of
+a row's index, a nav bar's slot and a segmented control's order. Tap-at-a-fraction
+looks right in English and lands on a neighbouring field in Arabic, and the frame
+then shows a score the app never held.
+
+Drive the widget's own callback (`onChanged`, `onSelected`, a controller setter),
+then read the value back off the widget and assert it before the capture is taken.
+A seed that cannot be read back is an assumption about geometry, not a value.
+
+This is the same family as the two instrument failures already written down here:
+the tool could not see what it was measuring. The 1/2/3/4 test found it - flushes
+1, sleep 2, mood 3, joints 4, seeded by tapping percentages. In Arabic, mood and
+joint pain came out swapped and sleep agreed, because sleep was the only field
+tapped at its middle, the one position a mirror leaves unchanged. The app was
+correct in both languages. The harness was not.
+
 ## The nav bar mirrors
 
 The bottom nav mirrors in RTL: index the nav taps from the leading edge of the
