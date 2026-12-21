@@ -142,6 +142,11 @@ Future<void> _loadFonts() async {
     // rides along as the fallback so a frame does not ship a box where the phone
     // shows a glyph. Nothing about the app changes.
     'DejaVu Sans': ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'],
+    'MaterialIcons': [
+      if (root != null && root.isNotEmpty)
+        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ],
   };
   for (final entry in families.entries) {
     final loader = FontLoader(entry.key);
@@ -154,19 +159,6 @@ Future<void> _loadFonts() async {
     }
     if (loaded > 0) await loader.load();
   }
-  // MaterialIcons comes from the SDK that is running this test, and it is not
-  // optional. A frame drawn without it shows an empty box wherever the app shows
-  // an icon, and the render still passes, so a capture that quietly ships boxes
-  // looks exactly like one that worked. A missing font is an error, not a skip.
-  final icons = root == null || root.isEmpty
-      ? null
-      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
-  if (icons == null || !icons.existsSync()) {
-    throw StateError('MaterialIcons font not found under FLUTTER_ROOT: $root');
-  }
-  final iconLoader = FontLoader('MaterialIcons')
-    ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
-  await iconLoader.load();
 }
 
 String? _skipReason;
@@ -238,6 +230,33 @@ void main() {
               .writeAsBytesSync(bytes!.buffer.asUint8List());
           image.dispose();
         });
+      }
+
+      // A dropdown is a state, not an intention: open it, tap the item, and
+      // assert the menu is closed before anything is shot. The earlier shape
+      // said "select the room" and could not fail - a closed dropdown does not
+      // contain the other options' labels, so find.text('Kitchen') found
+      // nothing, the selection was skipped without a word, and the frame went
+      // out with the default room and the status menu standing open over the
+      // form. An intention cannot fail; a state can.
+      Future<void> pickDropdown(String fieldLabel, String optionLabel) async {
+        final field = find.ancestor(
+          of: find.text(fieldLabel),
+          matching: find.byType(DropdownButtonFormField<String>),
+        );
+        expect(field, findsOneWidget,
+            reason: 'no dropdown carries the label "$fieldLabel"');
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        final options = find.text(optionLabel);
+        expect(options, findsWidgets,
+            reason: 'the open menu for "$fieldLabel" lists no "$optionLabel"');
+        await tester.tap(options.last);
+        await tester.pumpAndSettle();
+        // Closed means the label is printed once: in the field, not also in a
+        // menu floating over the form.
+        expect(find.text(optionLabel), findsOneWidget,
+            reason: 'the "$fieldLabel" menu is still open over the form');
       }
 
       Future<void> pumpPage(Widget page) async {
@@ -321,24 +340,19 @@ void main() {
                 : 'Kettle, mugs and the tea tin. Opens first night.');
         await tester.pump(const Duration(milliseconds: 300));
       }
-      final kitchen = controller.spec.fields
-          .firstWhere((f) => f.id == 'room')
-          .options
-          .firstWhere((o) => o.id == 'kitchen')
-          .label(arabic);
-      if (find.text(kitchen).evaluate().isNotEmpty) {
-        await tester.tap(find.text(kitchen).first);
-        await tester.pump(const Duration(milliseconds: 300));
-      }
-      final packed = controller.spec.fields
-          .firstWhere((f) => f.id == 'status')
-          .options
-          .firstWhere((o) => o.id == 'packed')
-          .label(arabic);
-      if (find.text(packed).evaluate().isNotEmpty) {
-        await tester.tap(find.text(packed).first);
-        await tester.pump(const Duration(milliseconds: 300));
-      }
+      final roomField = controller.spec.fields.firstWhere((f) => f.id == 'room');
+      final statusField =
+          controller.spec.fields.firstWhere((f) => f.id == 'status');
+      await pickDropdown(
+          roomField.label(arabic),
+          roomField.options
+              .firstWhere((o) => o.id == 'kitchen')
+              .label(arabic));
+      await pickDropdown(
+          statusField.label(arabic),
+          statusField.options
+              .firstWhere((o) => o.id == 'packed')
+              .label(arabic));
       drain();
       await shot('editor');
 

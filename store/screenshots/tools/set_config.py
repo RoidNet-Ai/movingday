@@ -32,7 +32,7 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_commit": "31e597c",
+    "captures_commit": "ea0c295",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -44,7 +44,7 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
-        offset={"apple": (195, 210), "play": (195, 210)},
+        offset={"apple": (205, 210), "play": (205, 210)},
         bottom={"apple": (2110, 2110), "play": (1855, 1870)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
@@ -55,7 +55,7 @@ FRAMES = [
     # sliced row in the frame; this state ends in paper below the group card.
     dict(
         capture="records_b",
-        offset={"apple": (60, 130), "play": (580, 640)},
+        offset={"apple": (205, 285), "play": (580, 640)},
         bottom={"apple": (2210, 2280), "play": (2240, 2300)},
         cap_en="Every box, where it goes, and the day it is needed",
         cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
@@ -65,16 +65,24 @@ FRAMES = [
     dict(
         capture="chapter",
         offset={"apple": (0, 0), "play": (35, 295)},
-        bottom={"apple": (2150, 2150), "play": (1695, 1955)},
+        bottom={"apple": (2090, 2150), "play": (1695, 1955)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
     # The box form filled in: label, room, status, and the note written as the
-    # box was sealed.
+    # box was sealed. Both stores open on the sheet's own first row, so the
+    # title, the label and the room are in the frame - a Play crop at 390 opened
+    # inside the form with B-03 already cut away. App Store stops at 1922/1926,
+    # in the paper under the note field and above the next heading (English ink
+    # resumes at 1926, Arabic at 1930). Play cannot have a clean cut and a
+    # 1660-row window at once - the only blank bands below the status list are
+    # 1397-1462 and 1871-1925, 474 rows apart - so Play stops in the first and
+    # the phone card ends shorter than the canvas rather than cutting the note
+    # field in half.
     dict(
         capture="editor",
-        offset={"apple": (0, 0), "play": (390, 390)},
-        bottom={"apple": (2150, 2150), "play": (2050, 2050)},
+        offset={"apple": (0, 0), "play": (0, 0)},
+        bottom={"apple": (1922, 1926), "play": (1450, 1455)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -82,7 +90,7 @@ FRAMES = [
     # the weight of each box, worked out from the boxes already listed.
     dict(
         capture="tools",
-        offset={"apple": (0, 0), "play": (100, 200)},
+        offset={"apple": (0, 0), "play": (100, 220)},
         bottom={"apple": (2100, 2100), "play": (1760, 1860)},
         cap_en="What the van holds, and what each box adds to the load",
         cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
