@@ -2,7 +2,7 @@
     <!-- No location permission is requested in this version: every trip is
          logged by hand, so the app never asks for background location. -->
     <application
-        android:label="Moving Day: Checklist & Boxes"
+        android:label="Moving Day: Checklist &amp; Boxes"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
