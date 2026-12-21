@@ -1,18 +1,16 @@
 # -*- coding: utf-8 -*-
 """The set manifest: every frame beside the head it was shot from.
 
-A frame is a photograph of the head its capture was written at. The harness
-leaves an existing capture alone, so a set built on captures from an older head
-looks finished and is a picture of a previous app - renewalguard shipped one,
-and an Arabic plural defect that the app had already fixed was reported against
-code that did not have it.
+A frame is a photograph produced by the app's capture harness. The harness
+leaves existing captures alone, so render.py reruns it and compares the actual
+PNG bytes before building any frame. This detects stale output without using
+checkout mtimes, which can be reset on a fresh clone.
 
 This module does two things about that:
 
-  check(root)      refuse to build when the config's captures_commit is not the
-                   head being built, or when a capture in captures_dir is older
-                   than that head's commit. Called by render.py before the first
-                   frame is drawn.
+  check(root)      refuse to build when the config's captures_commit is not an
+                   ancestor of the head, or when the current capture harness
+                   produces different PNG bytes. Called before the first frame.
   write(out, root) write manifest.json beside the frames: the head, the stamp,
                    and for every frame its file, store, language, source
                    capture, that capture's sha256, the offset and bottom it was
@@ -25,7 +23,10 @@ import datetime
 import hashlib
 import json
 import os
+import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,30 +49,6 @@ def git(root, *args):
     return p.stdout.strip() if p.returncode == 0 else ""
 
 
-def newest_app_source(root):
-    """The newest file under the app's own code, and its path.
-
-    The capture clock is compared against this rather than against a commit
-    time: the captures are written before the commit that ships them, so a
-    commit timestamp is always later than the pictures it describes. What the
-    test has to catch is the other order - the app changed, the captures were
-    not re-shot - and that shows up as a source file newer than every capture,
-    whether or not anything was committed yet.
-    """
-    newest, newest_at = 0.0, None
-    for top in APP_CODE:
-        for dirpath, _dirs, files in os.walk(os.path.join(root, top)):
-            for fn in files:
-                path = os.path.join(dirpath, fn)
-                try:
-                    mtime = os.path.getmtime(path)
-                except OSError:
-                    continue
-                if mtime > newest:
-                    newest, newest_at = mtime, os.path.relpath(path, root)
-    return newest, newest_at
-
-
 def git_ok(root, *args):
     """True/False for a git question answered by its exit code (False on error)."""
     p = subprocess.run(["git", "-C", root] + list(args),
@@ -84,21 +61,81 @@ def captures_dir(root):
     return os.path.join(root, d)
 
 
-APP_CODE = ("lib", "assets", "test")
+def verify_capture_content(root):
+    """Re-run the app capture harness and compare its PNG bytes with the set.
+
+    The harness writes into captures_dir, so move the existing PNGs aside first
+    and restore them after comparison. This keeps a failed check from replacing
+    the committed art with an unreviewed capture.
+    """
+    d = captures_dir(root)
+    os.makedirs(d, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="movingday-capture-check-") as td:
+        saved = os.path.join(td, "saved")
+        os.makedirs(saved)
+        originals = {}
+        for fn in sorted(os.listdir(d)):
+            path = os.path.join(d, fn)
+            if fn.endswith(".png") and os.path.isfile(path):
+                shutil.move(path, os.path.join(saved, fn))
+                originals[fn] = os.path.join(saved, fn)
+        try:
+            try:
+                result = subprocess.run(
+                    ["flutter", "test", "--dart-define=CAPTURE_MODE=true",
+                     "test/store_shots_test.dart"],
+                    cwd=root, capture_output=True, text=True, timeout=180)
+            except FileNotFoundError:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: flutter was not found "
+                    "in PATH; run the capture harness before rendering")
+            except subprocess.TimeoutExpired:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: the capture harness "
+                    "timed out after 180 seconds")
+            if result.returncode != 0:
+                raise SystemExit(
+                    "cannot verify capture freshness by content: the capture harness "
+                    "failed (exit %d).\n%s" %
+                    (result.returncode, (result.stdout + result.stderr)[-1200:]))
+            generated = {fn: os.path.join(d, fn) for fn in os.listdir(d)
+                         if fn.endswith(".png") and os.path.isfile(os.path.join(d, fn))}
+            missing = sorted(set(originals) - set(generated))
+            extra = sorted(set(generated) - set(originals))
+            changed = sorted(fn for fn in set(originals) & set(generated)
+                             if Path(originals[fn]).read_bytes() != Path(generated[fn]).read_bytes())
+            if missing or extra or changed:
+                details = []
+                if missing:
+                    details.append("missing from harness output: " + ", ".join(missing))
+                if extra:
+                    details.append("new harness output: " + ", ".join(extra))
+                if changed:
+                    details.append("content changed: " + ", ".join(changed))
+                raise SystemExit(
+                    "capture content differs from the current app source: %s. "
+                    "Re-shoot the captures, inspect them, and update the set."
+                    % "; ".join(details))
+        finally:
+            for fn in os.listdir(d):
+                path = os.path.join(d, fn)
+                if fn.endswith(".png") and os.path.isfile(path):
+                    os.remove(path)
+            for fn, source in originals.items():
+                shutil.move(source, os.path.join(d, fn))
 
 
 def check(root):
-    """Refuse a set whose captures cannot be shown to come from this app.
+    """Refuse a set whose current-source capture content differs.
 
-    "The head it was shot from" is not the same as HEAD: committing the set
-    itself moves HEAD without touching a line the app draws, and a gate that
-    demanded equality would refuse the very commit the manifest ships in. What
-    matters is the app's own code - lib, assets, test - so the stamp has to be
-    an ancestor of HEAD, no commit between them may touch those paths, and every
-    capture has to be newer than the last one that did.
+    The stamp must be an ancestor of HEAD. Freshness itself is checked by
+    running the app's capture harness and comparing the resulting PNG bytes to
+    the stored captures. This uses the rendered content, not checkout mtimes,
+    which only say when files were written locally.
 
-    Returns the head sha when it could be read, None when the checkout cannot be
-    dated (the kit carries no set of its own, so it warns instead of stopping).
+    Returns the head sha when it could be read, None when the checkout cannot
+    be identified (the kit carries no set of its own, so it warns instead of
+    stopping).
     """
     head = git(root, "rev-parse", "HEAD")
     if not head:
@@ -117,27 +154,7 @@ def check(root):
             "re-shoot the captures at this head, and update the stamp - a frame "
             "whose stamp is not the current app is not a frame."
             % (stamped, head[:7], cfg.APP.get("captures_dir")))
-    moved = git(root, "log", "--format=%h %s", "%s..HEAD" % stamped, "--", *APP_CODE)
-    if moved.strip():
-        raise SystemExit(
-            "app code changed after the capture stamp %s:\n  %s\nDelete %s, "
-            "re-shoot the captures at this head, and update the stamp."
-            % (stamped, moved.strip().replace("\n", "\n  "),
-               cfg.APP.get("captures_dir")))
-    newest, newest_at = newest_app_source(root)
-    d = captures_dir(root)
-    if newest and os.path.isdir(d):
-        stale = [f for f in sorted(os.listdir(d))
-                 if f.endswith(".png")
-                 and os.path.getmtime(os.path.join(d, f)) < newest]
-        if stale:
-            raise SystemExit(
-                "stale captures in %s: %s. They are older than %s, the newest file "
-                "in the app's own code, so they were shot before that change. "
-                "Delete the capture directory and re-shoot."
-                % (os.path.relpath(d, root), ", ".join(stale[:6])
-                   + (" and %d more" % (len(stale) - 6) if len(stale) > 6 else ""),
-                   newest_at))
+    verify_capture_content(root)
     return head
 
 
