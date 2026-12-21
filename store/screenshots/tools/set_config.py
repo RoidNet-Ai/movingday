@@ -32,7 +32,7 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_commit": "ea0c295",
+    "captures_commit": "28d5a638447345469351bf4531752140fa1b29f0",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -45,7 +45,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (205, 210), "play": (205, 210)},
-        bottom={"apple": (2110, 2110), "play": (1855, 1870)},
+        bottom={"apple": (2465, 2465), "play": (1855, 1870)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
     ),
@@ -56,7 +56,7 @@ FRAMES = [
     dict(
         capture="records_b",
         offset={"apple": (205, 285), "play": (580, 640)},
-        bottom={"apple": (2210, 2280), "play": (2240, 2300)},
+        bottom={"apple": (2248, 2286), "play": (2240, 2300)},
         cap_en="Every box, where it goes, and the day it is needed",
         cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
     ),
@@ -65,7 +65,7 @@ FRAMES = [
     dict(
         capture="chapter",
         offset={"apple": (0, 0), "play": (35, 295)},
-        bottom={"apple": (2090, 2150), "play": (1695, 1955)},
+        bottom={"apple": (2295, 2220), "play": (1695, 1955)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
@@ -82,7 +82,7 @@ FRAMES = [
     dict(
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (1922, 1926), "play": (1450, 1455)},
+        bottom={"apple": (2410, 2412), "play": (1450, 1455)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -91,7 +91,7 @@ FRAMES = [
     dict(
         capture="tools",
         offset={"apple": (0, 0), "play": (100, 220)},
-        bottom={"apple": (2100, 2100), "play": (1760, 1860)},
+        bottom={"apple": (2465, 2465), "play": (1760, 1860)},
         cap_en="What the van holds, and what each box adds to the load",
         cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
     ),
