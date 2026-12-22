@@ -20,6 +20,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -178,6 +179,11 @@ Future<AppController> _boot({required bool arabic}) async {
   return AppController.load();
 }
 
+/// The instant every frame is drawn at. These screens print dates and countdowns,
+/// so a capture taken on the wall clock asserts the day it was shot; the harness
+/// pins the clock and lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 22, 9, 30);
+
 void main() {
   setUpAll(() async {
     if (!_captureMode) {
@@ -191,7 +197,8 @@ void main() {
 
   for (final arabic in [false, true]) {
     final lang = arabic ? 'ar' : 'en';
-    testWidgets('capture $lang', (tester) async {
+    testWidgets('capture $lang',
+        (tester) => withClock(Clock.fixed(kShotAt), () async {
       if (_skipReason != null) {
         markTestSkipped(_skipReason!);
         return;
@@ -356,7 +363,7 @@ void main() {
       drain();
       await shot('editor');
 
-      await tester.pumpWidget(const SizedBox.shrink());
-    }, timeout: const Timeout(Duration(seconds: 120)));
+      await tester.pumpAndSettle();
+    }), timeout: const Timeout(Duration(seconds: 120)));
   }
 }

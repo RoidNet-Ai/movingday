@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -285,7 +286,7 @@ class _MoveDateCardState extends State<_MoveDateCard> {
   }
 
   Future<void> _pick() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final picked = await showDatePicker(
       context: context,
       initialDate: _date ?? now.add(const Duration(days: 30)),
@@ -337,7 +338,7 @@ class _MoveDateCardState extends State<_MoveDateCard> {
             ),
             const SizedBox(height: 6),
             Figure(
-              value: dueStateLabel(s, date, DateTime.now()),
+              value: dueStateLabel(s, date, clock.now()),
               label: '${widget.boxCount} ${c.spec.record.many(c.arabic)}',
               size: 22,
               color: p.accent,
