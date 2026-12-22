@@ -172,15 +172,6 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         sub_html, dev_html)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    src = cropped(capture_path(cfg.SEARCH["capture"], lang),
-                  pick_lang(cfg.SEARCH.get("offset"), lang),
-                  pick_lang(cfg.SEARCH.get("bottom"), lang), "search_" + lang)
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
 
 
 def main():
@@ -223,14 +214,22 @@ def main():
                       profile="play")
                 made += 1
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
-            # search and feature belong beside the frames they ship with:
-            # app-store/<lang>/search.png and feature.png is where the committed
-            # set keeps them, and a second copy under graphics/ is two sources of
-            # truth for one asset.
-            graphics(lang, os.path.join(args.out, "app-store"))
-            made += 2
+            # The feature graphic lives in its own slot and nowhere else:
+            # graphics/<locale>/ holds the 1024x500 feature graphic and nothing
+            # beside it. No search graphic: the frames are what a search result
+            # shows, and the store tree schema keeps that banner out.
+            graphics(lang, os.path.join(args.out, "graphics"))
+            made += 1
     mpath = manifest.write(args.out, root)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+
+    # A render is not done until the frames are known to be free of the
+    # framework's debug banner: a flag in a harness can be dropped again, a pixel
+    # check cannot. Non-zero here fails the render.
+    import subprocess as _sp, sys as _sys
+    _check = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_frames.py")
+    if _sp.call([_sys.executable, _check, args.out]) != 0:
+        raise SystemExit("render refused: a frame carries the framework's debug banner")
     print("manifest: " + mpath)
 
 

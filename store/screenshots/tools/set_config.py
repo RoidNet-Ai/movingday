@@ -32,7 +32,7 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_commit": "e1ed842bea3bb20fc5949e5ddc9a5caf279e29da",
+    "captures_commit": "790d648",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -45,7 +45,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (205, 210), "play": (205, 210)},
-        bottom={"apple": (1900, 1800), "play": (1900, 1800)},
+        bottom={"apple": (1900, 1800), "play": (1865, 1800)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
     ),
@@ -61,28 +61,29 @@ FRAMES = [
         cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
     ),
     # The moving guide: the first step opened with its tasks ticked, the rest
-    # still to come. The ticks are the point of the frame.
+    # still to come. The ticks are the point of the frame. Measured at 790d648:
+    # apple ends at 2090/2016 and play at 1690/1820, each inside the 30-row page
+    # gap under a card (apple: 14/15 rows of it, play: 22/23).
     dict(
         capture="chapter",
         offset={"apple": (0, 0), "play": (35, 295)},
-        bottom={"apple": (2295, 2220), "play": (1886, 1820)},
+        bottom={"apple": (2090, 2016), "play": (1690, 1820)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
     # The box form filled in: label, room, status, and the note written as the
     # box was sealed. Both stores open on the sheet's own first row, so the
     # title, the label and the room are in the frame - a Play crop at 390 opened
-    # inside the form with B-03 already cut away. App Store stops at 1922/1926,
-    # in the paper under the note field and above the next heading (English ink
-    # resumes at 1926, Arabic at 1930). Play cannot have a clean cut and a
-    # 1660-row window at once - the only blank bands below the status list are
-    # 1397-1462 and 1871-1925, 474 rows apart - so Play stops in the first and
-    # the phone card ends shorter than the canvas rather than cutting the note
-    # field in half.
+    # inside the form with B-03 already cut away. Measured at 790d648: App Store
+    # stops at 1920/1924, in the paper under the note field and above the next
+    # heading, and Play at 1430/1434, in the gap after the status list; the note
+    # field is below both. An earlier pass cut at 2410/2412 and sliced the photo
+    # button in half, because those numbers were solved on the captures before
+    # the clock pin moved the form up.
     dict(
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (2410, 2412), "play": (1430, 1434)},
+        bottom={"apple": (1920, 1924), "play": (1430, 1434)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -97,20 +98,6 @@ FRAMES = [
     ),
 ]
 
-SEARCH = {
-    "capture": "records_b",
-    # The graphic's phone opens at the crop's first row, so that row is an edge
-    # like any other and gets the same test: the card's top must land in the gap
-    # between two rows, in each language. 560 sits in an English gap; Arabic rows
-    # sit at different heights and 560 lands inside one, cutting the row above
-    # K-01 in half, so Arabic opens at 640.
-    "offset": (560, 640),
-    "bottom": 2300,
-    "claim_en": "One list of every box you own",
-    "claim_ar": "قائمة واحدة بكل صندوق تملكه",
-    "phone_top": 900,
-    "headline_size": 104,
-}
 FEATURE = {
     # Text only: at this size a device box would have to be shrunk or stretched to
     # hold a real screen, and either tells the reader something untrue about the

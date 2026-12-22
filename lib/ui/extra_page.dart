@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -21,7 +22,7 @@ class ExtraPage extends StatelessWidget {
     final records = c.sortedRecords;
     final dateField = c.spec.record.dateField;
 
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     final week = today.add(const Duration(days: 7));
 
