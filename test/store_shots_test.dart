@@ -163,6 +163,12 @@ Future<void> _loadFonts() async {
 }
 
 String? _skipReason;
+// The gate is a trap worth naming where it lives. Without the define this test
+// SKIPS rather than fails, and _shoot skips a frame whose file already exists, so
+// a run without --dart-define=CAPTURE_MODE=true into a populated capture
+// directory reports success and writes nothing. Two silent behaviours compounding
+// into a confident green: if the shoot command looks like it worked, check that
+// the capture mtimes moved before believing it.
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
 Future<AppController> _boot({required bool arabic}) async {
