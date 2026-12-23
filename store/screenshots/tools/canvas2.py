@@ -12,10 +12,14 @@ PROFILES = {
                   head_top=250, steps=(104, 92, 84, 76), sub=44, sub_small=40, sub_w=1000,
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120),
+    # The phone is as wide as the frame can show at full screen height: a 9:16
+    # capture drawn at 396 CSS px needs 1749 px of card at the old 984 px width,
+    # and the canvas has 1405 - so the card clipped the bottom fifth of every
+    # screen. 790 px is what fits: 790 * 16/9 = 1405, the whole screen, no clip.
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
-                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=984,
-                 phone_scale=984/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=790,
+                 phone_scale=790/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
 }
 
 
@@ -74,7 +78,22 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     cap = H - phone_top + int(30 * W / 1290)
     # Card height: the build fills this in from a measurement pass. Left as the
     # frame-bottom cap here so the HTML renders sensibly on its own.
-    phone_h = cap if phone_h is None else min(max(int(phone_h), pr["floor"]), cap)
+    # A requested height is the height of the crop the card holds, so it is used
+    # as given. The floor and the cap are what this canvas has room for, and
+    # neither may override the crop: the floor left 22 px of blank paper under
+    # movingday's Apple cards, and the cap clipped the bottom fifth off every Play
+    # frame in the fleet - real pixels of a screen nobody could see all of. A card
+    # that does not fit is a composition error, so it is refused here and the
+    # profile's phone width is what has to change.
+    if phone_h is None:
+        phone_h = cap
+    else:
+        phone_h = int(phone_h)
+        if phone_h > cap:
+            raise SystemExit(
+                "card height: the crop needs %d px, this canvas has %d at this "
+                "caption - narrow the profile's phone_w to %d px"
+                % (phone_h, cap, int(pr["phone_w"] * cap / phone_h)))
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
