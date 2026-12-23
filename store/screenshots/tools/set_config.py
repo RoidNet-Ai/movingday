@@ -32,7 +32,8 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_commit": "790d648",
+    "captures_dir_play": "store/captures_play",
+    "captures_commit": "91c0ae4",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -44,8 +45,8 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
-        offset={"apple": (205, 210), "play": (205, 210)},
-        bottom={"apple": (1900, 1800), "play": (1865, 1800)},
+        offset={"apple": (205, 210), "play": (0, 0)},
+        bottom={"apple": (1900, 1800), "play": (1920, 1920)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
     ),
@@ -55,8 +56,8 @@ FRAMES = [
     # sliced row in the frame; this state ends in paper below the group card.
     dict(
         capture="records_b",
-        offset={"apple": (205, 285), "play": (580, 640)},
-        bottom={"apple": (2248, 2286), "play": (2248, 2286)},
+        offset={"apple": (205, 285), "play": (20, 20)},
+        bottom={"apple": (2248, 2286), "play": (1920, 1920)},
         cap_en="Every box, where it goes, and the day it is needed",
         cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
     ),
@@ -66,8 +67,8 @@ FRAMES = [
     # gap under a card (apple: 14/15 rows of it, play: 22/23).
     dict(
         capture="chapter",
-        offset={"apple": (0, 0), "play": (35, 295)},
-        bottom={"apple": (2090, 2016), "play": (1690, 1820)},
+        offset={"apple": (0, 0), "play": (0, 0)},
+        bottom={"apple": (2090, 2016), "play": (1920, 1920)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
@@ -83,7 +84,7 @@ FRAMES = [
     dict(
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (1920, 1924), "play": (1430, 1434)},
+        bottom={"apple": (1920, 1924), "play": (1920, 1920)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -91,8 +92,8 @@ FRAMES = [
     # the weight of each box, worked out from the boxes already listed.
     dict(
         capture="tools",
-        offset={"apple": (0, 0), "play": (100, 220)},
-        bottom={"apple": (1760, 1510), "play": (1760, 1510)},
+        offset={"apple": (0, 0), "play": (0, 0)},
+        bottom={"apple": (1760, 1510), "play": (1920, 1920)},
         cap_en="What the van holds, and what each box adds to the load",
         cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
     ),

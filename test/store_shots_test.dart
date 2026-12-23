@@ -32,7 +32,25 @@ import 'package:movingday/ui/library_page.dart';
 import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 
-String captureDir() => 'store/captures';
+// Play is shot as its own pass: a frame must show the app laid out for a
+// 9:16 phone, not a 6.7-inch screen squeezed into that window. The pass is
+// selected from outside so one test file serves both stores.
+const _captureSubdir =
+    String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+const _shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: '');
+
+String captureDir() {
+  final d = Directory.current;
+  if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
+  return 'store/$_captureSubdir';
+}
+
+/// The physical size for this pass: the documented default, or SHOT_SIZE.
+Size _physicalSize() {
+  if (_shotSize.isEmpty) return const Size(390 * 3, 844 * 3);
+  final parts = _shotSize.split('x');
+  return Size(double.parse(parts[0]), double.parse(parts[1]));
+}
 
 Map<String, Object?> _box(String id, String label, String room, String status,
         String needed, bool fragile, String note) =>
@@ -214,7 +232,7 @@ void main() {
       debugDisableShadows = false;
       addTearDown(() => debugDisableShadows = true);
 
-      tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+      tester.view.physicalSize = _physicalSize();
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
@@ -314,8 +332,14 @@ void main() {
         // a different page: count from the other end or every Arabic frame is
         // filed under the English page's name.
         final slot = arabic ? nav.length - 1 - i : i;
-        final x = (slot + 0.5) * 390 / nav.length;
-        await tester.tapAt(Offset(x, 844 - 32));
+        // The nav bar sits at the bottom of whatever screen this pass shoots, so
+        // the tap is placed against the view's own logical size. Pinned to 390x844
+        // it landed below the 360x640 Play screen, the tap hit nothing, and five
+        // Play captures came back as the home screen - byte-identical, so only the
+        // frames showed it.
+        final logical = tester.view.physicalSize / tester.view.devicePixelRatio;
+        final x = (slot + 0.5) * logical.width / nav.length;
+        await tester.tapAt(Offset(x, logical.height - 32));
         await tester.pump(const Duration(milliseconds: 400));
         await shot(nav[i]);
       }
