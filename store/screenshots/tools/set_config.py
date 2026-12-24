@@ -68,11 +68,19 @@ FRAMES = [
     dict(
         capture="chapter",
         offset={"apple": (0, 0), "play": (0, 0)},
-        # Play stops at 1900 in Arabic, not at the capture's own edge: the app's
-        # last visible row there is the top of a card label, so ending at 1920
-        # put a line sliced through the glyphs at the frame's bottom. 1900 is the
-        # blank paper above it (ink starts at 1902), and the English capture has
-        # no ink after 1840 at all.
+        # Play stops at 1900 in Arabic, one row before the next card's label
+        # starts, and it is the least-bad of three cuts. The capture's own rows
+        # 1902-1919 carry the top of the next card's label: at 1920 the frame
+        # ended with that line sliced through the glyphs, which is the defect
+        # this cut exists to avoid. At 1828 the frame would end in the paper gap
+        # between the cards, but the phone card would then be 1276 px tall
+        # against 1341 on every other Play frame - frame 03 alone shorter than
+        # its siblings in Arabic. At 1900 the phone is 1326 px, within 1% of the
+        # other nine, and the last rows are the next card's white body with no
+        # text in them: a row continuing below the edge, which is a scroll. The
+        # item label itself is whole and inside the frame, ink band 1698-1744.
+        # The English capture has no ink after 1828 and ends on paper at its own
+        # edge, so en/03 closes on paper and ar/03 closes on the next card.
         bottom={"apple": (2090, 2016), "play": (1920, 1900)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
