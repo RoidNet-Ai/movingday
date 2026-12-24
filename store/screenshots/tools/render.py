@@ -231,6 +231,49 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
 
 
 
+FILL_ROWS = []
+
+
+def fill_pct(path):
+    """How far down the frame the art reaches, as a share of its height.
+
+    Measured on the composed PNG, not on the capture: the number this answers is
+    how much of the canvas the phone and the headline actually use, so a frame
+    whose card stops high leaves paper under it and a frame whose card runs off
+    the bottom reads 100. Background is the commonest colour at the frame's own
+    edges, which is the paper the compositor draws.
+    """
+    from collections import Counter
+    from PIL import Image
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        px = im.load()
+        edge = Counter()
+        for y in (0, 1, h - 2, h - 1):
+            for x in range(0, w, max(1, w // 200)):
+                edge[px[x, y]] += 1
+        for x in (0, 1, w - 2, w - 1):
+            for y in range(0, h, max(1, h // 200)):
+                edge[px[x, y]] += 1
+        bg = edge.most_common(1)[0][0]
+        step = max(1, w // 200)
+        need = max(2, int((w // step) * 0.004))
+        last = None
+        for y in range(h):
+            ink = 0
+            for x in range(0, w, step):
+                c = px[x, y]
+                if (abs(c[0] - bg[0]) > 24 or abs(c[1] - bg[1]) > 24
+                        or abs(c[2] - bg[2]) > 24):
+                    ink += 1
+                    if ink > need:
+                        break
+            if ink > need:
+                last = y
+    return 0.0 if last is None else (last + 1) / h * 100.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -277,6 +320,22 @@ def main():
             # shows, and the store tree schema keeps that banner out.
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 1
+    # The fill table, one row per frame, written by the pass that measured it.
+    # A frame that was not rendered has no row; a table a program writes cannot
+    # carry a number nobody measured.
+    for dirpath, _dirs, names in sorted(os.walk(args.out)):
+        if "graphics" in dirpath:
+            continue
+        for n in sorted(names):
+            if n.lower().endswith(".png"):
+                p = os.path.join(dirpath, n)
+                FILL_ROWS.append((os.path.relpath(p, args.out), fill_pct(p)))
+    print("")
+    print("fill table - one row per frame, measured on the composed png")
+    print("  frame                          fill")
+    for rel, pct in sorted(FILL_ROWS):
+        print("  %-30s %5.1f" % (rel, pct))
+
     mpath = manifest.write(args.out, root)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 

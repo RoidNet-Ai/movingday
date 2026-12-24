@@ -99,3 +99,26 @@ looks fine until someone reads the caption.
 A number split by spaces is laid out in the paragraph direction, so
 `+90 532 000 00 00` came out with its groups in the wrong order. Seed phone
 numbers as one unbroken run (`05320000000`), the way the app prints its own dates.
+
+## Which guards run here, and the one that cannot
+
+Three of the four lane guards run on this app's sets:
+
+- **bar and edge**: `render.py`'s `_require_gap` refuses a crop whose cut falls on
+  a line, and every frame is built from a capture cropped at measured rows, so a
+  sliced line is refused before a frame exists.
+- **stall**: `check_frames.py` grades a repeated screen twice. `STALLED` means the
+  two files are the same bytes - a harness that did not move between shots - and
+  it fails the run whatever the audit flag says, because the same bytes cannot be
+  two screens. `SUSPECT` means at most 2% of the screen differs: that can be two
+  screens that really are alike, so it is reported and fails unless exempted.
+- **covered is not cut**: content continuing under a pinned control is the
+  layout; a line whose glyphs are sliced is the defect. The edge test above is
+  what tells them apart.
+
+The **window** guard does not run here and cannot: it refuses a frame whose ui
+dump names a package that is not the app's, and these captures are widget-test
+goldens with no device and no dump. That is a gap, not a pass - a frame from this
+lane can carry nothing but the app's own tree, so the guard has nothing to catch,
+but no dump means no evidence either way and this file says so rather than
+letting a green run imply the check ran.
