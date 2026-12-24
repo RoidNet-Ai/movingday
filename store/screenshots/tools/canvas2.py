@@ -12,14 +12,22 @@ PROFILES = {
                   head_top=250, steps=(104, 92, 84, 76), sub=44, sub_small=40, sub_w=1000,
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120),
-    # The phone is as wide as the frame can show at full screen height: a 9:16
-    # capture drawn at 396 CSS px needs 1749 px of card at the old 984 px width,
-    # and the canvas has 1405 - so the card clipped the bottom fifth of every
-    # screen. 790 px is what fits: 790 * 16/9 = 1405, the whole screen, no clip.
+    # THE FIT, because three numbers here have to agree and two of them did not.
+    # A Play capture is 1080x1920, drawn at 396 CSS px wide, so it is 704 CSS px
+    # tall; at scale s the card is 704*s px. The canvas is 1920 and the phone
+    # starts at phone_top 540, so the card has 1920 - 540 = 1380 px before it
+    # runs off the bottom edge, and 40 px of that is the paper the frame wants
+    # under the phone. 1340 / 704 = 1.903, so s = 754/396 and the card is 1341 px,
+    # ending at 1881 with 39 px of paper below it.
+    # At the old 984 px width the card was 1749 px and the canvas cut the bottom
+    # 370 - the app's own nav bar and its labels, sliced through the glyphs on
+    # every Play frame. At 790 the card was 1404 px and still reached the edge
+    # (540 + 1404 = 1944), so its last 24 rows were cut. Neither is a crop the
+    # frame can show: the whole screen has to fit inside the canvas.
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
-                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=790,
-                 phone_scale=790/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
+                 phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
 }
 
 

@@ -148,6 +148,27 @@ def check(root):
               "the head %s but cannot prove the captures match it" % head[:7],
               file=sys.stderr)
         return head
+    # An object that is absent from the clone is not evidence about the
+    # captures. A depth-1 clone has no history at all, and this used to print
+    # "captures_commit is not an ancestor of the head" - a verdict - when what it
+    # meant was "I cannot see the history". Same rule as a witness that cannot
+    # run: deepen the clone and look again, and if it is still absent say
+    # UNVERIFIED rather than judging the frames.
+    if not git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+        for fetch in (["fetch", "--deepen=200", "--quiet"],
+                      ["fetch", "--unshallow", "--quiet"]):
+            print("note: %s is not in this clone; trying git %s"
+                  % (stamped[:7], " ".join(fetch)), file=sys.stderr)
+            subprocess.run(["git", "-C", root] + fetch, capture_output=True)
+            if git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+                break
+        if not git_ok(root, "cat-file", "-e", stamped + "^{commit}"):
+            raise SystemExit(
+                "UNVERIFIED: the stamped commit %s is not in this clone, so the "
+                "captures cannot be dated. That is not a finding about the frames - "
+                "the history is absent, not the stamp wrong. Deepen the clone "
+                "(git fetch --unshallow) or re-shoot at the head %s."
+                % (stamped[:7], head[:7]))
     if git_ok(root, "merge-base", "--is-ancestor", stamped, head) is False:
         raise SystemExit(
             "captures_commit %s is not an ancestor of the head %s. Delete %s, "

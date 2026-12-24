@@ -68,7 +68,12 @@ FRAMES = [
     dict(
         capture="chapter",
         offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (2090, 2016), "play": (1920, 1920)},
+        # Play stops at 1900 in Arabic, not at the capture's own edge: the app's
+        # last visible row there is the top of a card label, so ending at 1920
+        # put a line sliced through the glyphs at the frame's bottom. 1900 is the
+        # blank paper above it (ink starts at 1902), and the English capture has
+        # no ink after 1840 at all.
+        bottom={"apple": (2090, 2016), "play": (1920, 1900)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),

@@ -21,13 +21,21 @@ checklist and the form up, so the old bottoms (chapter 2295/2220, editor
 2410/2412) ended inside a card and sliced the photo button. Every cut above was
 measured again on the new captures; none of them was carried over.
 
-Play has a hard crop limit. The phone box is 1405 px tall on the 1080-wide
-canvas and one capture row draws 0.841 px, so the frame shows about 1671 capture
-rows from the top of its crop. A crop longer than that is clipped by the canvas
-and the last visible row is whatever sits 1671 rows down, gap or not: play
-chapter at offset 35 and bottom 1886 lost its gap and ended inside a card.
-On Play the offset chooses where the frame ends. Crops are set to 1660 rows
-where a gap allows it, and shorter where the gap falls earlier.
+Play no longer has a crop limit, because the phone was shrunk until the whole
+screen fits. The fit, so the next person does not have to rediscover it: a
+1080x1920 capture drawn at 396 CSS px wide is 704 CSS px tall, and at scale s
+the card is 704*s px. The phone starts at 540 and the canvas is 1920, so the
+card has 1380 px before it runs off the bottom, 40 of which is the paper the
+frame wants under the phone. 1340/704 = 1.903, which is 754/396, so the card is
+1341 px and ends at 1881 with 39 px of paper below it.
+
+The old numbers here were 984 px wide and 0.841 px per row, with crops set to
+1660 rows "and the canvas edge does the cutting". That was wrong twice over: at
+984 the card was 1749 px and the canvas cut the last 370, and 1660 rows is
+itself past the 1641 that fitted, so even the documented number clipped. What
+the canvas was cutting was the app's own nav bar, slicing its labels through the
+glyphs on all ten Play frames in both languages. A whole screen with paper under
+it reads as a device; a sliced nav bar reads as a mistake.
 
 Two harness faults that produced captures which looked right and were not:
 
