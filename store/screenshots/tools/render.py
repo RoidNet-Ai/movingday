@@ -235,44 +235,45 @@ FILL_ROWS = []
 
 
 def fill_pct(path):
-    """How far down the frame the art reaches, as a share of its height.
+    """Share of the frame's height its art reaches, measured against its own paper.
 
-    Measured on the composed PNG, not on the capture: the number this answers is
-    how much of the canvas the phone and the headline actually use, so a frame
-    whose card stops high leaves paper under it and a frame whose card runs off
-    the bottom reads 100. Background is the commonest colour at the frame's own
-    edges, which is the paper the compositor draws.
+    The paper is taken per row from that row's own edge pixels, not from one
+    colour sampled at the frame's border: rentledger's canvas is a gradient, and
+    a single sampled colour made all four of its English Play frames read 100.0 -
+    the reading that means the art ran off the bottom edge. On this app's flat
+    canvas the row-local measurement returns the same numbers as before.
     """
     from collections import Counter
     from PIL import Image
+    TOL, MARGIN = 24, 0.06
     with Image.open(path) as im:
         im = im.convert("RGB")
         w, h = im.size
         px = im.load()
-        edge = Counter()
-        for y in (0, 1, h - 2, h - 1):
-            for x in range(0, w, max(1, w // 200)):
-                edge[px[x, y]] += 1
-        for x in (0, 1, w - 2, w - 1):
-            for y in range(0, h, max(1, h // 200)):
-                edge[px[x, y]] += 1
-        bg = edge.most_common(1)[0][0]
-        step = max(1, w // 200)
-        need = max(2, int((w // step) * 0.004))
-        last = None
+        margin = max(2, int(w * MARGIN))
+        step = max(1, (w - 2 * margin) // 240)
+        xs = list(range(margin, w - margin, step))
+        need = max(2, int(len(xs) * 0.02))
+        last = 0
         for y in range(h):
+            c = Counter()
+            for x in range(margin):
+                c[px[x, y]] += 1
+                c[px[w - 1 - x, y]] += 1
+            paper = c.most_common(1)[0][0] if c else None
+            if paper is None:
+                continue
             ink = 0
-            for x in range(0, w, step):
-                c = px[x, y]
-                if (abs(c[0] - bg[0]) > 24 or abs(c[1] - bg[1]) > 24
-                        or abs(c[2] - bg[2]) > 24):
+            for x in xs:
+                q = px[x, y]
+                if (abs(q[0] - paper[0]) > TOL or abs(q[1] - paper[1]) > TOL
+                        or abs(q[2] - paper[2]) > TOL):
                     ink += 1
                     if ink > need:
                         break
             if ink > need:
                 last = y
-    return 0.0 if last is None else (last + 1) / h * 100.0
-
+        return 100.0 * (last + 1) / h
 
 def main():
     ap = argparse.ArgumentParser()
