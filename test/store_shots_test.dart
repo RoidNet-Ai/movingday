@@ -39,6 +39,12 @@ const _captureSubdir =
     String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
 const _shotSize = String.fromEnvironment('SHOT_SIZE', defaultValue: '');
 
+// The density a pass is shot at. A phone frame is 3x; an iPad frame is 2x,
+// because Apple wants 2064x2752 and that is 1032x1376 points at 2x. Keeping the
+// density out of the size string means one pass can be a phone at 3x and the
+// next a tablet at 2x without either one guessing.
+const _shotDpr = String.fromEnvironment('SHOT_DPR', defaultValue: '3');
+
 String captureDir() {
   final d = Directory.current;
   if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
@@ -233,7 +239,7 @@ void main() {
       addTearDown(() => debugDisableShadows = true);
 
       tester.view.physicalSize = _physicalSize();
-      tester.view.devicePixelRatio = 3;
+      tester.view.devicePixelRatio = double.parse(_shotDpr);
       addTearDown(tester.view.reset);
 
       final controller = await _boot(arabic: arabic);
@@ -255,7 +261,7 @@ void main() {
         final boundary =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         await tester.runAsync(() async {
-          final image = await boundary.toImage(pixelRatio: 3.0);
+          final image = await boundary.toImage(pixelRatio: double.parse(_shotDpr));
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           File('${captureDir()}/${lang}_$name.png')
               .writeAsBytesSync(bytes!.buffer.asUint8List());
