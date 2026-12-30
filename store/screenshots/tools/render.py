@@ -330,7 +330,7 @@ def main():
     langs = [x for x in args.langs.split(",") if x]
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
+        if args.profile in ("apple", "both", "all"):
             for i, s in enumerate(cfg.FRAMES, start=1):
                 # A frame can be held for one language: the number stays reserved
                 # so the set does not have to be renumbered when it comes back.
@@ -351,7 +351,7 @@ def main():
                 frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
                       profile="ipad")
                 made += 1
-        if args.profile in ("play", "both"):
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.FRAMES, start=1):
                 if lang in s.get("hold", ()):
                     continue
