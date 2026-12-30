@@ -473,17 +473,6 @@ void main() {
       drain();
       await shot('timeline');
 
-      // A box that already exists, opened in the editor: a filled form is what
-      // the screen looks like in use, and it is taller than the blank one.
-      final filled = controller.sortedRecords.isNotEmpty
-          ? controller.sortedRecords.first
-          : null;
-      if (filled != null) {
-        await pumpPage(RecordEditorPage(record: filled));
-        drain();
-        await shot('detail');
-      }
-
       // The guide scrolled past its first cards, and the settings page past its
       // first rows: both pages are longer than one screen and the top of them is
       // already in the set. A frame that shows the second half is a different
