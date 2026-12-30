@@ -76,7 +76,7 @@ text: Kitchen
 text: Bathroom
 text: Office
 text: Storage
-text: $930
+text: $890
 text: Total
 text: S-01
 text: 28 Dec 2026 · Storage
@@ -94,7 +94,6 @@ text: 22 Dec 2026 · Office
 text: $200
 text: K-03
 text: 21 Dec 2026 · Kitchen
-text: $40
 text: L-02
 text: 21 Dec 2026 · Living room
 text: $60

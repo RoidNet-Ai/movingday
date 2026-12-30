@@ -79,7 +79,7 @@ text: The day is logistics, not packing. Everything is already in a box.
 text: 1 of 10 steps
 text: The first week
 text: Unpack in the order you actually live, not the order you packed.
-text: 0 of 8 steps
+text: 3 of 8 steps
 text: Box wall
 text: Boxes
 text: Load
