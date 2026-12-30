@@ -140,6 +140,108 @@ Future<File?> buildPdfReport(
   }
 }
 
+
+/// A printable sheet of box labels: one label per box, cut on the dashed edge.
+///
+/// The label carries what a person needs at the open end of a move without
+/// opening the box: the box's own name, its room, how many things are listed in
+/// it and what it is worth. A marker or a printer both work, so the sheet is
+/// plain text on a light background with a rule around each label rather than a
+/// picture of a label.
+Future<File?> buildLabelSheet(
+  AppController c,
+  List<Map<String, dynamic>> records,
+) async {
+  try {
+    final arabic = c.arabic;
+    final s = c.strings;
+    final baseData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Regular.ttf'
+        : 'assets/fonts/noto/NotoSans-Regular.ttf');
+    final boldData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Bold.ttf'
+        : 'assets/fonts/noto/NotoSans-Bold.ttf');
+    final base = pw.Font.ttf(baseData);
+    final bold = pw.Font.ttf(boldData);
+
+    final titleField = c.spec.record.titleField;
+    final groupField = c.spec.record.groupField;
+    final amountField = c.spec.record.amountField;
+
+    pw.Widget label(Map<String, dynamic> record) {
+      final title = '${record[titleField] ?? ''}';
+      final group = groupField.isEmpty
+          ? ''
+          : c.spec.choiceText(groupField, '${record[groupField] ?? ''}', arabic);
+      final amount = amountField.isEmpty
+          ? ''
+          : formatAmount(c.amountOf(record), c.currency, arabic: arabic);
+      return pw.Container(
+        width: 240,
+        height: 120,
+        padding: const pw.EdgeInsets.all(10),
+        decoration: pw.BoxDecoration(
+          border: pw.Border.all(color: PdfColors.grey500, width: 0.8),
+          borderRadius: pw.BorderRadius.circular(6),
+        ),
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text(
+              title.isEmpty ? s.t('none') : title,
+              style: pw.TextStyle(font: bold, fontSize: 20),
+              maxLines: 2,
+            ),
+            pw.SizedBox(height: 4),
+            if (group.isNotEmpty)
+              pw.Text(group, style: pw.TextStyle(font: base, fontSize: 11)),
+            pw.Spacer(),
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                if (amount.isNotEmpty)
+                  pw.Text(amount, style: pw.TextStyle(font: base, fontSize: 9)),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    final doc = pw.Document();
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.all(28),
+        build: (context) => [
+          pw.Text(
+            c.spec.name(arabic),
+            style: pw.TextStyle(font: bold, fontSize: 16),
+          ),
+          pw.SizedBox(height: 4),
+          pw.Text(
+            s.t('labelsIntro'),
+            style: pw.TextStyle(font: base, fontSize: 9, color: PdfColors.grey700),
+          ),
+          pw.SizedBox(height: 12),
+          pw.Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [for (final record in records) label(record)],
+          ),
+        ],
+      ),
+    );
+
+    final dir = await getTemporaryDirectory();
+    final file = File(p.join(dir.path, '${c.spec.id}-labels.pdf'));
+    await file.writeAsBytes(await doc.save());
+    return file;
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<File> backupFile(AppController c) async {
   final dir = await getTemporaryDirectory();
   final file = File(p.join(dir.path, '${c.spec.id}-backup.json'));

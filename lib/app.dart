@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads/ad_flow.dart';
+import 'core/ads/banner_ad_bar.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -59,7 +62,14 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
     if (resumed != _resumed) setState(() => _resumed = resumed);
+    // Coming back to the app is the one moment the app-open placement is
+    // allowed. AdFlow caps it, so flipping between apps does not become a
+    // stream of ads.
+    if (resumed && !_wasResumed) unawaited(AdFlow.onResume());
+    _wasResumed = resumed;
   }
+
+  bool _wasResumed = true;
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +128,18 @@ Future<void> _rememberIntroSeen() async {
   await prefs.setBool('intro_seen', true);
 }
 
+/// The home tab, reachable from anywhere. The discount screen closes onto home
+/// rather than onto whatever tab the person happened to be on, and this is the
+/// one hook that lets a sheet ask the shell to move without the sheet owning a
+/// navigator of its own.
+class ShellHome {
+  ShellHome._();
+
+  static void Function()? _go;
+
+  static void request() => _go?.call();
+}
+
 class RootShell extends StatefulWidget {
   const RootShell({super.key});
 
@@ -127,6 +149,58 @@ class RootShell extends StatefulWidget {
 
 class _RootShellState extends State<RootShell> {
   int _index = 0;
+  DateTime? _lastBack;
+
+  /// How long the second back press has to arrive for it to count as "again".
+  static const Duration backWindow = Duration(seconds: 2);
+
+  @override
+  void initState() {
+    super.initState();
+    ShellHome._go = _goHome;
+  }
+
+  @override
+  void dispose() {
+    if (ShellHome._go == _goHome) ShellHome._go = null;
+    super.dispose();
+  }
+
+  void _goHome() {
+    if (!mounted) return;
+    if (_index != 0) setState(() => _index = 0);
+  }
+
+  /// The Android back button, in one place.
+  ///
+  /// On a tab that is not home, back returns to home and the app stays open. On
+  /// home, the first press says what a second press will do and the app stays
+  /// open; a second press inside [backWindow] leaves. Pages pushed on top of
+  /// the shell are their own routes, so back inside one of them pops one step
+  /// and never reaches this handler.
+  void _onBack(bool didPop, Object? result) {
+    if (didPop) return;
+    if (_index != 0) {
+      _goHome();
+      return;
+    }
+    final now = DateTime.now();
+    final last = _lastBack;
+    if (last != null && now.difference(last) < backWindow) {
+      SystemNavigator.pop();
+      return;
+    }
+    _lastBack = now;
+    final c = AppScope.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(c.strings.t('backToExit')),
+          duration: backWindow,
+        ),
+      );
+  }
 
   static const Map<String, Widget> _pages = {
     'records': RecordsPage(),
@@ -204,33 +278,63 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    final theme = Theme.of(context);
+    // Tab labels are the one place a raised text scale has nowhere to go: five
+    // destinations share 320 dp, and a label that cannot wrap pushes the row
+    // past the screen edge. The bar keeps its own readable size and the rest of
+    // the app follows the system scale untouched.
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: _onBack,
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    for (final id in nav)
+                      _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: IndexedStack(
-                index: _index,
-                children: [
-                  for (final id in nav) _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
+            // The banner lives above the bar, so it is one strip at the bottom
+            // of every tab rather than a block that pushes content around per
+            // page. It draws nothing at all when it has no fill.
+            const BannerAdBar(),
+            MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: scaler),
+              child: NavigationBar(
+                selectedIndex: _index,
+                onDestinationSelected: (i) {
+                  if (i == _index) return;
+                  setState(() => _index = i);
+                  // A tab change is the app's most natural break: the person
+                  // finished one job and started another.
+                  unawaited(AdFlow.atBreak());
+                },
+                destinations: [
+                  for (final id in nav)
+                    NavigationDestination(
+                      icon: Icon(_icon(id, c.spec.signatureIcon, false)),
+                      selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
+                      label: _label(id, s),
+                      tooltip: _label(id, s),
+                    ),
                 ],
               ),
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          for (final id in nav)
-            NavigationDestination(
-              icon: Icon(_icon(id, c.spec.signatureIcon, false)),
-              selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
-              label: _label(id, s),
-            ),
-        ],
       ),
     );
   }

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/seed_example.dart';
 
 import '../core/l10n.dart';
+import '../core/billing.dart';
 import 'spec.dart';
 
 const Map<String, String> currencySymbols = {
@@ -248,6 +249,23 @@ class AppController extends ChangeNotifier {
 
   String profileValue(String fieldId) => profile[fieldId] ?? '';
 
+  /// The date the whole plan hangs off. Stored beside the profile so every
+  /// screen that needs it - the checklist dates, the timeline buckets - reads
+  /// one value instead of each holding its own copy.
+  DateTime? get moveDate {
+    final raw = _prefs.getString('movedate');
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  Future<void> setMoveDate(DateTime? date) async {
+    if (date == null) {
+      await _prefs.remove('movedate');
+    } else {
+      await _prefs.setString('movedate', date.toIso8601String());
+    }
+    notifyListeners();
+  }
+
   /// An empty answer removes the field rather than storing a blank, so the
   /// page can say "not filled in" without a second notion of empty.
   Future<void> saveProfileValue(String fieldId, String value) async {
@@ -430,7 +448,14 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// Free boxes are the spec's free limit plus anything earned by watching a
+  /// rewarded ad. Pro lifts the limit entirely.
+  int get freeLimit => spec.freeLimit + Billing.bonusBoxes;
+
+  bool get atFreeLimit => !Billing.isPro.value && records.length >= freeLimit;
+
+  bool get nearFreeLimit =>
+      !Billing.isPro.value && records.length >= (freeLimit * 0.8).floor();
 
   // Checklist progress -----------------------------------------------------
 

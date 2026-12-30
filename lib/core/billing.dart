@@ -9,23 +9,27 @@ import 'iap_config.dart';
 /// The gate is always `!isPro`: it is never conditioned on RevenueCat being
 /// configured, so a missing key leaves free content open and paid content
 /// locked, and a cached entitlement still unlocks a paid user who is offline.
+/// A failed check is a locked app, never an open one.
 class Billing {
   Billing._();
 
   static const String _cacheKey = 'pro_entitlement';
+  static const String _bonusKey = 'bonus_boxes';
 
   static final ValueNotifier<bool> isPro = ValueNotifier<bool>(false);
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
+  /// Extra free boxes a person earned by watching a rewarded ad. Kept in the
+  /// store rather than in a widget so the offer survives a restart.
+  static int bonusBoxes = 0;
 
   static bool get gating => !isPro.value;
 
   static Future<void> start() async {
     final prefs = await SharedPreferences.getInstance();
     isPro.value = prefs.getBool(_cacheKey) ?? false;
+    bonusBoxes = prefs.getInt(_bonusKey) ?? 0;
     configured = !kIsWeb && IapConfig.revenueCatApiKey.isNotEmpty;
     if (!configured) {
       debugPrint('Billing: unconfigured (no SDK key), gate stays closed');
@@ -48,42 +52,59 @@ class Billing {
     await prefs.setBool(_cacheKey, active);
   }
 
-  /// The packages the paywall shows, in order. Empty when billing is
-  /// unconfigured or the store has nothing yet; the paywall then says so
-  /// instead of inventing a price.
   /// Test hook: lets a widget test render the paywall without a store.
   @visibleForTesting
   static List<Package>? debugPackages;
 
-  static Future<List<Package>> packages() async {
-    if (debugPackages != null) return debugPackages!;
+  /// Test hook for the discount sheet.
+  @visibleForTesting
+  static List<Package>? debugDiscountPackages;
+
+  static Future<void> addBonusBoxes(int count) async {
+    if (count <= 0) return;
+    bonusBoxes += count;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_bonusKey, bonusBoxes);
+  }
+
+  /// The packages of one offering, in the order the config lists them. Empty
+  /// when billing is unconfigured or the store has nothing yet; the screen then
+  /// says so instead of inventing a price.
+  static Future<List<Package>> packagesFor(String offeringId) async {
+    if (offeringId == IapConfig.discountOfferingId && debugDiscountPackages != null) {
+      return debugDiscountPackages!;
+    }
+    if (offeringId == IapConfig.defaultOfferingId && debugPackages != null) {
+      return debugPackages!;
+    }
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final offering = offerings.getOffering(IapConfig.defaultOfferingId) ??
-          offerings.current;
-      final available = offering?.availablePackages ?? const <Package>[];
-      Package? match(String id) {
+      final offering = offerings.getOffering(offeringId) ??
+          (offeringId == IapConfig.defaultOfferingId ? offerings.current : null);
+      if (offering == null) return const [];
+      final available = offering.availablePackages;
+      if (available.isEmpty) return const [];
+      // An offering lists its own packages. Only the default offering is
+      // filtered against the product list, so a discount offering may carry a
+      // product the main list does not sell.
+      final ordered = <Package>[];
+      for (final id in [...IapConfig.productIds, IapConfig.yearlyDiscount, IapConfig.lifetimeDiscount]) {
         for (final p in available) {
           final storeId = p.storeProduct.identifier;
-          if (storeId == id ||
-              storeId.startsWith('$id:') ||
-              storeId.endsWith('.$id')) {
-            return p;
+          if (storeId == id || storeId.startsWith('$id:') || storeId.endsWith('.$id')) {
+            if (!ordered.any((o) => o.storeProduct.identifier == storeId)) ordered.add(p);
           }
         }
-        return null;
       }
-
-      return [
-        for (final id in IapConfig.productIds)
-          if (match(id) != null) match(id)!,
-      ];
+      return ordered.isEmpty ? available : ordered;
     } catch (e) {
       lastError = '$e';
       return const [];
     }
   }
+
+  static Future<List<Package>> packages() => packagesFor(IapConfig.defaultOfferingId);
 
   static Future<bool> purchase(Package package) async {
     if (!configured) return false;

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import 'widgets.dart';
@@ -56,6 +55,17 @@ class LibraryPage extends StatelessWidget {
                               Icon(Icons.chevron_right, color: p.inkSoft),
                             ],
                           ),
+                          if (chapterDate(c, chapter) != null) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              s.t('chapterDate', {
+                                'date': formatDate(
+                                    chapterDate(c, chapter)!, arabic),
+                              }),
+                              style: theme.textTheme.bodySmall
+                                  ?.copyWith(color: p.primary),
+                            ),
+                          ],
                           if (chapter.subtitle(arabic).isNotEmpty) ...[
                             const SizedBox(height: 4),
                             Text(
@@ -107,11 +117,21 @@ class LibraryPage extends StatelessWidget {
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     );
   }
+}
+
+/// The calendar date a chapter's work belongs to: moving day counted back by
+/// the chapter's own offset. Null until the person sets a move date, which is
+/// the only honest answer before then.
+DateTime? chapterDate(AppController c, ChapterSpec chapter) {
+  final days = chapter.daysBefore;
+  final move = c.moveDate;
+  if (days == null || move == null) return null;
+  return DateTime(move.year, move.month, move.day)
+      .subtract(Duration(days: days));
 }
 
 class ChapterPage extends StatelessWidget {

@@ -10,7 +10,7 @@
  "motif": "boxes",
  "homeVariant": "hero",
  "defaultCurrency": "USD",
- "freeLimit": 20,
+ "freeLimit": 25,
  "private": true,
  "palette": {
   "paper": "#F6F1E8",

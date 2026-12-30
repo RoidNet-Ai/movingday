@@ -270,6 +270,7 @@ class ChapterSpec {
     required this.subtitleEn,
     required this.subtitleAr,
     required this.items,
+    this.daysBefore,
   });
   final String id;
   final String titleEn;
@@ -277,6 +278,11 @@ class ChapterSpec {
   final String subtitleEn;
   final String subtitleAr;
   final List<ItemSpec> items;
+
+  /// How many days before moving day this chapter's work belongs, when the
+  /// content pack says so. Null means the chapter is not tied to the date and
+  /// the screen shows no date for it.
+  final int? daysBefore;
 
   String title(bool arabic) => arabic ? titleAr : titleEn;
   String subtitle(bool arabic) => arabic ? subtitleAr : subtitleEn;
@@ -290,6 +296,7 @@ class ChapterSpec {
         subtitleEn: _s(m, 'subtitleEn'),
         subtitleAr: _s(m, 'subtitleAr'),
         items: _list(m, 'items').map(ItemSpec.fromJson).toList(),
+        daysBefore: m['daysBefore'] is num ? (m['daysBefore'] as num).toInt() : null,
       );
 }
 

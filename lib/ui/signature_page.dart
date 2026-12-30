@@ -2,7 +2,6 @@ import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/l10n.dart';
 import '../data/store.dart';
@@ -268,21 +267,16 @@ class _MoveDateCard extends StatefulWidget {
 }
 
 class _MoveDateCardState extends State<_MoveDateCard> {
-  static const _key = 'movedate';
   DateTime? _date;
   var _loaded = false;
 
   @override
-  void initState() {
-    super.initState();
-    SharedPreferences.getInstance().then((prefs) {
-      if (!mounted) return;
-      final raw = prefs.getString(_key);
-      setState(() {
-        _date = raw == null ? null : DateTime.tryParse(raw);
-        _loaded = true;
-      });
-    });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_loaded) {
+      _date = AppScope.of(context).moveDate;
+      _loaded = true;
+    }
   }
 
   Future<void> _pick() async {
@@ -295,8 +289,7 @@ class _MoveDateCardState extends State<_MoveDateCard> {
     );
     if (picked == null) return;
     setState(() => _date = picked);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, picked.toIso8601String());
+    await AppScope.of(context).setMoveDate(picked);
   }
 
   @override

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
@@ -57,6 +56,28 @@ class _RecordsPageState extends State<RecordsPage> {
     final pending = total - committed;
     final hasMoney = c.spec.record.amountField.isNotEmpty;
 
+    Future<void> labels() async {
+      if (Billing.isPro.value == false) {
+        await showPaywall(context);
+        return;
+      }
+      setState(() => _busy = true);
+      try {
+        final file = await buildLabelSheet(c, filtered);
+        if (file == null) {
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(s.t('exportFailed'))),
+          );
+          return;
+        }
+        await shareFile(file, subject: c.spec.name(c.arabic));
+        await AdFlow.atBreak();
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+    }
+
     Future<void> export({required bool pdf}) async {
       setState(() => _busy = true);
       try {
@@ -103,6 +124,16 @@ class _RecordsPageState extends State<RecordsPage> {
                     text: s.tn('recordsCount', all.length),
                     tone: PillTone.quiet,
                   ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  Billing.isPro.value
+                      ? s.t('planPro')
+                      : s.t('planFree', {
+                          'used': '${all.length}',
+                          'limit': '${c.freeLimit}',
+                        }),
+                  style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -174,6 +205,35 @@ class _RecordsPageState extends State<RecordsPage> {
                       label: s.t('yourRecords'),
                     ),
                   ),
+                if (c.nearFreeLimit) ...[
+                  const SizedBox(height: 14),
+                  SectionCard(
+                    title: s.t('moreBoxesTitle'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(s.t('moreBoxesBody'),
+                            style: theme.textTheme.bodyMedium),
+                        const SizedBox(height: 10),
+                        FilledButton.icon(
+                          onPressed: _busy
+                              ? null
+                              : () async {
+                                  setState(() => _busy = true);
+                                  final earned = await AdFlow.rewarded();
+                                  if (earned) {
+                                    await Billing.addBonusBoxes(5);
+                                    if (mounted) setState(() {});
+                                  }
+                                  if (mounted) setState(() => _busy = false);
+                                },
+                          icon: const Icon(Icons.play_circle_outline, size: 20),
+                          label: Text(s.t('moreBoxesCta')),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 if (filtered.isEmpty)
                   SectionCard(
@@ -202,6 +262,10 @@ class _RecordsPageState extends State<RecordsPage> {
                       ],
                     ),
                   ),
+                if (filtered.length >= 4) ...[
+                  const SizedBox(height: 6),
+                  const InlineAdCard(),
+                ],
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -221,6 +285,12 @@ class _RecordsPageState extends State<RecordsPage> {
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : labels,
+                  icon: const Icon(Icons.print_outlined, size: 20),
+                  label: Text(s.t('printLabels')),
                 ),
                 if (hasMoney && c.records.isNotEmpty) ...[
                   const SizedBox(height: 18),
@@ -255,7 +325,6 @@ class _RecordsPageState extends State<RecordsPage> {
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     ));
