@@ -279,7 +279,6 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    final theme = Theme.of(context);
     // Tab labels are the one place a raised text scale has nowhere to go: five
     // destinations share 320 dp, and a label that cannot wrap pushes the row
     // past the screen edge. The bar keeps its own readable size and the rest of
