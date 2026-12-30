@@ -89,12 +89,62 @@ class RecordDetailPage extends StatelessWidget {
     }
 
     final subtitle = recordSubtitle(c, record);
+    // The label the box wears, drawn at the size you would hold the phone up to
+    // read: the code is what the movers call it, the room is where it goes, and
+    // the mark is the one that has to survive a badly lit van. This is the top of
+    // the page because it is what you look at while writing on the box.
+    final groupField = c.spec.record.groupField;
+    final room = groupField.isEmpty
+        ? ''
+        : c.spec.choiceText(groupField, '${record[groupField] ?? ''}', arabic);
+    final statusField = c.spec.fields.firstWhere(
+      (f) => f.id == 'status',
+      orElse: () => c.spec.fields.first,
+    );
+    final status = c.spec.choiceText(
+        statusField.id, '${record[statusField.id] ?? ''}', arabic);
+    final fragileField = c.spec.fields.firstWhere(
+      (f) => f.isBool,
+      orElse: () => c.spec.fields.first,
+    );
+    final fragile = record[fragileField.id] == true;
 
     return Scaffold(
       appBar: AppBar(title: Text(recordTitle(c, record))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.t('boxLabel'),
+                  style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  recordTitle(c, record),
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (room.isNotEmpty) Pill(text: room, tone: PillTone.quiet),
+                    if (status.isNotEmpty) Pill(text: status),
+                    if (fragile)
+                      Pill(text: s.t('fragile'), tone: PillTone.primary),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
           SectionCard(
             title: subtitle.isEmpty ? s.t('recordDetails') : subtitle,
             child: rows.isEmpty

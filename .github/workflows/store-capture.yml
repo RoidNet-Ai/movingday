@@ -51,7 +51,7 @@ jobs:
         --dart-define=SHOT_SIZE=2064x2752
         --dart-define=SHOT_DPR=2 test/store_shots_test.dart
       artifact_dirs: store/captures store/captures_play store/captures_ipad
-      expected_captures: '72'
+      expected_captures: '84'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.
