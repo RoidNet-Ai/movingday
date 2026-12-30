@@ -1,3 +1,6 @@
+frame: en_chapter.png
+language: en
+screen: chapter
 RootWidget
   View
     RawView
@@ -60,3 +63,18 @@ RootWidget
                                                                                                                       Overlay
                                                                                                                         TickerMode
                                                                                                                         TickerMode
+root: AppScope
+error-widget: absent
+text: The move is decided by what you do before you pack a single box.
+text: Fix the date and work backwards
+text: Every task in a move hangs off one date. Once it is fixed, the checklist order stops being a guess: notice, packing, utilities, cleaning, keys.
+text: Set the move date
+text: Count the weeks left
+text: Give notice the way the lease says
+text: Book the van before the month fills
+text: List what you will not take
+text: Move the utilities and the address
+text: Count backwards from the van
+text: Pack one room at a time, to the end
+text: Book the van for the real size
+text: Six weeks out

@@ -1,3 +1,6 @@
+frame: ar_home.png
+language: ar
+screen: home
 RootWidget
   View
     RawView
@@ -59,3 +62,33 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: يوم النقل: قائمة وصناديق
+text: جدار الصناديق
+text: الخط الزمني
+text: كل صندوق مربّع بلون حالته، وعدد كل حالة بجانبه. اضغط على أي صندوق لفتحه.
+text: يوم الانتقال
+text: حدّد التاريخ
+text: تغيير التاريخ لا يمس صندوقاً: ما حزمته يبقى محزوماً.
+text: 10
+text: صناديق
+text: 3
+text: قابل للكسر
+text: م
+text: 1
+text: أ
+text: 2
+text: 4
+text: 5
+text: ف
+text: 6
+text: 7
+text: و
+text: 8
+text: 9
+text: إضافة
+text: الصناديق
+text: دليل
+text: التحميل
+text: الإعداد

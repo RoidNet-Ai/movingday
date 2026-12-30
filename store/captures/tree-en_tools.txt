@@ -1,3 +1,6 @@
+frame: en_tools.png
+language: en
+screen: tools
 RootWidget
   View
     RawView
@@ -59,3 +62,18 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: CALCULATORS
+text: Load
+text: Every figure is computed on this phone from what you type.
+text: Van size from box count
+text: A rough rule: a small van takes about 15 boxes, a medium 30, a large 60. Use it to compare quotes, not to replace one.
+text: Move cost so far
+text: Add the quotes you have paid and the extras you bought. This is the number to compare against the budget you set.
+text: Cost per box
+text: What the move costs divided by the number of boxes. It makes two quotes comparable even when their totals differ.
+text: Box wall
+text: Boxes
+text: Guide
+text: Setup

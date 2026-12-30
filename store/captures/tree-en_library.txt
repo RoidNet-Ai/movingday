@@ -1,3 +1,6 @@
+frame: en_library.png
+language: en
+screen: library
 RootWidget
   View
     RawView
@@ -59,3 +62,25 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: REFERENCE
+text: Guide
+text: Reference material, checklists and templates, kept offline.
+text: 47 items
+text: Six weeks out
+text: The move is decided by what you do before you pack a single box.
+text: 6 of 18 steps
+text: Packing without chaos
+text: Pack one room at a time and finish it before opening the next.
+text: 3 of 9 steps
+text: Moving day
+text: The day is logistics, not packing. Everything is already in a box.
+text: 1 of 10 steps
+text: The first week
+text: Unpack in the order you actually live, not the order you packed.
+text: 0 of 8 steps
+text: Box wall
+text: Boxes
+text: Load
+text: Setup

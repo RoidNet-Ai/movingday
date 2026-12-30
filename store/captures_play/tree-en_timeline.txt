@@ -1,0 +1,91 @@
+frame: en_timeline.png
+language: en
+screen: timeline
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              AppScope
+                MaterialApp
+                  ScrollConfiguration
+                    HeroControllerScope
+                      WidgetsApp
+                        RootRestorationScope
+                          UnmanagedRestorationScope
+                            RestorationScope
+                              UnmanagedRestorationScope
+                                SharedAppData
+                                  NotificationListener<NavigationNotification>
+                                    Shortcuts
+                                      Focus
+                                        Semantics
+                                          DefaultTextEditingShortcuts
+                                            Shortcuts
+                                              Focus
+                                                Semantics
+                                                  Actions
+                                                    FocusTraversalGroup
+                                                      Focus
+                                                        TapRegionSurface
+                                                          ShortcutRegistrar
+                                                            Shortcuts
+                                                              Focus
+                                                                Semantics
+                                                                  Localizations
+                                                                    Semantics
+                                                                      Directionality
+                                                                        Title
+                                                                          Focus
+                                                                            Semantics
+                                                                              DefaultTextStyle
+                                                                                AnimatedTheme
+                                                                                  Theme
+                                                                                    CupertinoTheme
+                                                                                      IconTheme
+                                                                                        IconTheme
+                                                                                          DefaultSelectionStyle
+                                                                                            ScaffoldMessenger
+                                                                                              DefaultSelectionStyle
+                                                                                                FocusScope
+                                                                                                  Semantics
+                                                                                                    Navigator
+                                                                                                      HeroControllerScope
+                                                                                                        NotificationListener<NavigationNotification>
+                                                                                                          Listener
+                                                                                                            AbsorbPointer
+                                                                                                              FocusTraversalGroup
+                                                                                                                Focus
+                                                                                                                  Focus
+                                                                                                                    UnmanagedRestorationScope
+                                                                                                                      Overlay
+                                                                                                                        TickerMode
+                                                                                                                        TickerMode
+root: AppScope
+error-widget: absent
+text: MOVING DAY: CHECKLIST & BOXES
+text: Moving timeline
+text: Every box against the day it is needed, so the next thing to do sits at the top.
+text: 5
+text: Needed this week
+text: 2
+text: Overdue
+text: 3
+text: Delivered
+text: K-03
+text: 21 Dec 2026 · Kitchen · On the van
+text: L-02
+text: 21 Dec 2026 · Living room · On the van
+text: B-01
+text: 22 Dec 2026 · Bedroom · Packed
+text: B-02
+text: 22 Dec 2026 · Bedroom · Unpacked
+text: O-01
+text: 22 Dec 2026 · Office · Packed
+text: O-02
+text: 23 Dec 2026 · Office · Unpacked
+text: S-01
+text: 28 Dec 2026 · Storage · Packed
+text: Add

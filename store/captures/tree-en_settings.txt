@@ -1,3 +1,6 @@
+frame: en_settings.png
+language: en
+screen: settings
 RootWidget
   View
     RawView
@@ -59,3 +62,26 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: SETUP
+text: Setup
+text: Language
+text: Phone language
+text: English
+text: العربية
+text: Currency
+text: USD
+text: Your data
+text: Export CSV
+text: Export PDF
+text: Save a backup
+text: Restore a backup
+text: Unlock everything
+text: One move, one price. A month for a single move, a year for less than the other apps charge, or one payment that never renews.
+text: Unlock Pro
+text: Restore purchases
+text: Box wall
+text: Boxes
+text: Guide
+text: Load

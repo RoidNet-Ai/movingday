@@ -1,3 +1,6 @@
+frame: en_home.png
+language: en
+screen: home
 RootWidget
   View
     RawView
@@ -59,3 +62,32 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: MOVING DAY: CHECKLIST & BOXES
+text: Box wall
+text: Timeline
+text: Every box as a tile in the colour of its state, and the count of each state beside it. Tap one to open it.
+text: Moving day
+text: Set the date
+text: Changing the date does not touch a box: what you packed stays packed.
+text: 10
+text: Boxes
+text: 3
+text: Fragile
+text: P
+text: 1
+text: U
+text: 2
+text: 4
+text: 5
+text: O
+text: 6
+text: 7
+text: D
+text: 8
+text: 9
+text: Add
+text: Guide
+text: Load
+text: Setup
