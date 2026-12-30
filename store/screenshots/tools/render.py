@@ -92,7 +92,11 @@ def capture_path(name, lang, profile="apple"):
     the app laid out for a 9:16 phone; falling back to the Apple captures puts a
     6.7-inch layout in that window.
     """
-    key = "captures_dir_play" if profile == "play" and cfg.APP.get("captures_dir_play") else "captures_dir"
+    # Each store's pass writes its own directory: a Play frame needs the app laid
+    # out at 9:16, an iPad frame at tablet size, and neither is the Apple phone
+    # capture scaled.
+    per_store = {"play": "captures_dir_play", "ipad": "captures_dir_ipad"}
+    key = per_store.get(profile) if cfg.APP.get(per_store.get(profile, "")) else "captures_dir"
     d = cfg.APP.get(key) or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
@@ -184,7 +188,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile, phone_h=card_h)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 
 
@@ -306,7 +310,8 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both",
+                    choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     args = ap.parse_args()
     global ROOT
@@ -333,6 +338,13 @@ def main():
                     continue
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.FRAMES, start=1):
+                if lang in s.get("hold", ()):
+                    continue
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
         if args.profile in ("play", "both"):
             for i, s in enumerate(cfg.FRAMES, start=1):
                 if lang in s.get("hold", ()):
@@ -340,7 +352,7 @@ def main():
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if not args.skip_graphics and args.profile in ("apple", "play", "both", "all"):
             # The feature graphic lives in its own slot and nowhere else:
             # graphics/<locale>/ holds the 1024x500 feature graphic and nothing
             # beside it. No search graphic: the frames are what a search result

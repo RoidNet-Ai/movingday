@@ -28,6 +28,17 @@ PROFILES = {
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
                  phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+    # The iPad frame: 2064x2752, the 13-inch portrait size App Store Connect
+    # asks for. A tablet capture is 2064x2752, so at 396 CSS px wide it is 528
+    # CSS px tall; at scale s the card is 528*s. The canvas is 2752 and the card
+    # may start no lower than 632 if 40 px of paper are to stay under it, so
+    # 2752 - 632 - 40 = 2080 is the tallest card, and 2080 / 528 = 3.939, which
+    # is 1560 / 396. That leaves 252 px either side: a tablet frame with the
+    # app's own column in the middle of it.
+    "ipad": dict(W=2064, H=2752, brand_top=120, brand_size=44, dot=84, icon=44, inset=200,
+                 head_top=250, steps=(96, 88, 80, 72), sub=52, sub_small=46, sub_w=1400,
+                 sub_gap=90, head_gap=120, phone_inset=252, phone_w=1560,
+                 phone_scale=1560/396.0, dot_radius=26, screen_min=900, floor=2000, radius=80, cap_lo=560, cap_hi=632),
 }
 
 

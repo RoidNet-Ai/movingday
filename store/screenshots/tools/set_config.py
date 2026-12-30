@@ -33,6 +33,7 @@ APP = {
     "motif": "boxes",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
+    "captures_dir_ipad": "store/captures_ipad",
     "captures_commit": "91c0ae4",
 }
 
@@ -45,8 +46,8 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
-        offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (1900, 1800), "play": (1920, 1920)},
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1900, 1800), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
     ),
@@ -60,14 +61,14 @@ FRAMES = [
     # at all. The guide says the same thing about what the app does without it.
     dict(
         capture="library",
-        offset={"apple": (0, 0), "play": (0, 0)},
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # The whole page is taller than the card this caption allows, so it ends
         # in the gap between the third and fourth cards - 1911 in English, 1700
         # in Arabic, each the middle of that gap in its own capture. Cutting at
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (1911, 1700), "play": (0, 0)},
+        bottom={"apple": (1911, 1700), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Six weeks out, and every step until the truck leaves",
         cap_ar="ستة أسابيع قبل النقل، وكل خطوة حتى يوم الرحيل",
     ),
@@ -77,7 +78,7 @@ FRAMES = [
     # gap under a card (apple: 14/15 rows of it, play: 22/23).
     dict(
         capture="chapter",
-        offset={"apple": (0, 0), "play": (0, 0)},
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # Play stops at 1900 in Arabic, one row before the next card's label
         # starts, and it is the least-bad of three cuts. The capture's own rows
         # 1902-1919 carry the top of the next card's label: at 1920 the frame
@@ -91,7 +92,7 @@ FRAMES = [
         # item label itself is whole and inside the frame, ink band 1698-1744.
         # The English capture has no ink after 1828 and ends on paper at its own
         # edge, so en/03 closes on paper and ar/03 closes on the next card.
-        bottom={"apple": (2090, 2016), "play": (1920, 1900)},
+        bottom={"apple": (2090, 2016), "play": (1920, 1900), "ipad": (0, 0)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
@@ -106,8 +107,8 @@ FRAMES = [
     # the clock pin moved the form up.
     dict(
         capture="editor",
-        offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (1920, 1924), "play": (1920, 1920)},
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1920, 1924), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -115,8 +116,8 @@ FRAMES = [
     # the weight of each box, worked out from the boxes already listed.
     dict(
         capture="tools",
-        offset={"apple": (0, 0), "play": (0, 0)},
-        bottom={"apple": (1760, 1510), "play": (1920, 1920)},
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1760, 1510), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="What the van holds, and what each box adds to the load",
         cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
     ),
