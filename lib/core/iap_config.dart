@@ -50,7 +50,16 @@ class IapConfig {
   static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
   static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
 
-  static String get revenueCatApiKeyAndroid => _androidDefine.trim();
+  /// The project's own Play public key. A RevenueCat public SDK key is meant to
+  /// ship inside the app - it can only read offerings and start a purchase, and
+  /// it is the identity the store receipts are checked against. It is here
+  /// rather than in a secret so a release build cannot ship without it, which is
+  /// exactly what the release preflight refuses to do. A define still wins, so
+  /// a build can point at another project.
+  static const String _androidPublicKey = 'goog_PvALxJCSKVYPOlQWGFUNJxDotog';
+
+  static String get revenueCatApiKeyAndroid =>
+      _androidDefine.trim().isNotEmpty ? _androidDefine.trim() : _androidPublicKey;
   static String get revenueCatApiKeyIos => _iosDefine.trim();
 
   static String get revenueCatApiKey => defaultTargetPlatform == TargetPlatform.iOS

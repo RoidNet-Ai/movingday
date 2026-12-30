@@ -35,6 +35,11 @@ on:
         required: false
         default: true
         type: boolean
+      key_in_build:
+        description: 'The app carries its RevenueCat public key in its own source'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -49,4 +54,5 @@ jobs:
       build_type: ${{ inputs.build_type }}
       send_telegram: ${{ inputs.send_telegram }}
       notify_on_failure: ${{ inputs.notify_on_failure }}
+      key_in_build: ${{ inputs.key_in_build }}
     secrets: inherit
