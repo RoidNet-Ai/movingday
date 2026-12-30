@@ -132,7 +132,12 @@ class AppTheme {
       Color? color,
     }) =>
         TextStyle(
-          fontFamily: family,
+          // The literal, not the constant: the shared glyph-coverage gate reads
+      // lib/ for the family name a theme actually draws with, and a family
+      // reached through a constant reads to it as "no font named", which
+      // skipped the check that every shipped string is drawable in the font we
+      // ship. Same value, spelled where the gate can see it.
+      fontFamily: arabic ? 'Almarai' : 'Noto Sans',
           fontFamilyFallback: fallback,
           fontSize: size,
           fontWeight: weight,
