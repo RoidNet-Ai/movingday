@@ -327,7 +327,10 @@ void main() {
       await shot('home');
 
       final nav = controller.spec.nav;
-      for (var i = 0; i < nav.length; i++) {
+      // Slot 0 is the home tab, and it was just shot as 'home'. Shooting it
+      // again under the tab's own id wrote a second, byte-identical PNG that
+      // the capture-moved guard rightly called a screen that never changed.
+      for (var i = 1; i < nav.length; i++) {
         // The nav bar is laid out right to left in Arabic, so the same pixel is
         // a different page: count from the other end or every Arabic frame is
         // filed under the English page's name.
