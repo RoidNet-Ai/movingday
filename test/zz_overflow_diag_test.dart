@@ -15,8 +15,9 @@ void main() {
     final seen = <String>[];
     final previous = FlutterError.onError;
     FlutterError.onError = (details) {
-      final ctx = details.context?.toDescription() ?? '';
-      seen.add('${details.exceptionAsString()} || $ctx');
+      final full = details.toString();
+      final lines = full.split('\n').where((l) => l.contains('lib/ui/') || l.contains('lib/app.dart')).toList();
+      seen.add('${details.exceptionAsString()} || ${lines.take(6).join(' ~~ ')}');
       previous?.call(details);
     };
     addTearDown(() => FlutterError.onError = previous);
