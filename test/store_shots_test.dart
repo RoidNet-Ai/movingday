@@ -261,6 +261,26 @@ void main() {
               .writeAsBytesSync(bytes!.buffer.asUint8List());
           image.dispose();
         });
+        // The evidence beside the frame. A guard downstream cannot tell a real
+        // screen from a blank one by pixels alone, and it says so: a widget
+        // lane has to write the tree it shot. This is that tree, at the moment
+        // of the shot, named for the frame.
+        final tree = StringBuffer();
+        void walk(Element e, int depth) {
+          if (depth > 60) return;
+          final w = e.widget;
+          final name = w.runtimeType.toString();
+          if (name.startsWith('_') || name.contains('Inherited') || name.contains('Builder')) {
+            e.visitChildren((c) => walk(c, depth));
+            return;
+          }
+          tree.writeln('${'  ' * depth}$name');
+          e.visitChildren((c) => walk(c, depth + 1));
+        }
+
+        final root = tester.binding.rootElement;
+        if (root != null) walk(root, 0);
+        File('${captureDir()}/tree-${lang}_$name.txt').writeAsStringSync(tree.toString());
       }
 
       // A dropdown is a state, not an intention: open it, tap the item, and
