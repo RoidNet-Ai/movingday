@@ -34,17 +34,23 @@ jobs:
   capture:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
-      # Two passes, because a store frame must show the app laid out for that
-      # store's phone. The harness takes the pass from outside: the default
-      # writes the 6.7-inch set, and CAPTURE_SUBDIR with SHOT_SIZE writes the
-      # 9:16 set Play shows. One run, both directories, or the Play set is
-      # empty and the run is a green nothing.
+      # Three passes, because a store frame must show the app laid out for the
+      # device it claims: the default writes the 6.7-inch Apple set, SHOT_SIZE
+      # with CAPTURE_SUBDIR writes the 9:16 set Play shows, and the third writes
+      # the iPad set. Apple wants the same ten screens at phone size and at iPad
+      # size, and a tablet frame must show the app laid out for a tablet - not a
+      # phone screenshot blown up. The iPad pass is 2064x2752 at 2x, the 13-inch
+      # portrait size App Store Connect asks for.
       capture_command: >-
         flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play
         --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
-      artifact_dirs: store/captures store/captures_play
-      expected_captures: '32'
+        && flutter test --dart-define=CAPTURE_MODE=true
+        --dart-define=CAPTURE_SUBDIR=captures_ipad
+        --dart-define=SHOT_SIZE=2064x2752
+        --dart-define=SHOT_DPR=2 test/store_shots_test.dart
+      artifact_dirs: store/captures store/captures_play store/captures_ipad
+      expected_captures: '48'
       compose_command: python3 store/screenshots/tools/render.py --langs ${{ inputs.langs }} --profile ${{ inputs.profile }} --out store/screenshots/out
       frame_dirs: store/screenshots/out
