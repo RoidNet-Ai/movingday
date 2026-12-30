@@ -29,6 +29,7 @@ import 'package:movingday/app.dart';
 import 'package:movingday/core/theme.dart';
 import 'package:movingday/data/store.dart';
 import 'package:movingday/ui/extra_page.dart';
+import 'package:movingday/ui/intro.dart';
 import 'package:movingday/ui/library_page.dart';
 import 'package:movingday/ui/record_detail.dart';
 import 'package:movingday/ui/record_editor.dart';
@@ -97,6 +98,26 @@ final _recordsEn = [
       'Files that stay with us.'),
   _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
       'Winter things, into storage.'),
+  _box('r11', 'K-04', 'kitchen', 'packed', '2026-12-21', true,
+      'Plates, wrapped in the tea towels.'),
+  _box('r12', 'K-05', 'kitchen', 'unpacked', '2026-12-18', false,
+      'The spice rack, bagged by shelf.'),
+  _box('r13', 'B-03', 'bedroom', 'loaded', '2026-12-19', false,
+      'Bedding and the winter duvet.'),
+  _box('r14', 'B-04', 'bedroom', 'packed', '2026-12-23', true,
+      'The mirror, taped across the glass.'),
+  _box('r15', 'BA-01', 'bath', 'unpacked', '2026-12-17', false,
+      'Towels and the first-night wash bag.'),
+  _box('r16', 'BA-02', 'bath', 'packed', '2026-12-20', true,
+      'Bottles, in a sealed bag.'),
+  _box('r17', 'L-03', 'living', 'loaded', '2026-12-19', false,
+      'Lamp, shade off, bulb taped to the base.'),
+  _box('r18', 'O-03', 'office', 'packed', '2026-12-24', false,
+      'Printer and the paper box.'),
+  _box('r19', 'O-04', 'office', 'unpacked', '2026-12-16', false,
+      'The desk drawer, emptied into a tray.'),
+  _box('r20', 'S-02', 'storage', 'packed', '2026-12-29', false,
+      'Bikes, tools and the paint tins.'),
 ];
 
 // Box codes stay Latin in both languages: they are written on the box, and the
@@ -122,11 +143,32 @@ final _recordsAr = [
       'الأوراق التي تبقى معنا.'),
   _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
       'أغراض الشتاء إلى المخزن.'),
+  _box('r11', 'K-04', 'kitchen', 'packed', '2026-12-21', true,
+      'الأطباق، ملفوفة بمناشف الشاي.'),
+  _box('r12', 'K-05', 'kitchen', 'unpacked', '2026-12-18', false,
+      'رف التوابل، في أكياس حسب الرف.'),
+  _box('r13', 'B-03', 'bedroom', 'loaded', '2026-12-19', false,
+      'أغطية السرير واللحاف الشتوي.'),
+  _box('r14', 'B-04', 'bedroom', 'packed', '2026-12-23', true,
+      'المرآة، بشريط لاصق على الزجاج.'),
+  _box('r15', 'BA-01', 'bath', 'unpacked', '2026-12-17', false,
+      'المناشف وحقيبة الليلة الأولى.'),
+  _box('r16', 'BA-02', 'bath', 'packed', '2026-12-20', true,
+      'العبوات، في كيس محكم.'),
+  _box('r17', 'L-03', 'living', 'loaded', '2026-12-19', false,
+      'المصباح، بلا غطاء، والمبة ملصقة بالقاعدة.'),
+  _box('r18', 'O-03', 'office', 'packed', '2026-12-24', false,
+      'الطابعة وصندوق الورق.'),
+  _box('r19', 'O-04', 'office', 'unpacked', '2026-12-16', false,
+      'درج المكتب، مفرغ في صينية.'),
+  _box('r20', 'S-02', 'storage', 'packed', '2026-12-29', false,
+      'الدراجات والعدد وعلب الدهان.'),
 ];
 
 // A total of zero reads like an empty app, so each box carries a rough value.
 // Test data only: the app sums whatever the person enters.
-const _values = [120, 80, 40, 150, 60, 90, 30, 200, 50, 110];
+const _values = [120, 80, 40, 150, 60, 90, 30, 200, 50, 110,
+    70, 45, 160, 35, 95, 55, 130, 65, 25, 140];
 
 void _priceBoxes(List<Map<String, Object?>> rows) {
   for (var i = 0; i < rows.length && i < _values.length; i++) {
@@ -501,6 +543,30 @@ void main() {
       await pumpPage(RecordDetailPage(record: plain));
       drain();
       await shot('detail');
+
+      // The first run: three pages of what the app promises, drawn from the
+      // app's own artwork. Shot on the first page, which is the one a person
+      // sees before anything else.
+      await pumpPage(IntroPages(onDone: () {}));
+      drain();
+      await shot('intro');
+
+      // The search field doing its job: a room typed in, the list cut down to
+      // that room. The field exists on the box list; a store frame of it is a
+      // frame of a real state, not a mock-up.
+      await pumpPage(const RecordsPage());
+      final searchField = find.byType(TextField);
+      if (searchField.evaluate().isNotEmpty) {
+        final roomField = controller.spec.fields.firstWhere((f) => f.id == 'room');
+        await tester.enterText(
+            searchField.first,
+            roomField.options
+                .firstWhere((o) => o.id == 'kitchen')
+                .label(arabic));
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        await shot('search');
+      }
 
       // The moving timeline: the dated groups the app builds from the boxes'
       // own dates. It is the tallest honest page the app has and it was never
