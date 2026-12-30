@@ -269,7 +269,7 @@ void main() {
         // The dump has to say which frame it is: the store-capture guard refuses
         // a picture whose evidence does not name it, and it is right to - a dump
         // written once and copied beside thirty frames proves nothing.
-        tree.writeln('frame: ${lang}_$name');
+        tree.writeln('frame: ${lang}_$name.png');
         tree.writeln('language: $lang');
         tree.writeln('screen: $name');
         void walk(Element e, int depth) {
