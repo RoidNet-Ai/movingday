@@ -1,3 +1,6 @@
+frame: ar_library.png
+language: ar
+screen: library
 RootWidget
   View
     RawView
@@ -59,3 +62,28 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: مرجع
+text: دليل
+text: مواد مرجعية وقوائم وقوالب تعمل دون إنترنت.
+text: 47 عنصراً
+text: قبل الانتقال بستة أسابيع
+text: الانتقال يُحدد بما تفعله قبل تغليف أول صندوق.
+text: 6 من 18 خطوةً
+text: التغليف بلا فوضى
+text: غلّف غرفة واحدة وأكملها قبل فتح التالية.
+text: 3 من 9 خطوات
+text: يوم الانتقال
+text: اليوم للتنظيم لا للتغليف. كل شيء في صندوق بالفعل.
+text: 1 من 10 خطوات
+text: الأسبوع الأول
+text: أفرغ حسب ترتيب حياتك لا ترتيب التغليف.
+text: 0 من 8 خطوات
+text: ترتيب التغليف غرفة بغرفة
+text: ست غرف، وما يُغلّف أولاً، وما لا يجوز أن يركب الشاحنة.
+text: 0 من 18 خطوةً
+text: جدار الصناديق
+text: الصناديق
+text: التحميل
+text: الإعداد

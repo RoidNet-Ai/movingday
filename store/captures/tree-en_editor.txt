@@ -1,3 +1,6 @@
+frame: en_editor.png
+language: en
+screen: editor
 RootWidget
   View
     RawView
@@ -60,3 +63,22 @@ RootWidget
                                                                                                                       Overlay
                                                                                                                         TickerMode
                                                                                                                         TickerMode
+root: AppScope
+error-widget: absent
+text: Box label
+text: Kitchen 3, books 1
+text: Kitchen
+text: Goes to
+text: Packed
+text: Status
+text: Contents value
+text: $
+text: Pick a date
+text: Needed by
+text: Fragile
+text: What is inside
+text: Photo of contents
+text: Add a photo
+text: Save
+text: Kept on this phone only. No account, no upload.
+text: Add a box

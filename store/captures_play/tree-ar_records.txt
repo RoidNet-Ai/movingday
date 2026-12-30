@@ -1,3 +1,6 @@
+frame: ar_records.png
+language: ar
+screen: records
 RootWidget
   View
     RawView
@@ -59,3 +62,52 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: سجلاتك
+text: الصناديق
+text: 10 سجلات
+text: المجاني: 10 من 25 صندوقاً
+text: بحث
+text: الكل
+text: الصالة
+text: غرفة النوم
+text: المطبخ
+text: الحمام
+text: المكتب
+text: المخزن
+text: ⁨$930⁩
+text: الإجمالي
+text: S-01
+text: 28 ديسمبر 2026 · المخزن
+text: $110
+text: O-02
+text: 23 ديسمبر 2026 · المكتب
+text: $50
+text: B-01
+text: 22 ديسمبر 2026 · غرفة النوم
+text: $90
+text: B-02
+text: $30
+text: O-01
+text: 22 ديسمبر 2026 · المكتب
+text: $200
+text: K-03
+text: 21 ديسمبر 2026 · المطبخ
+text: $40
+text: L-02
+text: 21 ديسمبر 2026 · الصالة
+text: $60
+text: K-01
+text: 20 ديسمبر 2026 · المطبخ
+text: $120
+text: K-02
+text: $80
+text: L-01
+text: 20 ديسمبر 2026 · الصالة
+text: $150
+text: إضافة
+text: جدار الصناديق
+text: دليل
+text: التحميل
+text: الإعداد

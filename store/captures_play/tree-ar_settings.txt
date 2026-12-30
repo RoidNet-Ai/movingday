@@ -1,3 +1,6 @@
+frame: ar_settings.png
+language: ar
+screen: settings
 RootWidget
   View
     RawView
@@ -59,3 +62,21 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: الإعداد
+text: اللغة
+text: لغة الهاتف
+text: English
+text: العربية
+text: العملة
+text: USD
+text: بياناتك
+text: تصدير CSV
+text: تصدير PDF
+text: حفظ نسخة احتياطية
+text: استعادة نسخة
+text: جدار الصناديق
+text: الصناديق
+text: دليل
+text: التحميل

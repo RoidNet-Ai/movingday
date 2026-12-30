@@ -1,3 +1,6 @@
+frame: ar_editor.png
+language: ar
+screen: editor
 RootWidget
   View
     RawView
@@ -60,3 +63,20 @@ RootWidget
                                                                                                                       Overlay
                                                                                                                         TickerMode
                                                                                                                         TickerMode
+root: AppScope
+error-widget: absent
+text: اسم الصندوق
+text: مطبخ 3، كتب 1
+text: المطبخ
+text: إلى غرفة
+text: مغلّف
+text: الحالة
+text: قيمة المحتوى
+text: $
+text: اختر تاريخاً
+text: مطلوب قبل
+text: قابل للكسر
+text: ما بداخله
+text: صورة المحتوى
+text: إضافة صورة
+text: إضافة صندوق

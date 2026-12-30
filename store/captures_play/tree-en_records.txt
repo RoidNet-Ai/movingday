@@ -1,3 +1,6 @@
+frame: en_records.png
+language: en
+screen: records
 RootWidget
   View
     RawView
@@ -59,3 +62,52 @@ RootWidget
                                                                                                                     Listener
                                                                                                                       AbsorbPointer
                                                                                                                         FocusTraversalGroup
+root: RoidApp
+error-widget: absent
+text: YOUR RECORDS
+text: Boxes
+text: 10 records
+text: Free: 10 of 25 boxes
+text: Search
+text: All
+text: Living room
+text: Bedroom
+text: Kitchen
+text: Bathroom
+text: Office
+text: Storage
+text: $930
+text: Total
+text: S-01
+text: 28 Dec 2026 · Storage
+text: $110
+text: O-02
+text: 23 Dec 2026 · Office
+text: $50
+text: B-01
+text: 22 Dec 2026 · Bedroom
+text: $90
+text: B-02
+text: $30
+text: O-01
+text: 22 Dec 2026 · Office
+text: $200
+text: K-03
+text: 21 Dec 2026 · Kitchen
+text: $40
+text: L-02
+text: 21 Dec 2026 · Living room
+text: $60
+text: K-01
+text: 20 Dec 2026 · Kitchen
+text: $120
+text: K-02
+text: $80
+text: L-01
+text: 20 Dec 2026 · Living room
+text: $150
+text: Add
+text: Box wall
+text: Guide
+text: Load
+text: Setup

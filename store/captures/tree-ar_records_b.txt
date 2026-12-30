@@ -1,3 +1,6 @@
+frame: ar_records_b.png
+language: ar
+screen: records_b
 RootWidget
   View
     RawView
@@ -60,3 +63,48 @@ RootWidget
                                                                                                                       Overlay
                                                                                                                         TickerMode
                                                                                                                         TickerMode
+root: AppScope
+error-widget: absent
+text: S-01
+text: 28 ديسمبر 2026 · المخزن
+text: $110
+text: O-02
+text: 23 ديسمبر 2026 · المكتب
+text: $50
+text: B-01
+text: 22 ديسمبر 2026 · غرفة النوم
+text: $90
+text: B-02
+text: $30
+text: O-01
+text: 22 ديسمبر 2026 · المكتب
+text: $200
+text: K-03
+text: 21 ديسمبر 2026 · المطبخ
+text: $40
+text: L-02
+text: 21 ديسمبر 2026 · الصالة
+text: $60
+text: K-01
+text: 20 ديسمبر 2026 · المطبخ
+text: $120
+text: K-02
+text: $80
+text: L-01
+text: 20 ديسمبر 2026 · الصالة
+text: $150
+text: تصدير CSV
+text: تصدير PDF
+text: طباعة ملصقات الصناديق
+text: حسب المجموعة
+text: المكتب
+text: ⁨$250⁩
+text: المطبخ
+text: ⁨$240⁩
+text: الصالة
+text: ⁨$210⁩
+text: غرفة النوم
+text: ⁨$120⁩
+text: المخزن
+text: ⁨$110⁩
+text: إضافة
