@@ -148,6 +148,23 @@ const _tasks = {
   'b1t2': true,
   'b2t1': true,
   'c1t1': true,
+  // The later chapters are seeded too. The scrolled guide frame shows them, and
+  // a column of "0 of 18 steps" down the page says the app has never been
+  // opened - four zeros in one screenshot read worse than an empty half does.
+  'd1t1': true,
+  'd1t2': true,
+  'd2t1': true,
+  'po-kitchen-1': true,
+  'po-kitchen-2': true,
+  'po-bedroom-1': true,
+  'ex-1-1': true,
+  'ex-2-1': true,
+  'ad-1-1': true,
+  'ad-1-2': true,
+  'ad-3-1': true,
+  'w1t1': true,
+  'w1t2': true,
+  'w2t1': true,
 };
 
 /// The app bundles Almarai for Arabic and Noto Sans for Latin, and the test
