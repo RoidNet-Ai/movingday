@@ -46,6 +46,7 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
+        no_ipad=True,
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (1900, 1800), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
@@ -116,10 +117,42 @@ FRAMES = [
     # the weight of each box, worked out from the boxes already listed.
     dict(
         capture="tools",
+        no_ipad=True,
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (1760, 1510), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="What the van holds, and what each box adds to the load",
         cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
+    ),
+
+    # The moving timeline: the dated groups the app builds from the boxes' own
+    # dates, with the counts at the top. Cropped in the blank band under the
+    # last group that fits; the iPad frame takes no crop.
+    dict(
+        capture="timeline",
+        no_ipad=True,
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2022, 2019), "play": (1839, 1847), "ipad": (0, 0)},
+        cap_en="What leaves this week, what is overdue, and what is delivered",
+        cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
+    ),
+    # Setup: the language, the currency and the exports. Cut before the unlock
+    # card, so the frame shows what the app does rather than what it costs.
+    dict(
+        capture="settings",
+        no_ipad=True,
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2030, 2107), "play": (1849, 1849), "ipad": (0, 0)},
+        cap_en="Language, currency, and exports that leave with you",
+        cap_ar="اللغة والعملة، وتصدير يبقى معك",
+    ),
+    # The guide scrolled to its later runs of steps. It starts at a card, not in
+    # the middle of the one above it, which is what a scrolled page hands you.
+    dict(
+        capture="library_b",
+        offset={"apple": (170, 60), "play": (110, 55), "ipad": (0, 0)},
+        bottom={"apple": (2060, 1900), "play": (1760, 1800), "ipad": (0, 0)},
+        cap_en="Room by room, what the van will not take, and the address list",
+        cap_ar="غرفة غرفة، وما لا تأخذه الشاحنة، وقائمة العناوين",
     ),
 ]
 

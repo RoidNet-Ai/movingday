@@ -342,6 +342,12 @@ def main():
             for i, s in enumerate(cfg.FRAMES, start=1):
                 if lang in s.get("hold", ()):
                     continue
+                # A frame is left out of the iPad set when the app has nothing to
+                # fill a tablet with on that screen: main's rule is that no more
+                # than a third of an iPad card may be empty paper, and a screen
+                # that cannot meet it does not belong in the set at all.
+                if s.get("no_ipad"):
+                    continue
                 frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
                       profile="ipad")
                 made += 1
