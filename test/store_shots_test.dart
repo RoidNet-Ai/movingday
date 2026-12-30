@@ -272,22 +272,42 @@ void main() {
         tree.writeln('frame: ${lang}_$name.png');
         tree.writeln('language: $lang');
         tree.writeln('screen: $name');
+        // The guard reads this dump by field, not by eye: it wants the frame
+        // named, the app's own root widget named, no ErrorWidget standing in
+        // for a screen, and the words the screen carried. A tree listing alone
+        // names none of those, so a good picture is refused as unverified.
+        final seenTexts = <String>{};
+        String? appRoot;
+        var errorWidget = false;
         void walk(Element e, int depth) {
           if (depth > 60) return;
           final w = e.widget;
           final name = w.runtimeType.toString();
+          if (name == 'ErrorWidget') errorWidget = true;
+          // The app's own root widget, not the framework's: the harness pumps
+          // the same AppScope the app itself mounts, so that is the widget the
+          // tree carries above every screen.
+          if (appRoot == null && (name == 'RoidApp' || name == 'AppScope')) {
+            appRoot = name;
+          }
           if (name.startsWith('_') || name.contains('Inherited') || name.contains('Builder')) {
             e.visitChildren((c) => walk(c, depth));
             return;
           }
           final w2 = e.widget;
           final label = w2 is Text ? (w2.data ?? w2.textSpan?.toPlainText() ?? '') : '';
+          if (label.trim().isNotEmpty) seenTexts.add(label.trim());
           tree.writeln('${'  ' * depth}$name${label.isEmpty ? '' : ' "$label"'}');
           e.visitChildren((c) => walk(c, depth + 1));
         }
 
         final root = tester.binding.rootElement;
         if (root != null) walk(root, 0);
+        tree.writeln('root: ${appRoot ?? ''}');
+        tree.writeln('error-widget: ${errorWidget ? 'present' : 'absent'}');
+        for (final t in seenTexts) {
+          tree.writeln('text: $t');
+        }
         File('${captureDir()}/tree-${lang}_$name.txt').writeAsStringSync(tree.toString());
       }
 
