@@ -270,24 +270,26 @@ class _RecordsPageState extends State<RecordsPage> {
                   const InlineAdCard(),
                 ],
                 const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: false),
-                        icon: const Icon(Icons.table_chart_outlined, size: 20),
-                        label: Text(s.t('exportCsv')),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: true),
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                        label: Text(s.t('exportPdf')),
-                      ),
-                    ),
-                  ],
+                // Stacked, not side by side: at 320 dp with a raised text
+                // scale two labels beside their icons overflowed the row by
+                // nine pixels, and a button whose label is clipped is worse
+                // than a button on its own line.
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : () => export(pdf: false),
+                    icon: const Icon(Icons.table_chart_outlined, size: 20),
+                    label: Text(s.t('exportCsv')),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _busy ? null : () => export(pdf: true),
+                    icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
+                    label: Text(s.t('exportPdf')),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 OutlinedButton.icon(

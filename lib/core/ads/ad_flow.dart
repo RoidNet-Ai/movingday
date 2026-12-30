@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -39,7 +40,7 @@ class AdFlow {
 
   static bool get _busy => _showing;
 
-  static void _stamp(void Function(DateTime) set) => set(DateTime.now());
+  static void _stamp(void Function(DateTime) set) => set(clock.now());
 
   /// A natural break: a box saved, a chapter finished, a report shared. Shows
   /// an interstitial only if one is allowed and the gap has passed.
@@ -52,7 +53,7 @@ class AdFlow {
   static Future<void> interstitial() async {
     if (!_allowed || _busy) return;
     final last = _lastInterstitial;
-    if (last != null && DateTime.now().difference(last) < minGap) return;
+    if (last != null && clock.now().difference(last) < minGap) return;
     final id = AdConfig.interstitialUnitId;
     if (id.isEmpty) return;
     _showing = true;
@@ -90,7 +91,7 @@ class AdFlow {
   static Future<void> onResume() async {
     if (!_allowed || _busy) return;
     final last = _lastOpen;
-    if (last != null && DateTime.now().difference(last) < openGap) return;
+    if (last != null && clock.now().difference(last) < openGap) return;
     final id = AdConfig.appOpenUnitId;
     if (id.isEmpty) return;
     _showing = true;

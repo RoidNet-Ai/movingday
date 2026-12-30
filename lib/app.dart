@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -184,7 +185,7 @@ class _RootShellState extends State<RootShell> {
       _goHome();
       return;
     }
-    final now = DateTime.now();
+    final now = clock.now();
     final last = _lastBack;
     if (last != null && now.difference(last) < backWindow) {
       SystemNavigator.pop();

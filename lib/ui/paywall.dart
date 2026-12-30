@@ -111,13 +111,24 @@ class _PaywallSheetState extends State<PaywallSheet> {
         const SizedBox(height: 16),
         if (_loading)
           const Center(child: CircularProgressIndicator())
-        else if (_packages.isEmpty)
+        else if (_packages.isEmpty) ...[
           Text(
             s.t('proUnavailable'),
             style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
-          )
-        else
+          ),
+          const SizedBox(height: 10),
+          for (final id in IapConfig.productIds)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: OutlinedButton(
+                onPressed: null,
+                child: Text(
+                  '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
+                ),
+              ),
+            ),
+        ] else
           for (final package in _packages)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -211,13 +222,24 @@ class _DiscountSheetState extends State<DiscountSheet> {
         const SizedBox(height: 16),
         if (_loading)
           const Center(child: CircularProgressIndicator())
-        else if (_packages.isEmpty)
+        else if (_packages.isEmpty) ...[
           Text(
             s.t('proUnavailable'),
             style: theme.textTheme.bodyMedium,
             textAlign: TextAlign.center,
-          )
-        else
+          ),
+          const SizedBox(height: 10),
+          for (final id in [IapConfig.yearlyDiscount, IapConfig.lifetimeDiscount])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: OutlinedButton(
+                onPressed: null,
+                child: Text(
+                  '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
+                ),
+              ),
+            ),
+        ] else
           for (final package in _packages)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
