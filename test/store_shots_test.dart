@@ -401,7 +401,15 @@ void main() {
         // Play captures came back as the home screen - byte-identical, so only the
         // frames showed it.
         final logical = tester.view.physicalSize / tester.view.devicePixelRatio;
-        final x = (slot + 0.5) * logical.width / nav.length;
+        // The bar itself stops growing at the shell's content width and centres
+        // (see _contentMaxWidth in lib/app.dart). Tapping across the full screen
+        // put the first and last destinations outside the bar on a tablet, the
+        // tap hit nothing, and the shot came back as the previous page - which
+        // is how the iPad pass produced a settings frame identical to tools.
+        const barMax = 720.0;
+        final barWidth = logical.width > barMax ? barMax : logical.width;
+        final barLeft = (logical.width - barWidth) / 2;
+        final x = barLeft + (slot + 0.5) * barWidth / nav.length;
         await tester.tapAt(Offset(x, logical.height - 32));
         await tester.pump(const Duration(milliseconds: 400));
         await shot(nav[i]);
