@@ -65,12 +65,21 @@ RootWidget
                                                                                                                         TickerMode
 root: AppScope
 error-widget: absent
+text: S-02
+text: 29 Dec 2026 · Storage
+text: $140
 text: S-01
 text: 28 Dec 2026 · Storage
 text: $110
+text: O-03
+text: 24 Dec 2026 · Office
+text: $65
 text: O-02
 text: 23 Dec 2026 · Office
 text: $50
+text: B-04
+text: 23 Dec 2026 · Bedroom
+text: $35
 text: B-01
 text: 22 Dec 2026 · Bedroom
 text: $90
@@ -84,6 +93,8 @@ text: 21 Dec 2026 · Kitchen
 text: L-02
 text: 21 Dec 2026 · Living room
 text: $60
+text: K-04
+text: $70
 text: K-01
 text: 20 Dec 2026 · Kitchen
 text: $120
@@ -92,7 +103,22 @@ text: $80
 text: L-01
 text: 20 Dec 2026 · Living room
 text: $150
-text: Export CSV
-text: Export PDF
-text: Print box labels
+text: BA-02
+text: 20 Dec 2026 · Bathroom
+text: $55
+text: B-03
+text: 19 Dec 2026 · Bedroom
+text: $160
+text: L-03
+text: 19 Dec 2026 · Living room
+text: $130
+text: K-05
+text: 18 Dec 2026 · Kitchen
+text: $45
+text: BA-01
+text: 17 Dec 2026 · Bathroom
+text: $95
+text: O-04
+text: 16 Dec 2026 · Office
+text: $25
 text: Add

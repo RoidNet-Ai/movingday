@@ -1,0 +1,96 @@
+frame: ar_search.png
+language: ar
+screen: search
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              AppScope
+                MaterialApp
+                  ScrollConfiguration
+                    HeroControllerScope
+                      WidgetsApp
+                        RootRestorationScope
+                          UnmanagedRestorationScope
+                            RestorationScope
+                              UnmanagedRestorationScope
+                                SharedAppData
+                                  NotificationListener<NavigationNotification>
+                                    Shortcuts
+                                      Focus
+                                        Semantics
+                                          DefaultTextEditingShortcuts
+                                            Shortcuts
+                                              Focus
+                                                Semantics
+                                                  Actions
+                                                    FocusTraversalGroup
+                                                      Focus
+                                                        TapRegionSurface
+                                                          ShortcutRegistrar
+                                                            Shortcuts
+                                                              Focus
+                                                                Semantics
+                                                                  Localizations
+                                                                    Semantics
+                                                                      Directionality
+                                                                        Title
+                                                                          Focus
+                                                                            Semantics
+                                                                              DefaultTextStyle
+                                                                                AnimatedTheme
+                                                                                  Theme
+                                                                                    CupertinoTheme
+                                                                                      IconTheme
+                                                                                        IconTheme
+                                                                                          DefaultSelectionStyle
+                                                                                            ScaffoldMessenger
+                                                                                              DefaultSelectionStyle
+                                                                                                FocusScope
+                                                                                                  Semantics
+                                                                                                    Navigator
+                                                                                                      HeroControllerScope
+                                                                                                        NotificationListener<NavigationNotification>
+                                                                                                          Listener
+                                                                                                            AbsorbPointer
+                                                                                                              FocusTraversalGroup
+                                                                                                                Focus
+                                                                                                                  Focus
+                                                                                                                    UnmanagedRestorationScope
+                                                                                                                      Overlay
+                                                                                                                        TickerMode
+                                                                                                                        TickerMode
+                                                                                                                        TickerMode
+                                                                                                                        TickerMode
+root: AppScope
+error-widget: absent
+text: سجلاتك
+text: الصناديق
+text: 20 سجلاً
+text: المجاني: 20 من 25 صندوقاً
+text: بحث
+text: الكل
+text: الصالة
+text: غرفة النوم
+text: المطبخ
+text: الحمام
+text: المكتب
+text: المخزن
+text: 0
+text: انتهت الصناديق المجانية
+text: شاهد إعلاناً قصيراً واحصل على خمسة صناديق إضافية لهذا الانتقال. النسخة الكاملة تلغي الإعلانات والحد.
+text: شاهد إعلاناً واحصل على 5 صناديق
+text: لا شيء يطابق هذا البحث
+text: جرّب كلمة أقصر، أو امسح المرشحات أعلاه.
+text: تصدير CSV
+text: تصدير PDF
+text: طباعة ملصقات الصناديق
+text: حسب المجموعة
+text: ⁨$340⁩
+text: ⁨$315⁩
+text: ⁨$250⁩
+text: ⁨$150⁩
+text: إضافة

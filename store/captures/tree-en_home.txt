@@ -71,28 +71,40 @@ text: Every box as a tile in the colour of its state, and the count of each stat
 text: Moving day
 text: Set the date
 text: Changing the date does not touch a box: what you packed stays packed.
-text: 10
+text: 20
 text: Boxes
-text: 3
+text: 6
 text: Fragile
 text: P
 text: 1
-text: U
 text: 2
+text: 3
+text: U
 text: 4
 text: 5
-text: O
-text: 6
 text: 7
-text: D
 text: 8
+text: O
 text: 9
+text: 10
+text: 11
+text: D
+text: 12
+text: 13
+text: 14
+text: 15
+text: 16
+text: 17
+text: 18
+text: 19
 text: Packed
-text: · 3
+text: · 8
 text: On the van
-text: · 2
+text: · 4
 text: Delivered
+text: · 3
 text: Unpacked
+text: · 5
 text: Add
 text: Guide
 text: Load
