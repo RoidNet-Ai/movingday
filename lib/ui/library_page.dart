@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
+import '../data/store.dart';
 import 'widgets.dart';
 
 class LibraryPage extends StatelessWidget {
