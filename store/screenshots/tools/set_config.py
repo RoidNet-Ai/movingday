@@ -56,8 +56,8 @@ FRAMES = [
     # sliced row in the frame; this state ends in paper below the group card.
     dict(
         capture="records_b",
-        offset={"apple": (205, 285), "play": (20, 20)},
-        bottom={"apple": (2248, 2286), "play": (1920, 1920)},
+        offset={"apple": (161, 332), "play": (81, 88)},
+        bottom={"apple": (2235, 2286), "play": (1920, 1920)},
         cap_en="Every box, where it goes, and the day it is needed",
         cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
     ),
