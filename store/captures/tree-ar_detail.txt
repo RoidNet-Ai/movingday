@@ -65,13 +65,14 @@ RootWidget
                                                                                                                         TickerMode
 root: AppScope
 error-widget: absent
+text: ملصق الصندوق
+text: K-03
+text: المطبخ
+text: في الشاحنة
 text: 21 ديسمبر 2026 · المطبخ
 text: اسم الصندوق
-text: K-03
 text: إلى غرفة
-text: المطبخ
 text: الحالة
-text: في الشاحنة
 text: مطلوب قبل
 text: 21 ديسمبر 2026 · متأخر
 text: قابل للكسر

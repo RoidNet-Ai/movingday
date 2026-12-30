@@ -65,13 +65,13 @@ RootWidget
                                                                                                                         TickerMode
 root: AppScope
 error-widget: absent
-text: 21 Dec 2026 · Kitchen
 text: Box label
 text: K-03
-text: Goes to
 text: Kitchen
-text: Status
 text: On the van
+text: 21 Dec 2026 · Kitchen
+text: Goes to
+text: Status
 text: Needed by
 text: 21 Dec 2026 · Overdue
 text: Fragile

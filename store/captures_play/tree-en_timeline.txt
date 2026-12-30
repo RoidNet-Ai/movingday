@@ -68,24 +68,21 @@ error-widget: absent
 text: MOVING DAY: CHECKLIST & BOXES
 text: Moving timeline
 text: Every box against the day it is needed, so the next thing to do sits at the top.
-text: 5
+text: 8
 text: Needed this week
-text: 2
+text: 9
 text: Overdue
 text: 3
 text: Delivered
-text: K-03
-text: 21 Dec 2026 · Kitchen · On the van
-text: L-02
-text: 21 Dec 2026 · Living room · On the van
-text: B-01
-text: 22 Dec 2026 · Bedroom · Packed
-text: B-02
-text: 22 Dec 2026 · Bedroom · Unpacked
-text: O-01
-text: 22 Dec 2026 · Office · Packed
-text: O-02
-text: 23 Dec 2026 · Office · Unpacked
-text: S-01
-text: 28 Dec 2026 · Storage · Packed
+text: O-04
+text: 16 Dec 2026 · Office · Unpacked
+text: BA-01
+text: 17 Dec 2026 · Bathroom · Unpacked
+text: K-05
+text: 18 Dec 2026 · Kitchen · Unpacked
+text: B-03
+text: 19 Dec 2026 · Bedroom · On the van
+text: L-03
+text: 19 Dec 2026 · Living room · On the van
+text: and 4 more
 text: Add

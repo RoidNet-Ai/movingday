@@ -137,7 +137,17 @@ class SignaturePage extends StatelessWidget {
               ),
             )
           else
-            Wrap(
+            // The tiles grow with the screen instead of staying 62 points on a
+            // tablet, where they read as a row of stamps at the top of a sheet
+            // of paper. Four to a row past 600 points, and the tile takes the
+            // width it is given up to a size that still reads as a box on a
+            // shelf rather than a button.
+            LayoutBuilder(builder: (context, constraints) {
+              final available = constraints.maxWidth;
+              final columns = available >= 560 ? 4 : 5;
+              final tile = ((available - 8 * (columns - 1)) / columns)
+                  .clamp(56.0, 124.0);
+              return Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
@@ -153,8 +163,8 @@ class SignaturePage extends StatelessWidget {
                           '${boxes[i]['fragile'] == true ? ' · ${s.t('fragileCount')}' : ''}',
                       button: true,
                       child: Container(
-                        width: 62,
-                        height: 62,
+                        width: tile,
+                        height: tile,
                         decoration: BoxDecoration(
                           color: colorFor('${boxes[i]['status'] ?? ''}'),
                           borderRadius: BorderRadius.circular(10),
@@ -197,7 +207,8 @@ class SignaturePage extends StatelessWidget {
                     ),
                   ),
               ],
-            ),
+              );
+            }),
           const SizedBox(height: 18),
           // The key is a row of chips on the page itself, not a card of
           // stacked rows: four short labels fit on two lines, so the whole

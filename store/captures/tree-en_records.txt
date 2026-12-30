@@ -66,8 +66,8 @@ root: RoidApp
 error-widget: absent
 text: YOUR RECORDS
 text: Boxes
-text: 10 records
-text: Free: 10 of 25 boxes
+text: 20 records
+text: Free: 20 of 25 boxes
 text: Search
 text: All
 text: Living room
@@ -76,14 +76,26 @@ text: Kitchen
 text: Bathroom
 text: Office
 text: Storage
-text: $890
+text: $1,710
 text: Total
+text: Running out of free boxes
+text: Watch one short ad and five more boxes are yours for this move. Pro removes the ads and the limit.
+text: Watch an ad for 5 boxes
+text: S-02
+text: 29 Dec 2026 · Storage
+text: $140
 text: S-01
 text: 28 Dec 2026 · Storage
 text: $110
+text: O-03
+text: 24 Dec 2026 · Office
+text: $65
 text: O-02
 text: 23 Dec 2026 · Office
 text: $50
+text: B-04
+text: 23 Dec 2026 · Bedroom
+text: $35
 text: B-01
 text: 22 Dec 2026 · Bedroom
 text: $90
@@ -97,6 +109,8 @@ text: 21 Dec 2026 · Kitchen
 text: L-02
 text: 21 Dec 2026 · Living room
 text: $60
+text: K-04
+text: $70
 text: K-01
 text: 20 Dec 2026 · Kitchen
 text: $120
@@ -105,6 +119,24 @@ text: $80
 text: L-01
 text: 20 Dec 2026 · Living room
 text: $150
+text: BA-02
+text: 20 Dec 2026 · Bathroom
+text: $55
+text: B-03
+text: 19 Dec 2026 · Bedroom
+text: $160
+text: L-03
+text: 19 Dec 2026 · Living room
+text: $130
+text: K-05
+text: 18 Dec 2026 · Kitchen
+text: $45
+text: BA-01
+text: 17 Dec 2026 · Bathroom
+text: $95
+text: O-04
+text: 16 Dec 2026 · Office
+text: $25
 text: Add
 text: Box wall
 text: Guide

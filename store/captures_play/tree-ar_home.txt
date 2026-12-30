@@ -71,22 +71,32 @@ text: كل صندوق مربّع بلون حالته، وعدد كل حالة ب
 text: يوم النقل
 text: حدّد التاريخ
 text: تغيير التاريخ لا يمس صندوقاً: ما حزمته يبقى محزوماً.
-text: 10
+text: 20
 text: صناديق
-text: 3
+text: 6
 text: قابل للكسر
 text: م
 text: 1
-text: أ
 text: 2
+text: 3
+text: أ
 text: 4
 text: 5
-text: ف
-text: 6
 text: 7
-text: و
 text: 8
+text: ف
 text: 9
+text: 10
+text: 11
+text: و
+text: 12
+text: 13
+text: 14
+text: 15
+text: 16
+text: 17
+text: 18
+text: 19
 text: إضافة
 text: الصناديق
 text: دليل
