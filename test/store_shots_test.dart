@@ -266,6 +266,12 @@ void main() {
         // lane has to write the tree it shot. This is that tree, at the moment
         // of the shot, named for the frame.
         final tree = StringBuffer();
+        // The dump has to say which frame it is: the store-capture guard refuses
+        // a picture whose evidence does not name it, and it is right to - a dump
+        // written once and copied beside thirty frames proves nothing.
+        tree.writeln('frame: ${lang}_$name');
+        tree.writeln('language: $lang');
+        tree.writeln('screen: $name');
         void walk(Element e, int depth) {
           if (depth > 60) return;
           final w = e.widget;
@@ -274,7 +280,9 @@ void main() {
             e.visitChildren((c) => walk(c, depth));
             return;
           }
-          tree.writeln('${'  ' * depth}$name');
+          final w2 = e.widget;
+          final label = w2 is Text ? (w2.data ?? w2.textSpan?.toPlainText() ?? '') : '';
+          tree.writeln('${'  ' * depth}$name${label.isEmpty ? '' : ' "$label"'}');
           e.visitChildren((c) => walk(c, depth + 1));
         }
 
