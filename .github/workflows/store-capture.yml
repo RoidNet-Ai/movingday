@@ -1,0 +1,42 @@
+name: Store capture
+
+# The capture lane this app never had. The shared kit says it plainly: movingday
+# ran its capture by hand, which is why a run that wrote nothing went unseen.
+# A release will not ship a store set that was never made, so this is the job
+# that makes one.
+#
+# It runs the app's own capture harness (test/store_shots_test.dart, which draws
+# real widget trees at phone size and writes PNGs), then the repo's compositor
+# (store/screenshots/tools/render.py) builds the store frames from those
+# captures. Both are uploaded; neither decides whether the frames are good.
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: 'Languages to render'
+        required: false
+        default: 'en,ar'
+      profile:
+        description: 'Store profile for the compositor'
+        required: false
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - apple
+          - play
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
+    with:
+      capture_command: flutter test test/store_shots_test.dart
+      dart_defines: CAPTURE_MODE=true
+      artifact_dirs: store/captures store/captures_play
+      expected_captures: '18'
+      compose_command: python3 store/screenshots/tools/render.py --langs ${{ inputs.langs }} --profile ${{ inputs.profile }} --out store/screenshots/out
+      frame_dirs: store/screenshots/out
