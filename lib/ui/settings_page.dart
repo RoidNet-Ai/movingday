@@ -66,30 +66,31 @@ class SettingsPage extends StatelessWidget {
           title: s.t('dataTitle'),
           child: Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final file = await buildCsvReport(c, c.records);
-                        if (file == null) return;
-                        await shareFile(file, subject: c.spec.name(arabic));
-                      },
-                      child: Text(s.t('exportCsv')),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () async {
-                        final file = await buildPdfReport(c, c.records);
-                        if (file == null) return;
-                        await shareFile(file, subject: c.spec.name(arabic));
-                      },
-                      child: Text(s.t('exportPdf')),
-                    ),
-                  ),
-                ],
+              // One button per line: side by side, these two labels and
+              // their padding overflow a 320 dp screen once the system text
+              // scale is raised, which is a real defect on a small phone.
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () async {
+                    final file = await buildCsvReport(c, c.records);
+                    if (file == null) return;
+                    await shareFile(file, subject: c.spec.name(arabic));
+                  },
+                  child: Text(s.t('exportCsv')),
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () async {
+                    final file = await buildPdfReport(c, c.records);
+                    if (file == null) return;
+                    await shareFile(file, subject: c.spec.name(arabic));
+                  },
+                  child: Text(s.t('exportPdf')),
+                ),
               ),
               const SizedBox(height: 10),
               OutlinedButton.icon(
