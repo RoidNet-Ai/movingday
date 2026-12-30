@@ -303,11 +303,17 @@ class _MoveDateCardState extends State<_MoveDateCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // A wrap, not a row: the label and the button share 248 dp inside
+          // the card, and at a raised text scale the pair came out nine pixels
+          // wider than the screen at 320 dp. A wrap puts the button on its own
+          // line instead of pushing the card past the edge.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
+            runSpacing: 4,
             children: [
-              Expanded(
-                child: Text(s.t('moveDate'), style: theme.textTheme.labelLarge),
-              ),
+              Text(s.t('moveDate'), style: theme.textTheme.labelLarge),
               TextButton(
                 onPressed: _loaded ? _pick : null,
                 child: Text(s.t(date == null ? 'setDate' : 'changeDate')),
