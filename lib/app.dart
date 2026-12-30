@@ -148,6 +148,10 @@ class RootShell extends StatefulWidget {
   State<RootShell> createState() => _RootShellState();
 }
 
+/// The widest the app's content ever gets. A tablet screen past this is
+/// margin, not more app: the column keeps the phone's proportions and centres.
+const double _contentMaxWidth = 720;
+
 class _RootShellState extends State<RootShell> {
   int _index = 0;
   DateTime? _lastBack;
@@ -290,18 +294,27 @@ class _RootShellState extends State<RootShell> {
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: Column(
-            children: [
-              Expanded(
-                child: IndexedStack(
-                  index: _index,
-                  children: [
-                    for (final id in nav)
-                      _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
-                  ],
-                ),
+          // A tablet is not a wide phone. Past this width the content stops
+          // growing and centres, so the tiles and the type keep their phone
+          // scale instead of spreading into a thin strip across a sheet of
+          // paper. On a phone the limit is never reached and nothing changes.
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: IndexedStack(
+                      index: _index,
+                      children: [
+                        for (final id in nav)
+                          _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
         bottomNavigationBar: Column(
@@ -313,8 +326,11 @@ class _RootShellState extends State<RootShell> {
             const BannerAdBar(),
             MediaQuery(
               data: MediaQuery.of(context).copyWith(textScaler: scaler),
-              child: NavigationBar(
-                selectedIndex: _index,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
+                  child: NavigationBar(
+                    selectedIndex: _index,
                 onDestinationSelected: (i) {
                   if (i == _index) return;
                   setState(() => _index = i);
@@ -330,7 +346,9 @@ class _RootShellState extends State<RootShell> {
                       label: _label(id, s),
                       tooltip: _label(id, s),
                     ),
-                ],
+                  ],
+                  ),
+                ),
               ),
             ),
           ],
