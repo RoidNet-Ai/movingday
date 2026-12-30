@@ -30,6 +30,7 @@ import 'package:movingday/core/theme.dart';
 import 'package:movingday/data/store.dart';
 import 'package:movingday/ui/extra_page.dart';
 import 'package:movingday/ui/library_page.dart';
+import 'package:movingday/ui/record_detail.dart';
 import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 import 'package:movingday/ui/settings_page.dart';
@@ -130,6 +131,12 @@ const _values = [120, 80, 40, 150, 60, 90, 30, 200, 50, 110];
 void _priceBoxes(List<Map<String, Object?>> rows) {
   for (var i = 0; i < rows.length && i < _values.length; i++) {
     rows[i]['value'] = _values[i];
+  }
+  // Not every box is valued: the kettle box is the one nobody would put a
+  // number on, and a store frame may not carry a dollar amount, so the
+  // read-only page is shot on this one.
+  for (final row in rows) {
+    if (row['label'] == 'K-03') row['value'] = '';
   }
 }
 
@@ -482,6 +489,18 @@ void main() {
               .label(arabic));
       drain();
       await shot('editor');
+
+      // A box read rather than typed: the page that answers "what is in this
+      // one, and where does it go?" without putting a form in front of it. The
+      // box chosen is one with no value, because a store frame may not carry a
+      // dollar amount.
+      final plain = controller.sortedRecords.firstWhere(
+        (r) => '${r['value'] ?? ''}'.trim().isEmpty,
+        orElse: () => controller.sortedRecords.first,
+      );
+      await pumpPage(RecordDetailPage(record: plain));
+      drain();
+      await shot('detail');
 
       // The moving timeline: the dated groups the app builds from the boxes'
       // own dates. It is the tallest honest page the app has and it was never

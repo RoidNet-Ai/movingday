@@ -5,6 +5,7 @@ import '../app.dart';
 
 import '../core/l10n.dart';
 import '../data/store.dart';
+import 'record_detail.dart';
 import '../core/theme.dart';
 import '../ui/extra_page.dart';
 import '../ui/record_editor.dart';
@@ -144,7 +145,7 @@ class SignaturePage extends StatelessWidget {
                   GestureDetector(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => RecordEditorPage(record: boxes[i]),
+                        builder: (_) => RecordDetailPage(record: boxes[i]),
                       ),
                     ),
                     child: Semantics(
