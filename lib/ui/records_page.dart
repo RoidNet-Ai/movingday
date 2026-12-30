@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
 import 'paywall.dart';
+import 'record_detail.dart';
 import 'record_editor.dart';
 import 'record_view.dart';
 import 'widgets.dart';
@@ -258,7 +259,7 @@ class _RecordsPageState extends State<RecordsPage> {
                             record: record,
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
-                                builder: (_) => RecordEditorPage(record: record),
+                                builder: (_) => RecordDetailPage(record: record),
                               ),
                             ),
                           ),

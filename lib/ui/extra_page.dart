@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
+import 'record_detail.dart';
 import '../ui/record_editor.dart';
 import 'widgets.dart';
 
@@ -81,7 +82,7 @@ class ExtraPage extends StatelessWidget {
                 InkWell(
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => RecordEditorPage(record: r),
+                      builder: (_) => RecordDetailPage(record: r),
                     ),
                   ),
                   child: Padding(
