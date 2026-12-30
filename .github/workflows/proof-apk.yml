@@ -79,10 +79,12 @@ jobs:
         run: |
           set -eu
           flutter pub get
+          # arm64 only: the universal APK carries both ABIs and lands near 91 MB,
+          # which is past what a bot can hand over. His phones are arm64.
           if [ "${{ inputs.mode }}" = "release" ]; then
-            flutter build apk --release --dart-define=ADMOB_PROOF=false
+            flutter build apk --release --target-platform android-arm64 --dart-define=ADMOB_PROOF=false
           else
-            flutter build apk --profile --dart-define=ADMOB_PROOF=true
+            flutter build apk --profile --target-platform android-arm64 --dart-define=ADMOB_PROOF=true
           fi
           ls -la build/app/outputs/flutter-apk/
 

@@ -296,13 +296,19 @@ void main() {
           }
           final w2 = e.widget;
           final label = w2 is Text ? (w2.data ?? w2.textSpan?.toPlainText() ?? '') : '';
-          if (label.trim().isNotEmpty) seenTexts.add(label.trim());
           tree.writeln('${'  ' * depth}$name${label.isEmpty ? '' : ' "$label"'}');
           e.visitChildren((c) => walk(c, depth + 1));
         }
 
         final root = tester.binding.rootElement;
         if (root != null) walk(root, 0);
+        // The words come from the finder, not the depth-capped listing: the
+        // framework wraps a Text deeper than the listing walks, so reading the
+        // tree alone reported a screen with no words at all.
+        for (final t in tester.widgetList<Text>(find.byType(Text))) {
+          final s = t.data ?? t.textSpan?.toPlainText() ?? '';
+          if (s.trim().isNotEmpty) seenTexts.add(s.trim());
+        }
         tree.writeln('root: ${appRoot ?? ''}');
         tree.writeln('error-widget: ${errorWidget ? 'present' : 'absent'}');
         for (final t in seenTexts) {
