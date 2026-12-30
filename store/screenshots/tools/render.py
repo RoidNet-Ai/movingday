@@ -44,13 +44,23 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
+    try:
+        r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                            "--hide-scrollbars", "--force-device-scale-factor=1",
+                            "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+                            "--virtual-time-budget=1500", "--screenshot=" + path,
+                            "file://" + hp], capture_output=True, text=True, timeout=180)
+    except FileNotFoundError as exc:
+        raise RuntimeError("render failed: %s is not on this machine (%s)" % (CHROME, exc))
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        # Chrome exits 0 having written nothing more often than you would like,
+        # and a bare "render failed" sends the next reader hunting blind. Its own
+        # words are the only thing that names the cause.
+        raise RuntimeError(
+            "render failed: %s\n  chrome exit %s\n  stderr: %s\n  html: %s" % (
+                path, r.returncode,
+                (r.stderr or "").strip()[-1200:] or "(empty)",
+                hp))
     return path
 
 
