@@ -34,9 +34,17 @@ jobs:
   capture:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
-      capture_command: flutter test test/store_shots_test.dart
-      dart_defines: CAPTURE_MODE=true
+      # Two passes, because a store frame must show the app laid out for that
+      # store's phone. The harness takes the pass from outside: the default
+      # writes the 6.7-inch set, and CAPTURE_SUBDIR with SHOT_SIZE writes the
+      # 9:16 set Play shows. One run, both directories, or the Play set is
+      # empty and the run is a green nothing.
+      capture_command: >-
+        flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+        && flutter test --dart-define=CAPTURE_MODE=true
+        --dart-define=CAPTURE_SUBDIR=captures_play
+        --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
       artifact_dirs: store/captures store/captures_play
-      expected_captures: '18'
+      expected_captures: '36'
       compose_command: python3 store/screenshots/tools/render.py --langs ${{ inputs.langs }} --profile ${{ inputs.profile }} --out store/screenshots/out
       frame_dirs: store/screenshots/out
