@@ -50,16 +50,26 @@ FRAMES = [
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
     ),
-    # The records list scrolled to its end: the last boxes with their rooms,
-    # dates and values, the export row, and the running total by group. The
-    # unscrolled list clips its own last row inside the card, which would put a
-    # sliced row in the frame; this state ends in paper below the group card.
+    # The guide, from the top of its page: the page title, then the four runs of
+    # steps with their progress. The card starts at a header, not in the middle
+    # of a list, so the frame reads as a screen rather than as a scrolled page.
+    #
+    # This slot used to hold the records list, which carries money - $120 a box
+    # and a running total by group. A reviewer scanning a moving app's screenshot
+    # reads "$250" as what the app costs, so the money column is not in the set
+    # at all. The guide says the same thing about what the app does without it.
     dict(
-        capture="records_b",
-        offset={"apple": (161, 332), "play": (81, 88)},
-        bottom={"apple": (2235, 2286), "play": (1920, 1920)},
-        cap_en="Every box, where it goes, and the day it is needed",
-        cap_ar="كل صندوق، وإلى أين يذهب، واليوم الذي تحتاجه فيه",
+        capture="library",
+        offset={"apple": (0, 0), "play": (0, 0)},
+        # The whole page is taller than the card this caption allows, so it ends
+        # in the gap between the third and fourth cards - 1911 in English, 1700
+        # in Arabic, each the middle of that gap in its own capture. Cutting at
+        # the last blank row instead left the fourth card's title and one line of
+        # its body in the frame with the rest of the card cut off, which reads as
+        # a page chopped rather than a screen shown.
+        bottom={"apple": (1911, 1700), "play": (0, 0)},
+        cap_en="Six weeks out, and every step until the truck leaves",
+        cap_ar="ستة أسابيع قبل النقل، وكل خطوة حتى يوم الرحيل",
     ),
     # The moving guide: the first step opened with its tasks ticked, the rest
     # still to come. The ticks are the point of the frame. Measured at 790d648:
