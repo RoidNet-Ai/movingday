@@ -72,7 +72,7 @@ text: Kitchen
 text: Bathroom
 text: Office
 text: Storage
-text: $930
+text: $890
 text: Total
 text: 10 records
 text: S-01
@@ -91,7 +91,6 @@ text: 22 Dec 2026 · Office
 text: $200
 text: K-03
 text: 21 Dec 2026 · Kitchen
-text: $40
 text: L-02
 text: 21 Dec 2026 · Living room
 text: $60
@@ -108,6 +107,5 @@ text: Export PDF
 text: Print box labels
 text: By group
 text: $250
-text: $240
 text: $210
 text: Add
