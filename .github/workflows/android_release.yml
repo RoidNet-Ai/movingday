@@ -40,6 +40,11 @@ on:
         required: false
         default: true
         type: boolean
+      proof:
+        description: 'A proof build for testing (test ad units), not a store build'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -56,3 +61,40 @@ jobs:
       notify_on_failure: ${{ inputs.notify_on_failure }}
       key_in_build: ${{ inputs.key_in_build }}
     secrets: inherit
+
+  # The delivery the owner asked for: the APK in the Telegram group, with the
+  # app name, the version and who sent it in the description, and the previous
+  # copy deleted so one file remains. The shared release workflow builds and
+  # publishes the APK; this job hands it over.
+  deliver:
+    needs: release
+    if: ${{ inputs.send_telegram }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the APK the release published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          mkdir -p apk
+          gh release download "v${{ inputs.version_name }}-${{ inputs.version_code }}" \
+            --pattern '*.apk' --dir apk
+          ls -la apk
+
+      - name: Send it to the group
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VERSION: v${{ inputs.version_name }}+${{ inputs.version_code }}
+          PROOF: ${{ inputs.proof && '1' || '' }}
+          SENDER: RoidNet build agent (Instinct, movingday task)
+        run: |
+          set -eu
+          pip install --quiet telethon
+          python .github/scripts/announce.py
