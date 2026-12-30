@@ -9,12 +9,12 @@ what the app says.
 ### Title (limit 30)
 
     EN  Moving Day: Checklist & Boxes
-    AR  يوم الانتقال: قائمة وصناديق
+    AR  يوم النقل: قائمة وصناديق
 
 ### Short description (limit 80)
 
     EN  Dated tasks and a box list that says what is inside each one.
-    AR  مهام بتاريخ وقائمة صناديق تقول ما في كل واحد.
+    AR  مهام بتاريخ، وقائمة صناديق تبيّن محتوى كل صندوق.
 
 ### Full description (limit 4000)
 
@@ -28,26 +28,26 @@ Every box gets a label, a room, a status and a note on whether it is fragile or 
 
 Three calculators cover the money: the van size a home actually needs, the move budget with its parts, and the cost per box when a removal quote is priced that way.
 
-Offline, no account, English and Arabic. It holds twenty records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+Offline, no account, English and Arabic. It holds twenty-five records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
-الانتقال مهمتان تفشل كل منهما وحدها: المهام ولها تواريخ، والصناديق ولها محتويات. هذا التطبيق يحفظ الاثنتين.
+الانتقال مهمتان تفشل كل منهما على حدة: المهام ولها تواريخ، والصناديق ولها محتويات. هذا التطبيق يحفظ الاثنتين.
 
 تمتد القائمة من أول اتصال إلى آخر مفتاح، ولكل مهمة تاريخ، فيكون الأسبوع قبل الانتقال قائمة لا اختبار ذاكرة.
 
-كل صندوق له ملصق وغرفة وحالة وملاحظة عن هشاشته أو حاجته في الليلة الأولى. والغرفة ما يقرأه العمال، والقيمة ما تحتاجه المطالبة إذا لم يصل صندوق.
+لكل صندوق ملصق وغرفة وحالة وملاحظة عن هشاشته أو عن حاجته في الليلة الأولى. والغرفة هي ما يقرأه العمال، والقيمة هي ما تحتاجه المطالبة إذا لم يصل صندوق.
 
-ثلاث حاسبات تغطي المال: حجم الشاحنة الذي يحتاجه البيت فعلاً، وميزانية الانتقال بأجزائها، وتكلفة الصندوق إذا سُعِّر عرض النقل بهذه الطريقة.
+ثلاث حاسبات للمال: حجم الشاحنة الذي يحتاجه البيت فعلاً، وميزانية الانتقال بأجزائها، وتكلفة الصندوق إذا سُعِّر عرض النقل بهذه الطريقة.
 
-يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ عشرين سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+يعمل دون إنترنت، وبلا حساب، وبالعربية والإنجليزية. يحفظ خمسة وعشرين سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
 ### Name (limit 30)
 
     EN  Moving Day: Checklist & Boxes
-    AR  يوم الانتقال: قائمة وصناديق
+    AR  يوم النقل: قائمة وصناديق
 
 ### Subtitle (limit 30)
 
@@ -57,7 +57,7 @@ Arabic:
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
     EN  moving,checklist,boxes,packing,move day,inventory,removals,offline
-    AR  انتقال,قائمة,صناديق,تغليف,يوم الانتقال,جرد,نقل,دون,إنترنت
+    AR  انتقال,قائمة,صناديق,تغليف,يوم النقل,جرد,نقل,دون,إنترنت
 
 ### Description
 
