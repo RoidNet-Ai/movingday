@@ -45,7 +45,7 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
-        offset={"apple": (205, 210), "play": (0, 0)},
+        offset={"apple": (0, 0), "play": (0, 0)},
         bottom={"apple": (1900, 1800), "play": (1920, 1920)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
         cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
