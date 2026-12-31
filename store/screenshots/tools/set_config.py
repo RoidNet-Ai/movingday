@@ -154,8 +154,8 @@ FRAMES = [
     # the middle of the one above it, which is what a scrolled page hands you.
     dict(
         capture="library_b",
-        offset={"apple": (170, 60), "play": (110, 55), "ipad": (0, 0)},
-        bottom={"apple": (2060, 1900), "play": (1760, 1800), "ipad": (0, 0)},
+        offset={"apple": (195, 201), "play": (102, 189), "ipad": (0, 0)},
+        bottom={"apple": (2158, 2152), "play": (1881, 1862), "ipad": (0, 0)},
         cap_en="Room by room, what the van will not take, and the address list",
         cap_ar="غرفة غرفة، وما لا تأخذه الشاحنة، وقائمة العناوين",
     ),
