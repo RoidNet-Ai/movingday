@@ -98,6 +98,16 @@ def capture_path(name, lang, profile="apple"):
     per_store = {"play": "captures_dir_play", "ipad": "captures_dir_ipad"}
     key = per_store.get(profile) if cfg.APP.get(per_store.get(profile, "")) else "captures_dir"
     d = cfg.APP.get(key) or os.path.join("test", "goldens")
+    # A store's directory can be named per language: Play is one listing with
+    # two languages, and each is shot at the device height its own layout needs.
+    # Handing a language the other's directory is the same defect as handing a
+    # Play frame the Apple captures, so a missing entry is an error, not a
+    # fallback to whatever the other language used.
+    if isinstance(d, dict):
+        if lang not in d:
+            raise SystemExit("captures dir for %s has no entry for %s: %r"
+                             % (key, lang, sorted(d)))
+        d = d[lang]
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
     # guessing which one a bare name belongs to.

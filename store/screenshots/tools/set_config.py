@@ -32,7 +32,12 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_dir_play": "store/captures_play",
+    # One Play listing, one viewport per language. English needs 1080x2032: at
+    # 1920 the box wall cuts its last row at capture row 1451, and at 2032 the
+    # rows finish inside the wall at 1554. Arabic needs 1080x1920: its rows
+    # finish at 1425 there, and at 2032 it grows a fourth row the wall cuts at
+    # 1563. A listing is never mixed: every frame in it reads one directory.
+    "captures_dir_play": {"en": "store/captures_play_tall", "ar": "store/captures_play"},
     "captures_dir_ipad": "store/captures_ipad",
     "captures_commit": "29a3dde",
 }
