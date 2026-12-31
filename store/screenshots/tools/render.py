@@ -236,10 +236,20 @@ def frame(shot_cfg, lang, out, profile="apple"):
     card_h = int(round(_h * float(phone_w) / _w * _scale))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:%dpx'></div>" % (shift, src, int(phone_w)))
+    # A frame whose card is much shorter than the canvas leaves a band under it
+    # that no other frame in the set has, and a band is what a reviewer reads as
+    # a mistake even when it is under the floor. Centring the card in the space
+    # below the caption splits that space instead of piling it all at the bottom,
+    # and it does not touch the crop: the sliver stays out, the band halves.
+    phone_top = "auto"
+    if pick(shot_cfg.get("card_centre"), profile, lang):
+        prof = canvas2.PROFILES[profile]
+        phone_top = prof["cap_lo"] + max(0, prof["H"] - prof["cap_lo"] - card_h) // 2
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
-                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h)
+                               motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
+                               phone_top=phone_top)
     size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 

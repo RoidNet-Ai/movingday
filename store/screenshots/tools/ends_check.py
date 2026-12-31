@@ -47,6 +47,33 @@ def inkless(im, level=235):
     return [all(px[x, y] >= level for x in range(0, w, 2)) for y in range(h)]
 
 
+def short_band(im, top, bottom, level=235):
+    """The shortest run of inked rows inside the crop, and where it is.
+
+    A frame can pass both ends and still carry a sliver: three rows of a card
+    edge with paper above and below them sat inside Arabic google-play/01 while
+    a measure that printed only bands longer than three rows called the frame
+    clean. The shortest band is the number that catches that, so it is reported
+    for every frame whether or not anyone suspects it.
+    """
+    from PIL import Image
+    g = im.convert("L"); w, h = g.size; px = g.load()
+    lo, hi = top or 0, min(bottom or h, h)
+    best = None
+    y = lo
+    while y < hi:
+        if any(px[x, y] < level for x in range(0, w, 2)):
+            j = y
+            while j < hi and any(px[x, j] < level for x in range(0, w, 2)):
+                j += 1
+            if best is None or (j - y) < best[0]:
+                best = (j - y, y, j - 1)
+            y = j
+        else:
+            y += 1
+    return best
+
+
 def read_end(im, blanks, cut, name):
     h = len(blanks)
     if cut <= 0:
@@ -100,11 +127,21 @@ def main():
                 blanks = inkless(im)
                 top_kind, top_note = read_end(im, blanks, offset, "top")
                 bot_kind, bot_note = read_end(im, blanks, bottom or im.height, "bottom")
-                ok = "pass" if "INK" not in (top_kind, bot_kind) else "FAIL"
-                if ok == "FAIL":
+                sb = short_band(im, offset, bottom or im.height)
+                note = "%s | %s" % (top_note, bot_note)
+                if sb:
+                    note += " | shortest band %d rows at %d-%d" % sb
+                # A band under four rows inside the crop is a slice of a card
+                # edge, not an element: nothing the app draws is that thin and
+                # still a row of content. It is reported, not failed, because a
+                # hairline divider is also thin and only a look tells them apart.
+                flag = "pass" if "INK" not in (top_kind, bot_kind) else "FAIL"
+                if sb and sb[0] < 4:
+                    flag = "SLIVER?"
+                if flag == "FAIL":
                     fails += 1
                 rows.append((profile, lang, i, capture, "%s/%s" % (top_kind, bot_kind),
-                             "%s | %s  [%s]" % (top_note, bot_note, ok)))
+                             "%s  [%s]" % (note, flag)))
 
     print("%-6s %-3s %-3s %-14s %-14s %s" % ("store", "lng", "#", "capture", "top/bottom", "reading"))
     for r in rows:
