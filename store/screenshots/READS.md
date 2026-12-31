@@ -45,3 +45,32 @@ Counts: 20 frames, 20 read, 20 clean, 0 continuing, 0 sliced, 0 unread.
 Every frame ends inside the app's own brown canvas: the card closes above the bottom edge, and the
 five frames that carry the tab bar close it above the edge with all five tabs whole in both
 languages. Nothing runs past the edge, which is why there is no continuing row.
+
+## Read at 1488f39, 31 December
+
+Read against the committed files at 1488f39 (main), after PR 71 merged at 0807a8c and the two
+tablet timeline frames were re-cut in f5fc5c0. This section covers what changed and what the
+earlier read got wrong; the other 58 frames carry the 4a46651 read above, unchanged.
+
+| frame | reader | date | read | verdict | note |
+|---|---|---|---|---|---|
+| app-store-ipad/en/06.png | independent reader | 2026-12-31 | card top, card bottom, band under the card | clean | card ends on the app's own bottom edge, the app's Add button is the last thing in it, band 20.1% |
+| app-store-ipad/ar/06.png | independent reader | 2026-12-31 | card top, card bottom, band under the card | clean | same, band 20.1% |
+| google-play/en/06.png | independent reader | 2026-12-31 | card top, card bottom, the row at the list's edge | **sliced, ships** | the "Later" card's fifth row (R-04, 9 Jan 2027, Bedroom, Packed) is split through its glyphs by the app's own list viewport; cream footer under it; crop is not the cause, card-bottom check 0.00% |
+| google-play/ar/06.png | independent reader | 2026-12-31 | card top, card bottom, the row at the list's edge | **sliced, ships** | same row, same cause |
+
+**The two tablet frames were mis-stated before this read, and the corrected numbers are these.**
+The composition numbers quoted when they were re-cut (card 0.98 as tall as it is wide, band 19.0%)
+were measured on the composed canvas before the frames were committed. The committed pixels measure
+1.16 for the re-cut card against 1.47 for the other nine, and the band instrument reads 20.1%. The
+direction and the fix both hold - the card was a fifth shorter than its true shape and now is not -
+but a number quoted for a frame has to come from the file that ships, not from the intent behind it.
+
+**The play frames ship and are not re-cut.** Section 15 says a row the app's own frame splits is the
+app, and this is that case: the list viewport ends mid-row with the card's footer under it, so the
+picture is honest about more content below. The earlier read called these two clean; that verdict is
+superseded here. Next rebuild of this repo: scroll the list so a row boundary meets the viewport edge
+before the shot, and the row stops being split at all.
+
+Counts for this read: 2 frames re-read clean, 2 frames re-read carrying a sliced row that ships under
+section 15, 58 frames carrying the 4a46651 read above.
