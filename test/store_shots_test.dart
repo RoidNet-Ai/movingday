@@ -297,6 +297,29 @@ Future<AppController> _boot({required bool arabic}) async {
 // "6 days to move" beside a box that was due last week reads as a mistake.
 final DateTime kShotAt = DateTime(kShotBase.year, kShotBase.month, kShotBase.day, 9, 30);
 
+
+/// Open one ExpansionTile by its own callback.
+///
+/// No tap, no hit test, no checkbox: a tap on an already-open tile lands inside
+/// it and can toggle a step, which is a capture changing the data it photographs
+/// - and it lands differently at each tile height, which is why the phone passes
+/// counted one more task than the tablet. A tile that has no callback falls back
+/// to the tap, and the caller still checks the step is visible afterwards.
+Future<void> _expand(WidgetTester tester, int index) async {
+  final finder = find.byType(ExpansionTile).at(index);
+  final tile = tester.widget<ExpansionTile>(finder);
+  final changed = tile.onExpansionChanged;
+  if (changed != null) {
+    changed(true);
+    await tester.pump(const Duration(milliseconds: 500));
+    return;
+  }
+  await tester.ensureVisible(finder);
+  await tester.pump(const Duration(milliseconds: 200));
+  await tester.tap(finder);
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
 void main() {
   setUpAll(() async {
     if (!_captureMode) {
@@ -540,7 +563,10 @@ void main() {
       // where progress is visible, and a row of collapsed rows shows none.
       final chapter = controller.content.chapters.first;
       await pumpPage(ChapterPage(chapter: chapter));
-      await tester.tap(find.text(chapter.items.first.title(arabic)));
+      // Opened by its own callback, not by a tap: a tap on an open tile can land
+      // on a step's checkbox, and a tap on a header can miss once the tiles above
+      // it have moved. Driving the widget's expansion touches no pixels at all.
+      _expand(tester, 0);
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('chapter');
@@ -561,9 +587,7 @@ void main() {
       // in it saying so. Each open is checked by looking for a task label that
       // only an open tile prints.
       for (var i = 0; i < 3 && i < later.items.length; i++) {
-        final tile = find.byType(ExpansionTile).at(i);
-        await tester.ensureVisible(tile);
-        await tester.pump(const Duration(milliseconds: 200));
+        _expand(tester, i);
         // Tapped by tile. Three attempts to tap something narrower all failed:
         // a fixed offset inside the header missed step two, the expand icon
         // opened step two and missed step three, and the title text missed step
@@ -575,7 +599,6 @@ void main() {
         // summary frame read 24 tasks done on the phone passes and 23 on the
         // tablet from one seed. The fix has to open the tile without a toggle;
         // it is open, not done.
-        await tester.tap(tile);
         await tester.pump(const Duration(milliseconds: 500));
         drain();
         final opened = later.items[i].tasks.isNotEmpty &&
