@@ -1,10 +1,10 @@
 {
   "app": "Moving Day",
-  "built_at": "2027-01-01T00:28:52+03:00",
-  "head": "29a3dde",
-  "head_short": "29a3dde",
-  "repo_head": "6676fbd7350dbf58ac1e8dfda9b7eabceab83955",
-  "captures_commit": "29a3dde",
+  "built_at": "2027-01-01T00:31:50+03:00",
+  "head": "6676fbd",
+  "head_short": "6676fbd",
+  "repo_head": "aa236ce6edc793dd79f846a1145b244377bc4491",
+  "captures_commit": "6676fbd",
   "captures_dir": "store/captures",
   "frame_count": 22,
   "frames": [

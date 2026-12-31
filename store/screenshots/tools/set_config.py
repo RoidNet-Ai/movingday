@@ -39,7 +39,7 @@ APP = {
     # 1563. A listing is never mixed: every frame in it reads one directory.
     "captures_dir_play": {"en": "store/captures_play_tall", "ar": "store/captures_play"},
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "29a3dde",
+    "captures_commit": "6676fbd",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
