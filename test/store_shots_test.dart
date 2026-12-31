@@ -540,6 +540,31 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       drain();
 
+      // On the 9:16 pass the box wall's last visible row is cut by the page's
+      // own scroll viewport: the list scrolls, and the capture is taken at the
+      // top, so whichever row straddles the viewport edge is clipped there. The
+      // frame then shows a half row with the page's paper under it. The list is
+      // nudged until that row's bottom lands just inside the edge, so nothing in
+      // the capture is sliced. The taller passes end on a whole row already.
+      if (tester.view.physicalSize.width == 1080) {
+        final viewport = tester.getRect(find.byType(ListView).first);
+        final tiles = find.byWidgetPredicate((w) =>
+            w is Semantics &&
+            RegExp(r'^\d+\s').hasMatch(w.properties.label ?? ''));
+        for (var i = 0; i < tiles.evaluate().length; i++) {
+          final rect = tester.getRect(tiles.at(i));
+          if (rect.top < viewport.bottom && rect.bottom > viewport.bottom) {
+            final position =
+                tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+            final delta = (rect.bottom - viewport.bottom) + 12;
+            position.jumpTo(
+                (position.pixels + delta).clamp(0.0, position.maxScrollExtent));
+            await tester.pump(const Duration(milliseconds: 300));
+            drain();
+            break;
+          }
+        }
+      }
       await shot('home');
 
       final nav = controller.spec.nav;
