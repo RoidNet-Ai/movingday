@@ -98,12 +98,4 @@ text: 17
 text: 18
 text: 19
 text: 20
-text: مغلّف
-text: · 8
-text: في الشاحنة
-text: · 4
-text: وصل
-text: · 3
-text: أُفرغ
-text: · 5
 text: إضافة

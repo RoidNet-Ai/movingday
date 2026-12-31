@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1817, 1918), "play": (1715, 1727), "ipad": (0, 0)},
+        bottom={"apple": (1817, 1918), "play": (1727, 1727), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -103,7 +103,7 @@ FRAMES = [
         # Arabic Play: the page runs taller than English, so the whole-capture
         # frame sliced "اكتب ما لن تأخذه" through the glyphs at the card's edge.
         # 1825 is the last gap in the Arabic capture; English keeps the whole.
-        bottom={"apple": (2090, 2015), "play": (0, 1825), "ipad": (0, 0)},
+        bottom={"apple": (2090, 2015), "play": (1913, 1895), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -246,7 +246,7 @@ FRAMES = [
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1601, 1601), "play": (0, 1727), "ipad": (0, 0)},
+        bottom={"apple": (1601, 1601), "play": (0, 0), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
