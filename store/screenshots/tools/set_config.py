@@ -51,7 +51,6 @@ FRAMES = [
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(396, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="Every box on one wall",
         cap_ar="كل صندوق على جدار واحد",
@@ -77,7 +76,6 @@ FRAMES = [
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(396, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="Rooms, and the boxes in each",
         cap_ar="الغرف، وصناديق كل غرفة",
@@ -106,7 +104,6 @@ FRAMES = [
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(396, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="The checklist, step by step",
         cap_ar="القائمة، خطوة بخطوة",
@@ -124,11 +121,13 @@ FRAMES = [
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        # A cut is legal only between two cards; where this page has no such
-        # row above the canvas cap, the whole screen is shown and the phone
-        # narrows to fit it.
         phone=(338, 338),
-        # The phone narrows so this cut can sit in a page-level paper row.
+        # The whole page, uncut. This form is one card from its heading to its
+        # save button: the only paper rows on it are above the heading and below
+        # the button, so any interior cut either slices a field or leaves a card
+        # a third of the canvas tall. Shown whole, nothing is clipped - the save
+        # button and the footer both sit inside the card - so the phone narrows
+        # to fit the page instead of the crop shortening.
         cap_en="Write up a box before you seal it",
         cap_ar="اكتب ما في الصندوق قبل إغلاقه",
     ),
@@ -145,7 +144,6 @@ FRAMES = [
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(396, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="How far you have come",
         cap_ar="كم بقي، وكم أُنجز",
@@ -159,11 +157,11 @@ FRAMES = [
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # No cut: the buckets now hold up to eight rows instead of five, so the
         # band the old crop sat in is not the band this page has any more.
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1028, 1028), "play": (0, 0), "ipad": (0, 0)},
+        phone=(396, 396),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(338, 338),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
@@ -178,11 +176,11 @@ FRAMES = [
         # open steps make a taller page than five closed rows, and the old cut
         # at 2086 landed inside the third step's last line. Measured on the
         # capture from 8ea9cb7, in the blank band under it (2094-2161).
-        bottom={"apple": (0, 1956), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1268, 1956), "play": (0, 0), "ipad": (0, 0)},
+        phone=(396, 396),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(338, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="The next phase of the checklist",
         cap_ar="المرحلة التالية من القائمة",
@@ -194,11 +192,11 @@ FRAMES = [
     dict(
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 2138), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1241, 2138), "play": (0, 0), "ipad": (0, 0)},
+        phone=(396, 396),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(338, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="Type a room, see its boxes",
         cap_ar="اكتب الغرفة، ترَ صناديقها",
@@ -210,7 +208,6 @@ FRAMES = [
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
-        phone=(396, 396),
         # The phone narrows so this cut can sit in a page-level paper row.
         cap_en="One box, all its details",
         cap_ar="صندوق واحد بكل تفاصيله",
@@ -222,12 +219,10 @@ FRAMES = [
     dict(
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        # One illustration page with no card to slice, so the whole screen is
+        # shown and the phone narrows to fit it.
         bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        # A cut is legal only between two cards; where this page has no such
-        # row above the canvas cap, the whole screen is shown and the phone
-        # narrows to fit it.
-        phone=(338, 338),
-        # The phone narrows so this cut can sit in a page-level paper row.
+        phone=(292, 292),
         cap_en="Start with the first step",
         cap_ar="ابدأ من أول خطوة",
         no_play=True,

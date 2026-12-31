@@ -85,7 +85,7 @@ def pal():
     return Pal(p["primary"], p["paper"], p["accent"], ink=p["ink"])
 
 
-def capture_path(name, lang, profile="apple"):
+def capture_path(name, lang, profile="apple", override=None):
     """Where the store captures live: the app's own captures dir, never test/goldens.
 
     Play has its own pass (`captures_dir_play`) because a Play frame must show
@@ -97,7 +97,7 @@ def capture_path(name, lang, profile="apple"):
     # capture scaled.
     per_store = {"play": "captures_dir_play", "ipad": "captures_dir_ipad"}
     key = per_store.get(profile) if cfg.APP.get(per_store.get(profile, "")) else "captures_dir"
-    d = cfg.APP.get(key) or os.path.join("test", "goldens")
+    d = override or cfg.APP.get(key) or os.path.join("test", "goldens")
     # This app's harness writes the language into the file name, ahead of the
     # screen: en_home.png, ar_home.png. One directory, both languages, no
     # guessing which one a bare name belongs to.
@@ -154,7 +154,15 @@ def frame(shot_cfg, lang, out, profile="apple"):
     capture = pick(shot_cfg["capture"], profile, lang)
     offset = pick(shot_cfg["offset"], profile, lang)
     bottom = pick(shot_cfg["bottom"], profile, lang)
-    src = capture_path(capture, lang, profile)
+    # A frame may name its own captures directory. The timeline's card is capped
+    # by the viewport, so it is shot in the tall pass where the card finishes
+    # instead of clipping its last row; every other frame reads the store's own.
+    dir_override = None
+    if shot_cfg.get("dir"):
+        d = shot_cfg["dir"]
+        d = d.get(profile) if isinstance(d, dict) else d
+        dir_override = pick(d, profile, lang) if d else None
+    src = capture_path(capture, lang, profile, dir_override)
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is

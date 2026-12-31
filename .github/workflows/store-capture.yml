@@ -50,11 +50,23 @@ jobs:
         --dart-define=CAPTURE_SUBDIR=captures_ipad
         --dart-define=SHOT_SIZE=2064x2752
         --dart-define=SHOT_DPR=2 test/store_shots_test.dart
-      artifact_dirs: store/captures store/captures_play store/captures_ipad
+        && flutter test --dart-define=CAPTURE_MODE=true
+        --dart-define=CAPTURE_SUBDIR=captures_tall
+        --dart-define=SHOT_SIZE=1290x2796 test/store_shots_test.dart
+      # The fourth pass is the timeline's. Its list card is capped by the
+      # viewport, so at 390x844 points the card's own bottom border clips its
+      # last row ("and 4 more") and no legal cut can sit above it - the only
+      # paper row above the card leaves a frame a third full. At 430x932 the
+      # same card finishes its rows and paper follows, which is the one crop
+      # that shows the whole page. The viewport is a capture setting, not a
+      # claim about the device: the screen shown is the app's own, with its own
+      # data. This pass goes away once the harness can write a scrolled
+      # timeline shot.
+      artifact_dirs: store/captures store/captures_play store/captures_ipad store/captures_tall
       # Three more screens since the first set (the move summary, the box wall
       # and a second chapter) mean six more captures: 28 per pass became 34, so
-      # 84 became 102.
-      expected_captures: '102'
+      # 84 became 102. The tall pass adds 34 more.
+      expected_captures: '136'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.
