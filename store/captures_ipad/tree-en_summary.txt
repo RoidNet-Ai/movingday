@@ -49,20 +49,19 @@ RootWidget
                                                                                           DefaultSelectionStyle
                                                                                             ScaffoldMessenger
                                                                                               DefaultSelectionStyle
-                                                                                                FocusScope
-                                                                                                  Semantics
-                                                                                                    Navigator
-                                                                                                      HeroControllerScope
-                                                                                                        NotificationListener<NavigationNotification>
-                                                                                                          Listener
-                                                                                                            AbsorbPointer
-                                                                                                              FocusTraversalGroup
-                                                                                                                Focus
+                                                                                                Directionality
+                                                                                                  FocusScope
+                                                                                                    Semantics
+                                                                                                      Navigator
+                                                                                                        HeroControllerScope
+                                                                                                          NotificationListener<NavigationNotification>
+                                                                                                            Listener
+                                                                                                              AbsorbPointer
+                                                                                                                FocusTraversalGroup
                                                                                                                   Focus
-                                                                                                                    UnmanagedRestorationScope
-                                                                                                                      Overlay
-                                                                                                                        TickerMode
-                                                                                                                        TickerMode
+                                                                                                                    Focus
+                                                                                                                      UnmanagedRestorationScope
+                                                                                                                        Overlay
 root: AppScope
 error-widget: absent
 text: MOVING DAY: CHECKLIST & BOXES
@@ -73,10 +72,10 @@ text: 14
 text: Days to move
 text: 20
 text: Boxes
-text: 24
+text: 23
 text: Tasks done
 text: 3 of 20 Delivered
-text: 24 of 89 Tasks done
+text: 23 of 89 Tasks done
 text: Next up
 text: O-04
 text: 2 Jan 2027
