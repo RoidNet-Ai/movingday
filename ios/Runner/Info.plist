@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of the odometer when you start or end a trip, so the distance has a picture behind it.</string>
+	<string>Photograph a box or its label, so the picture is kept with the box.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Attach a photo of the odometer from your library to a trip.</string>
+	<string>Attach a photo of a box from your library.</string>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-1953373847953177~6583761502</string>
 
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
