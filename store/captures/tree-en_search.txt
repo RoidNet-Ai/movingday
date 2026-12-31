@@ -70,7 +70,7 @@ error-widget: absent
 text: YOUR RECORDS
 text: Boxes
 text: 20 records
-text: Free: 20 of 25 boxes
+text: Pro: unlimited boxes, no ads
 text: Search
 text: All
 text: Living room
@@ -79,22 +79,14 @@ text: Kitchen
 text: Bathroom
 text: Office
 text: Storage
-text: $315
-text: Total
-text: 5 records
-text: Running out of free boxes
-text: Watch one short ad and five more boxes are yours for this move. Pro removes the ads and the limit.
-text: Watch an ad for 5 boxes
+text: 5
+text: Your records
 text: K-03
 text: 7 Jan 2027 · Kitchen
 text: K-04
-text: $70
 text: K-01
 text: 6 Jan 2027 · Kitchen
-text: $120
 text: K-02
-text: $80
 text: K-05
 text: 4 Jan 2027 · Kitchen
-text: $45
 text: Add

@@ -70,6 +70,9 @@ text: Language
 text: Phone language
 text: English
 text: العربية
+text: What the boxes are worth
+text: Hide what the boxes are worth
+text: The amounts leave every screen, the box list and the box pages alike. Nothing else changes.
 text: Currency
 text: USD
 text: Your data
