@@ -190,7 +190,12 @@ FRAMES = [
         # open steps make a taller page than five closed rows, and the old cut
         # at 2086 landed inside the third step's last line. Measured on the
         # capture from 8ea9cb7, in the blank band under it (2094-2161).
-        bottom={"apple": (1268, 1956), "play": (0, 0), "ipad": (0, 0)},
+        # The English page is shorter than the Arabic one, and its cut at 1268
+        # was the gap under the first step: the card ended a third of the canvas
+        # above the bottom while the Arabic frame filled it. 2175 is the gap
+        # under the next card, which is the same point in the page for both
+        # languages and puts the English frame at the same band as the Arabic.
+        bottom={"apple": (2175, 1956), "play": (0, 0), "ipad": (0, 0)},
         phone=(396, 396),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone

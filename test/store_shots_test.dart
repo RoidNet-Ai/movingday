@@ -685,10 +685,18 @@ void main() {
       // Play frame opened five rows below the Apple one, on a single row and
       // "and 4 more". The distance is scaled to the viewport width so both
       // passes open on the same row.
-      final dragLogical = tester.view.physicalSize.width /
-          tester.view.devicePixelRatio;
-      final timelineDrag = -(900 * dragLogical / 390).roundToDouble();
-      await tester.drag(find.byType(ListView).first, Offset(0, timelineDrag));
+      await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+      await tester.pump(const Duration(milliseconds: 500));
+      // A pixel drag is not a position: on the 9:16 pass the rows are shorter,
+      // so the same 900 pixels reaches the end of the list and clamps, and the
+      // frame opened on L-01 with one row where the 6.7-inch frame opens on
+      // K-05 with six. The row is put at the top of the list by name instead,
+      // which is the same place in the page on every pass whatever the device.
+      final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
+      final rowTop = tester.getTopLeft(find.text('K-05')).dy;
+      final position =
+          tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      position.jumpTo(position.pixels + (rowTop - listViewport));
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       // Only where the page actually scrolled: on the iPad pass the whole
