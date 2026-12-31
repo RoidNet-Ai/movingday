@@ -98,5 +98,8 @@ class AdConfig {
 
   static bool get isConfigured =>
       !captureMode && isUsable(appId) && isUsable(bannerUnitId);
+
+  static bool placementOn(String unitId) =>
+      !captureMode && isUsable(appId) && isUsable(unitId);
 }
 
