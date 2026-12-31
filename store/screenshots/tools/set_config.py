@@ -212,7 +212,12 @@ FRAMES = [
         # above the bottom while the Arabic frame filled it. 2175 is the gap
         # under the next card, which is the same point in the page for both
         # languages and puts the English frame at the same band as the Arabic.
-        bottom={"apple": (2175, 1956), "play": (1849, 1856), "ipad": (0, 0)},
+        # Play ends on the capture's own bottom edge: the list runs past the
+        # viewport, so the screen cuts the next row itself. Every gap above it
+        # sits at row 1289 (en) and 1139 (ar), and cutting there would leave a
+        # third of the card as dead paper to hide a cut the app already makes
+        # honestly at its own edge. Our crop never cuts a row here.
+        bottom={"apple": (2175, 1956), "play": (0, 0), "ipad": (0, 0)},
         # 390 rather than 396: at 396 the English frame passed with the card's
         # rounded bottom 2px off the canvas edge. Legal, but a frame with nothing
         # to spare is the next one someone finds at 1:1.
