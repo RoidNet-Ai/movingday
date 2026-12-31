@@ -49,26 +49,34 @@ RootWidget
                                                                                           DefaultSelectionStyle
                                                                                             ScaffoldMessenger
                                                                                               DefaultSelectionStyle
-                                                                                                FocusScope
-                                                                                                  Semantics
-                                                                                                    Navigator
-                                                                                                      HeroControllerScope
-                                                                                                        NotificationListener<NavigationNotification>
-                                                                                                          Listener
-                                                                                                            AbsorbPointer
-                                                                                                              FocusTraversalGroup
-                                                                                                                Focus
+                                                                                                Directionality
+                                                                                                  FocusScope
+                                                                                                    Semantics
+                                                                                                      Navigator
+                                                                                                        HeroControllerScope
+                                                                                                          NotificationListener<NavigationNotification>
+                                                                                                            Listener
+                                                                                                              AbsorbPointer
+                                                                                                                FocusTraversalGroup
                                                                                                                   Focus
-                                                                                                                    UnmanagedRestorationScope
-                                                                                                                      Overlay
-                                                                                                                        TickerMode
-                                                                                                                        TickerMode
+                                                                                                                    Focus
+                                                                                                                      UnmanagedRestorationScope
+                                                                                                                        Overlay
 root: AppScope
 error-widget: absent
 text: Pack one room at a time and finish it before opening the next.
 text: Pack the room you use least first
+text: The guest room, the storage cupboard, the seasonal clothes. Finishing a room you do not need gives you a visible win and space for boxes.
+text: Choose the first room
+text: Add each box as you fill it
 text: Keep one box for the first night
+text: Bedding, towels, chargers, the kettle, medicine, documents and a change of clothes. Label it clearly and load it last so it comes out first.
+text: Pack the first-night box
+text: Label it FIRST NIGHT
 text: Number every box and write what is inside
+text: A number on the box and the same number in the app. When one goes missing, you know exactly which one and what it was worth.
+text: Number the boxes as you seal them
+text: Record the contents in the app
 text: Pack fragile things with their own label
 text: Photograph electronics before they are wrapped
 text: Mark all done

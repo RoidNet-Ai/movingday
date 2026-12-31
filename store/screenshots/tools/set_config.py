@@ -144,7 +144,11 @@ FRAMES = [
     dict(
         capture="chapter_b",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2127, 2086), "play": (0, 0), "ipad": (0, 0)},
+        # The Arabic cut moved when the harness learned to open the steps: three
+        # open steps make a taller page than five closed rows, and the old cut
+        # at 2086 landed inside the third step's last line. Measured on the
+        # capture from 8ea9cb7, in the blank band under it (2094-2161).
+        bottom={"apple": (2127, 2120), "play": (0, 0), "ipad": (0, 0)},
         cap_en="The next phase of the checklist, step by step",
         cap_ar="المرحلة التالية من القائمة، خطوة بخطوة",
     ),
