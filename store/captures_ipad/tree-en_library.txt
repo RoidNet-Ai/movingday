@@ -68,6 +68,8 @@ text: REFERENCE
 text: Guide
 text: Reference material, checklists and templates, kept offline.
 text: 47 items
+text: Move summary
+text: Where the move stands, in one look.
 text: Six weeks out
 text: The move is decided by what you do before you pack a single box.
 text: 6 of 18 steps

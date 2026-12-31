@@ -79,13 +79,13 @@ text: 20 من 20
 text: 24 من 89
 text: غرفة غرفة
 text: الصالة
-text: 3 / 3
+text: 3 صناديق
 text: غرفة النوم
-text: 4 / 4
+text: 4 صناديق
 text: المطبخ
-text: 5 / 5
+text: 5 صناديق
 text: الحمام
-text: 2 / 2
+text: صندوقان
 text: المكتب
 text: المخزن
 text: التالي

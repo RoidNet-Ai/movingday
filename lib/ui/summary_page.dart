@@ -155,6 +155,50 @@ class SummaryPage extends StatelessWidget {
               ],
             ),
           ),
+          // Next up before the room list: the boxes with dates are what a
+          // person acts on, and the list of rooms is the thing that can run
+          // past the bottom of a screen without losing anything.
+          if (upcoming.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: s.t('nextUp'),
+              child: Column(
+                children: [
+                  for (final box in upcoming.take(4))
+                    InkWell(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => RecordDetailPage(record: box),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                '${box[c.spec.record.titleField] ?? ''}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              formatDate(parseDate(box[dateField])!, arabic),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall
+                                  ?.copyWith(color: p.inkSoft),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           if (rooms.isNotEmpty) ...[
             const SizedBox(height: 16),
             SectionCard(
@@ -191,47 +235,6 @@ class SummaryPage extends StatelessWidget {
                             ],
                           ),
                         ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
-          if (upcoming.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            SectionCard(
-              title: s.t('nextUp'),
-              child: Column(
-                children: [
-                  for (final box in upcoming.take(4))
-                    InkWell(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => RecordDetailPage(record: box),
-                        ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 9),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                '${box[c.spec.record.titleField] ?? ''}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              formatDate(parseDate(box[dateField])!, arabic),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall
-                                  ?.copyWith(color: p.inkSoft),
-                            ),
-                          ],
-                        ),
                       ),
                     ),
                 ],

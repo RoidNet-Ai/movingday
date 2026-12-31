@@ -122,7 +122,7 @@ FRAMES = [
         # The page is taller than a phone card, so it is cut in the blank band
         # under the room list: what shows is the countdown, the totals and the
         # rooms. A tablet holds the whole page and is not cut.
-        bottom={"apple": (2050, 2050), "play": (1800, 1800), "ipad": (0, 0)},
+        bottom={"apple": (1996, 2002), "play": (0, 0), "ipad": (0, 0)},
         cap_en="How far the move has come, and what is left",
         cap_ar="كم تقدّم النقل، وما بقي منه",
     ),
@@ -136,7 +136,7 @@ FRAMES = [
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # No cut: the buckets now hold up to eight rows instead of five, so the
         # band the old crop sat in is not the band this page has any more.
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2095, 2095), "play": (0, 0), "ipad": (0, 0)},
         cap_en="What leaves this week, what is overdue, and what is delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
     ),
@@ -166,7 +166,7 @@ FRAMES = [
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1897, 1899), "play": (1869, 1812), "ipad": (0, 0)},
+        bottom={"apple": (2060, 2060), "play": (0, 0), "ipad": (0, 0)},
         no_ipad=True,
         cap_en="A box opened: what is inside it, where it goes, and its label",
         cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",

@@ -79,12 +79,12 @@ text: 20 of 20
 text: 24 of 89
 text: Room by room
 text: Living room
-text: 3 / 3
+text: 3 boxes
 text: Bedroom
-text: 4 / 4
+text: 4 boxes
 text: Kitchen
-text: 5 / 5
+text: 5 boxes
 text: Bathroom
-text: 2 / 2
+text: 2 boxes
 text: Office
 text: Storage

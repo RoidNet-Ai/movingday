@@ -68,6 +68,8 @@ error-widget: absent
 text: MOVING DAY: CHECKLIST & BOXES
 text: Moving timeline
 text: Every box against the day it is needed, so the next thing to do sits at the top.
+text: Move summary
+text: Where the move stands, in one look.
 text: 8
 text: Needed this week
 text: 9
@@ -84,5 +86,11 @@ text: B-03
 text: 19 Dec 2026 · Bedroom · On the van
 text: L-03
 text: 19 Dec 2026 · Living room · On the van
-text: and 4 more
+text: BA-02
+text: 20 Dec 2026 · Bathroom · Packed
+text: K-03
+text: 21 Dec 2026 · Kitchen · On the van
+text: L-02
+text: 21 Dec 2026 · Living room · On the van
+text: and 1 more
 text: Add
