@@ -196,3 +196,17 @@ FEATURE = {
     "sub_en": "Every box labelled, every task dated, nothing left behind",
     "sub_ar": "كل صندوق مسمّى وكل مهمة بتاريخ، ولا شيء يُنسى",
 }
+
+# The 3840x2560 search banner: the search screen with the values hidden, which
+# is the screen a search result should show. It is cut from the search capture
+# as it is, because that frame is already the window this banner wants - five
+# kitchen boxes, no amounts, no ad.
+SEARCH = {
+    "capture": "search",
+    "offset": 0,
+    "bottom": 0,
+    "promise_en": "Type a room, see only its boxes",
+    "promise_ar": "اكتب الغرفة، ولا ترَ إلا صناديقها",
+    "sub_en": "The boxes in that room, and nothing else on the screen",
+    "sub_ar": "صناديق الغرفة وحدها، ولا شيء آخر على الشاشة",
+}

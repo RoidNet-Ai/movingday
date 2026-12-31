@@ -305,6 +305,53 @@ h1{font-size:150px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
     shot(html, os.path.join(out_dir, "app-store-header", lang, "header.png"), (3840, 1646))
 
 
+def search_graphic(lang, out_dir):
+    """The 3840x2560 search banner, one per language.
+
+    A search-result banner has to show what a search finds, so it carries the
+    search screen itself - the one shot with the values hidden, which is also
+    the only search screen this app may show in public. Written to its own slot
+    rather than into graphics/: that folder is the 1024x500 feature graphic and
+    the frame check refuses any other size in it.
+    """
+    name = "search"
+    src = cropped(capture_path(name, lang),
+                  pick_lang(cfg.SEARCH.get("offset"), lang),
+                  pick_lang(cfg.SEARCH.get("bottom"), lang), "search_banner_" + lang)
+    p = pal()
+    rtl = lang == "ar"
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    app = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    promise = cfg.SEARCH["promise_en"] if lang == "en" else cfg.SEARCH["promise_ar"]
+    sub = cfg.SEARCH.get("sub_en" if lang == "en" else "sub_ar", "")
+    html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:3840px;height:2560px;overflow:hidden;font-family:%s}
+.g{position:relative;width:3840px;height:2560px;overflow:hidden;
+  background:linear-gradient(135deg,%s 0%%,%s 72%%,%s 100%%);color:#fff}
+.txt{position:absolute;inset-inline-start:220px;top:0;bottom:0;width:1960px;
+  display:flex;flex-direction:column;justify-content:center}
+.kicker{display:flex;align-items:center;gap:36px;margin-bottom:64px}
+.icon{width:150px;height:150px;border-radius:46px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.name{font-size:84px;font-weight:700;color:rgba(255,255,255,.95)}
+h1{font-size:158px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.sub{font-size:66px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.86);margin-top:56px}
+.dev{position:absolute;inset-inline-end:210px;top:220px;width:980px;height:2121px;
+  border-radius:84px;overflow:hidden;background:%s;box-shadow:0 60px 140px rgba(0,0,0,.35)}
+.dev img{display:block;width:980px}
+</style></head><body><div class="g">
+<div class="txt"><div class="kicker"><div class="icon">%s</div>
+<span class="name">%s</span></div><h1>%s</h1><p class="sub">%s</p></div>
+<div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+        lang, "rtl" if rtl else "ltr", fonts_css(rtl), fam,
+        p.primary, p.deep, darken(p.deep, 0.22), p.paper,
+        icon(MOTIFS.get(cfg.APP["motif"], "list"), 76, "#fff"), app, promise, sub, src)
+    shot(html, os.path.join(out_dir, "search-ads", lang, "search.png"), (3840, 2560))
+
+
 FILL_ROWS = []
 
 
@@ -410,6 +457,11 @@ def main():
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 1
             apple_header(lang, args.out)
+            made += 1
+            # The search banner the review asked for by name: 3840x2560, one
+            # per language, built from the search capture and shipped in its
+            # own slot.
+            search_graphic(lang, args.out)
             made += 1
     # The fill table, one row per frame, written by the pass that measured it.
     # A frame that was not rendered has no row; a table a program writes cannot
