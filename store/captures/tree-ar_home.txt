@@ -64,11 +64,10 @@ RootWidget
                                                                                                                         AbsorbPointer
 root: RoidApp
 error-widget: absent
-text: يوم النقل: قائمة وصناديق
+text: يوم النقل
 text: جدار الصناديق
 text: الخط الزمني
 text: كل صندوق مربّع بلون حالته، وعدد كل حالة بجانبه. اضغط على أي صندوق لفتحه.
-text: يوم النقل
 text: تغيير
 text: 14/01/2027
 text: بعد 14 يوماً

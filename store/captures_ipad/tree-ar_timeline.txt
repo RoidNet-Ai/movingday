@@ -64,7 +64,7 @@ RootWidget
                                                                                                                         Overlay
 root: AppScope
 error-widget: absent
-text: يوم النقل: قائمة وصناديق
+text: يوم النقل
 text: خط زمني للانتقال
 text: كل صندوق مقابل اليوم الذي تحتاجه فيه، فيكون ما عليك فعله تالياً في الأعلى.
 text: ملخّص النقل

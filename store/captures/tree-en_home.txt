@@ -64,7 +64,7 @@ RootWidget
                                                                                                                         AbsorbPointer
 root: RoidApp
 error-widget: absent
-text: MOVING DAY: CHECKLIST & BOXES
+text: MOVING DAY
 text: Box wall
 text: Timeline
 text: Every box as a tile in the colour of its state, and the count of each state beside it. Tap one to open it.
