@@ -46,7 +46,6 @@ FRAMES = [
     # the paper under the legend, so the add button is out of the crop.
     dict(
         capture="home",
-        no_ipad=True,
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (1891, 1800), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="Ten boxes, three of them fragile, and every state counted",
@@ -132,7 +131,6 @@ FRAMES = [
     # last group that fits; the iPad frame takes no crop.
     dict(
         capture="timeline",
-        no_ipad=True,
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # No cut: the buckets now hold up to eight rows instead of five, so the
         # band the old crop sat in is not the band this page has any more.
@@ -167,7 +165,6 @@ FRAMES = [
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2060, 2060), "play": (0, 0), "ipad": (0, 0)},
-        no_ipad=True,
         cap_en="A box opened: what is inside it, where it goes, and its label",
         cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
     ),
