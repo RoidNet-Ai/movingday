@@ -100,7 +100,10 @@ FRAMES = [
         # item label itself is whole and inside the frame, ink band 1698-1744.
         # The English capture has no ink after 1828 and ends on paper at its own
         # edge, so en/03 closes on paper and ar/03 closes on the next card.
-        bottom={"apple": (2090, 2015), "play": (0, 0), "ipad": (0, 0)},
+        # Arabic Play: the page runs taller than English, so the whole-capture
+        # frame sliced "اكتب ما لن تأخذه" through the glyphs at the card's edge.
+        # 1825 is the last gap in the Arabic capture; English keeps the whole.
+        bottom={"apple": (2090, 2015), "play": (0, 1825), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -142,7 +145,9 @@ FRAMES = [
         # The page is taller than a phone card, so it is cut in the blank band
         # under the room list: what shows is the countdown, the totals and the
         # rooms. A tablet holds the whole page and is not cut.
-        bottom={"apple": (1682, 1682), "play": (0, 0), "ipad": (0, 0)},
+        # Arabic Play ends in the gap at 1680: the whole-capture frame sliced
+        # the "غرفة غرفة" row and its "3 عناصر" line at the card's edge.
+        bottom={"apple": (1682, 1682), "play": (0, 1680), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -198,7 +203,10 @@ FRAMES = [
         # under the next card, which is the same point in the page for both
         # languages and puts the English frame at the same band as the Arabic.
         bottom={"apple": (2175, 1956), "play": (0, 0), "ipad": (0, 0)},
-        phone=(396, 396),
+        # 390 rather than 396: at 396 the English frame passed with the card's
+        # rounded bottom 2px off the canvas edge. Legal, but a frame with nothing
+        # to spare is the next one someone finds at 1:1.
+        phone=(380, 380),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
