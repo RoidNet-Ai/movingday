@@ -16,3 +16,5 @@ ios/Flutter/flutter_export_environment.sh
 .DS_Store
 tool/shots/
 store/screenshots/tools/out/
+__pycache__/
+*.pyc
