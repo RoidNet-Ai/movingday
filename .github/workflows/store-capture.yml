@@ -45,7 +45,7 @@ jobs:
         flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play
-        --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
+        --dart-define=SHOT_SIZE=1080x2032 test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_ipad
         --dart-define=SHOT_SIZE=2064x2752
@@ -64,5 +64,5 @@ jobs:
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.
-      compose_command: python3 store/screenshots/tools/render.py --langs ${{ inputs.langs }} --profile all --out store/screenshots/out
+      compose_command: python3 store/screenshots/tools/render.py --langs ${{ inputs.langs }} --profile apple --out store/screenshots/out
       frame_dirs: store/screenshots/out
