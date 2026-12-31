@@ -682,7 +682,19 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -900));
       await tester.pump(const Duration(milliseconds: 500));
       drain();
-      await shot('timeline_b');
+      // Only where the page actually scrolled: on the iPad pass the whole
+      // timeline fits one screen, the drag moves nothing, and a second shot
+      // would be the same picture under a new name.
+      final scrolled = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .pixels;
+      if (scrolled > 100) {
+        await shot('timeline_b');
+      } else {
+        debugPrint('timeline_b skipped: timeline fits this screen '
+            '(scroll offset $scrolled)');
+      }
 
       // The guide scrolled past its first cards, and the settings page past its
       // first rows: both pages are longer than one screen and the top of them is
