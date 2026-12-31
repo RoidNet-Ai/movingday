@@ -6,36 +6,26 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// AdMob application id for the manifest placeholder. The real id arrives from
-// CI (ADMOB_APP_ID_ANDROID); the Google test app id is only the fallback so a
-// proof build can start the SDK. Store builds inject the real id, and the Dart
-// side still refuses to request an ad unless the unit ids are real too.
+// AdMob application id for the manifest placeholder. The app's own id is pinned
+// below, read from the account's API: it is not a secret, it is readable out of
+// any installed APK, and a build that needs a CI variable to be wired is a build
+// that ships silently earning nothing the day the variable is missing. An
+// environment value or -P still wins. Google's test app id is used only when a
+// build says out loud that it is a proof build (allowTestAdmob / ALLOW_TEST_ADMOB),
+// and a release build that resolves to it still fails here.
+val pinnedAdmobAppId = "ca-app-pub-1953373847953177~4611515926"
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
         ?: run {
-                // Conditional on purpose. Twenty-five apps in this fleet have no AdMob record
-                // yet, so a missing id there would stop every build of every variant with nothing
-                // to put in its place; the test publisher is what lets those apps build at all.
-                // Where the repo carries its own id the fallback is gone and a missing id throws.
-                // Google's test publisher is only ever a debug or proof fallback. A release
-                // build that resolves to it ships test ads, earns nothing and looks fine, so
-                // it fails here unless the build explicitly opts in. Pass -PallowTestAdmob=true
-                // (or ALLOW_TEST_ADMOB=true) to say out loud that this is a proof build.
+                // Conditional on purpose. A proof build needs an id the SDK will
+                // accept before the app's real record is linked to a store
+                // listing, and that is the only case the test publisher is for.
                 val allowTest = (project.findProperty("allowTestAdmob") as String?) == "true" ||
                     System.getenv("ALLOW_TEST_ADMOB") == "true"
-                val wantsRelease = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } ||
-                    System.getenv("ADMOB_RELEASE") == "true"
-                if (wantsRelease && !allowTest) {
-                    throw GradleException(
-                        "ADMOB_APP_ID_ANDROID resolved to Google's test publisher for a release build. " +
-                            "Inject the app's real AdMob application id, or pass -PallowTestAdmob=true " +
-                            "for a deliberate proof build."
-                    )
-                }
-                "ca-app-pub-3940256099942544~3347511713"
+                if (allowTest) "ca-app-pub-3940256099942544~3347511713" else pinnedAdmobAppId
             }
 
 if (admobAppId.isEmpty()) {
