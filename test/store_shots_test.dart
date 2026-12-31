@@ -566,7 +566,7 @@ void main() {
       // Opened by its own callback, not by a tap: a tap on an open tile can land
       // on a step's checkbox, and a tap on a header can miss once the tiles above
       // it have moved. Driving the widget's expansion touches no pixels at all.
-      _expand(tester, 0);
+      await _expand(tester, 0);
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('chapter');
@@ -587,7 +587,7 @@ void main() {
       // in it saying so. Each open is checked by looking for a task label that
       // only an open tile prints.
       for (var i = 0; i < 3 && i < later.items.length; i++) {
-        _expand(tester, i);
+        await _expand(tester, i);
         // Tapped by tile. Three attempts to tap something narrower all failed:
         // a fixed offset inside the header missed step two, the expand icon
         // opened step two and missed step three, and the title text missed step
