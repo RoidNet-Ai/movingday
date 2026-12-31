@@ -565,8 +565,19 @@ void main() {
         // passes and 23 on the tablet, because the tap landed on a step at one
         // width and on the header at another. Same seeds, same head, same run;
         // the only difference in the two dumps was that number.
-        final header = tester.getRect(tile);
-        await tester.tapAt(Offset(header.left + 24, header.top + 24));
+        // The expand icon, which is a tap target of its own and cannot be a
+        // step's checkbox. Tapping the tile's centre toggled a step at one width
+        // and not at another; tapping a fixed offset inside the header missed at
+        // the second step because the tile had moved under the first open one.
+        final icon = find.descendant(
+            of: tile, matching: find.byIcon(Icons.expand_more));
+        if (icon.evaluate().isNotEmpty) {
+          await tester.tap(icon.first, warnIfMissed: false);
+        } else {
+          await tester.tap(
+              find.descendant(of: tile, matching: find.byType(Text)).first,
+              warnIfMissed: false);
+        }
         await tester.pump(const Duration(milliseconds: 500));
         drain();
         final opened = later.items[i].tasks.isNotEmpty &&
