@@ -43,6 +43,13 @@ class _RecordsPageState extends State<RecordsPage> {
       for (final field in c.spec.fields) {
         final value = '${record[field.id] ?? ''}'.toLowerCase();
         if (value.contains(needle)) return true;
+        // A choice stores an id and shows a word. Searching for the word the
+        // screen prints is what a person does, so the label is matched too -
+        // otherwise typing "kitchen" finds nothing and the app looks broken.
+        if (field.isChoice) {
+          final label = c.spec.choiceText(field.id, '${record[field.id] ?? ''}', c.arabic);
+          if (label.toLowerCase().contains(needle)) return true;
+        }
       }
       return false;
     }).toList();
