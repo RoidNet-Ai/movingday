@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2026-12-31T20:15:21+03:00",
+  "built_at": "2026-12-31T20:42:38+03:00",
   "head": "29a3dde",
   "head_short": "29a3dde",
-  "repo_head": "fcf861c783d15e3ddac109275822e7e38f3dad2c",
+  "repo_head": "a4b6544360c955c11645ad5b026b59c73350d8e8",
   "captures_commit": "29a3dde",
   "captures_dir": "store/captures",
   "frame_count": 62,
@@ -76,9 +76,9 @@
       "offset": 0,
       "bottom": 2300,
       "capture_file": "en_timeline_b.png",
-      "capture_sha256": "39c327f93acf88af6090499cefd4275fb30bef101c261ac753f5700648924c4a",
-      "sha256": "8ed3ec42b9912401a37caac6430812e3090a6358a78a66a7b54c96e214e8cce0",
-      "bytes": 825284
+      "capture_sha256": "0d29c551762b058c76326ee64c4a82141f7802dd591d38ed0bddb2792dbd7b08",
+      "sha256": "e40f25a29289e31ca38245883d94611b5bc1db119433d7e2a10f67e224484336",
+      "bytes": 829714
     },
     {
       "file": "app-store/en/07.png",
@@ -86,11 +86,11 @@
       "lang": "en",
       "capture": "chapter_b",
       "offset": 0,
-      "bottom": 1268,
+      "bottom": 2175,
       "capture_file": "en_chapter_b.png",
       "capture_sha256": "047022bb1d4cd3617a265b6dac4b663d9117a56f408fe931a27f7d2df69c4351",
-      "sha256": "aed26fb2425dc3e6fb8a6bc972f1045bb1b9845aaa5db2c800f9f6b192516032",
-      "bytes": 932717
+      "sha256": "8fdaaf113f37cca36e9d92f62d298b75a8c2cb196c7a7d4a5819ec9aef8d21a5",
+      "bytes": 913993
     },
     {
       "file": "app-store/en/08.png",
@@ -196,9 +196,9 @@
       "offset": 0,
       "bottom": 2300,
       "capture_file": "ar_timeline_b.png",
-      "capture_sha256": "01380c50344ba505a4702d5c948045f97ab27f020607accaa01b62fcc8a18725",
-      "sha256": "0cad4159d4aae4b7d007641accca5a9f70a0f13c14a54e0f750253f24b5ad8cc",
-      "bytes": 790487
+      "capture_sha256": "f37bc3383311d24c2d177fe6de5156d7b9c471d49bc4ec716f2ba4cfdc781493",
+      "sha256": "08057373871f3548a1bfa0594ee1c4a3e4ca25e4d061a7372250b3a803f10217",
+      "bytes": 790783
     },
     {
       "file": "app-store/ar/07.png",
@@ -317,8 +317,8 @@
       "bottom": 2603,
       "capture_file": "en_timeline.png",
       "capture_sha256": "fec4a5f973dff19fd4ff78df634a0bc736072358cb5555e50eb855436306e273",
-      "sha256": "97636ca9b3580533266af0adaf4b93ac4dc5d81c6244caf7c37429285ae09c50",
-      "bytes": 1228234
+      "sha256": "d470a67c2ba60248efbc47b0dde4f1a1f2247e2390cdcdcbcdaf86b39f5482ba",
+      "bytes": 1267981
     },
     {
       "file": "app-store-ipad/en/07.png",
@@ -437,8 +437,8 @@
       "bottom": 2603,
       "capture_file": "ar_timeline.png",
       "capture_sha256": "1aea4b0878181edf97ef4fb354a276526b7e71e2bf6a9259c6f715fb1e2cae3f",
-      "sha256": "aff2af54d6a69d4111643a55d7fad9c42d8c1be4b99d9f9e6a99b981d9b53f5e",
-      "bytes": 1198574
+      "sha256": "dc1b69b8b8262042585cb21af5cc63147d26901f9a435f17bf4910b7248a31d3",
+      "bytes": 1254223
     },
     {
       "file": "app-store-ipad/ar/07.png",
@@ -556,9 +556,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "en_timeline_b.png",
-      "capture_sha256": "39c327f93acf88af6090499cefd4275fb30bef101c261ac753f5700648924c4a",
-      "sha256": "cd84524b29b69e377f7f4f93239ba4313dfaee3dcaa0fee3593cfddaf9f95d71",
-      "bytes": 622162
+      "capture_sha256": "0d29c551762b058c76326ee64c4a82141f7802dd591d38ed0bddb2792dbd7b08",
+      "sha256": "f4bd07debd863c7025bcc4cef749a708e965540fa1f27c2b20c2208e9f89c89b",
+      "bytes": 640424
     },
     {
       "file": "google-play/en/07.png",
@@ -652,9 +652,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "ar_timeline_b.png",
-      "capture_sha256": "01380c50344ba505a4702d5c948045f97ab27f020607accaa01b62fcc8a18725",
-      "sha256": "8e5782610d84fe274a64512bc9c69222083adcf0201fffe1847a511b4a204984",
-      "bytes": 604460
+      "capture_sha256": "f37bc3383311d24c2d177fe6de5156d7b9c471d49bc4ec716f2ba4cfdc781493",
+      "sha256": "1bcadcbcbbb40c8f5a5d3c3f468f3bd57f2093473bd7347497e6d5d491b65606",
+      "bytes": 622621
     },
     {
       "file": "google-play/ar/07.png",
@@ -715,8 +715,8 @@
       "file": "app-store-header/ar/header.png",
       "store": "header",
       "lang": "ar",
-      "sha256": "b7bef6c4e9663cc35ea63014a94ab981d6a46e67ba5661611b66ed9d0bb455a5",
-      "bytes": 1582113
+      "sha256": "df19c9821ee21aa567ba00dee0ea746cf4530d7857d7a6d8b1e168f0df2888cb",
+      "bytes": 1707396
     },
     {
       "file": "search-ads/en/search.png",

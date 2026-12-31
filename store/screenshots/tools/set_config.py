@@ -175,8 +175,10 @@ FRAMES = [
         bottom={"apple": (2300, 2300), "play": (0, 0), "ipad": (2603, 2603)},
         # 2300 is the end of the paper band under the Later card, so the frame
         # ends in paper with a real margin instead of running the card into the
-        # canvas edge; 375 is the widest phone that still fits that crop.
-        phone=(375, 375),
+        # canvas edge. 360, not 375: at 375 the cropped card is taller than the
+        # canvas can hold and its bottom edge falls outside the frame, which is
+        # clipping by arithmetic rather than by the cut.
+        phone=(360, 360),
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
