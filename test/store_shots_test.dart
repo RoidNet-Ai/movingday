@@ -557,18 +557,17 @@ void main() {
         final tile = find.byType(ExpansionTile).at(i);
         await tester.ensureVisible(tile);
         await tester.pump(const Duration(milliseconds: 200));
-        // Tap the header, not the tile's centre. A tile that is already open has
-        // its steps inside it, so the centre of the rect can land on a
-        // CheckboxListTile and toggle a task instead of opening anything - which
-        // is a capture changing the data it is photographing. It cost the set a
-        // real inconsistency: the summary frame said 24 tasks done on the phone
-        // passes and 23 on the tablet, because the tap landed on a step at one
-        // width and on the header at another. Same seeds, same head, same run;
-        // the only difference in the two dumps was that number.
-        // The expand icon, which is a tap target of its own and cannot be a
-        // step's checkbox. Tapping the tile's centre toggled a step at one width
-        // and not at another; tapping a fixed offset inside the header missed at
-        // the second step because the tile had moved under the first open one.
+        // Tapped by tile. Three attempts to tap something narrower all failed:
+        // a fixed offset inside the header missed step two, the expand icon
+        // opened step two and missed step three, and the title text missed step
+        // one. The tile tap is what opens it.
+        //
+        // It also has a cost that is not yet solved: on an already-open tile the
+        // centre can land on a step's checkbox and toggle a task, which is a
+        // capture changing the data it is photographing. That is what made the
+        // summary frame read 24 tasks done on the phone passes and 23 on the
+        // tablet from one seed. The fix has to open the tile without a toggle;
+        // it is open, not done.
         await tester.tap(tile);
         await tester.pump(const Duration(milliseconds: 500));
         drain();
