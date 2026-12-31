@@ -149,6 +149,7 @@ class SummaryPage extends StatelessWidget {
                     s.t('ofTotal', {
                       'done': '$taskDone',
                       'total': '$taskTotal',
+                      'what': s.t('tasksDoneLabel'),
                     }),
                     style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
                   ),

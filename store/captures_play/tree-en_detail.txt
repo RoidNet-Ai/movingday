@@ -73,7 +73,7 @@ text: 21 Dec 2026 · Kitchen
 text: Goes to
 text: Status
 text: Needed by
-text: 21 Dec 2026 · Overdue
+text: 21 Dec 2026 · In 7 days
 text: Fragile
 text: No
 text: What is inside

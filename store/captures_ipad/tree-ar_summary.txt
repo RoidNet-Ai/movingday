@@ -68,31 +68,37 @@ error-widget: absent
 text: يوم النقل: قائمة وصناديق
 text: ملخّص النقل
 text: أين وصل النقل، في نظرة واحدة.
-text: 20 صندوقاً
-text: 6
+text: صناديق: 20
+text: 14
 text: الأيام حتى النقل
 text: 20
-text: صناديق جُهّزت
+text: صناديق
 text: 24
 text: مهام أُنجزت
-text: 20 من 20
-text: 24 من 89
+text: وصل: 3 من 20
+text: {what}: 24 من 89
 text: التالي
 text: O-04
-text: 16 ديسمبر 2026
+text: ⁧16 ديسمبر 2026⁩
 text: BA-01
-text: 17 ديسمبر 2026
+text: ⁧17 ديسمبر 2026⁩
 text: K-05
-text: 18 ديسمبر 2026
+text: ⁧18 ديسمبر 2026⁩
 text: B-03
-text: 19 ديسمبر 2026
+text: ⁧19 ديسمبر 2026⁩
+text: L-03
+text: BA-02
+text: ⁧20 ديسمبر 2026⁩
+text: K-03
+text: ⁧21 ديسمبر 2026⁩
+text: L-02
 text: غرفة غرفة
 text: الصالة
-text: 3 صناديق
+text: صناديق: 3
 text: غرفة النوم
-text: 4 صناديق
+text: صناديق: 4
 text: المطبخ
-text: 5 صناديق
+text: صناديق: 5
 text: الحمام
 text: صندوقان
 text: المكتب

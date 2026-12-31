@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1891, 1800), "play": (1920, 1920), "ipad": (0, 0)},
+        bottom={"apple": (1842, 1800), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="Every box, and every state, counted as it happens",
         cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
@@ -146,7 +146,7 @@ FRAMES = [
     dict(
         capture="wall",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2245, 2245), "play": (1700, 1700), "ipad": (0, 0)},
+        bottom={"apple": (2150, 2140), "play": (1700, 1700), "ipad": (0, 0)},
         cap_en="Every box, at a glance",
         cap_ar="كل صندوق، في نظرة",
     ),
@@ -174,7 +174,7 @@ FRAMES = [
     dict(
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1746, 1709), "play": (1680, 1680), "ipad": (0, 0)},
+        bottom={"apple": (1746, 1687), "play": (1680, 1680), "ipad": (0, 0)},
         cap_en="Plan the whole move in one place",
         cap_ar="خطّط لنقل كامل من مكان واحد",
     ),
@@ -184,10 +184,13 @@ FEATURE = {
     # Text only: at this size a device box would have to be shrunk or stretched to
     # hold a real screen, and either tells the reader something untrue about the
     # app. The promise and the app's own line carry the graphic.
-    "device": False,
+    # A real screen in the graphic, not a drawn one: the boxes, the rooms and
+    # the checklist are what the app does, and a picture of the app says it
+    # faster than a sentence about it.
+    "device": True,
     "capture": "home",
-    "offset": 210,
-    "bottom": 2400,
+    "offset": 0,
+    "bottom": 0,
     "promise_en": "The boxes, the rooms they go to, and the checklist that gets you out",
     "promise_ar": "الصناديق والغرف التي تذهب إليها وقائمة الخطوات التي تُخرجك",
     "sub_en": "Every box labelled, every task dated, nothing left behind",
