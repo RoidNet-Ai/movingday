@@ -26,6 +26,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:movingday/app.dart';
+import 'package:movingday/core/billing.dart';
 import 'package:movingday/core/theme.dart';
 import 'package:movingday/data/store.dart';
 import 'package:movingday/ui/extra_page.dart';
@@ -597,6 +598,12 @@ void main() {
       // and what the household owns is nobody else's business. It is also the
       // only search frame a store set may carry, because the results list
       // otherwise prints a value against every box.
+      // A paid state for this one frame: the free version shows an ad card in
+      // the list, and a store image that sells an ad is not the image of the
+      // app we want to show. The values are hidden because the phone is open in
+      // front of movers and neighbours, which is also what lets the frame exist
+      // at all - the results list otherwise prints a value against every box.
+      Billing.isPro.value = true;
       await controller.setHideValues(true);
       await pumpPage(const RecordsPage());
       drain();
@@ -613,6 +620,7 @@ void main() {
         await shot('search');
       }
       await controller.setHideValues(false);
+      Billing.isPro.value = false;
 
       // The moving timeline: the dated groups the app builds from the boxes'
       // own dates. It is the tallest honest page the app has and it was never
