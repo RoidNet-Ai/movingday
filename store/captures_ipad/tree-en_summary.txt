@@ -69,14 +69,14 @@ text: MOVING DAY: CHECKLIST & BOXES
 text: Move summary
 text: Where the move stands, in one look.
 text: 20 boxes
-text: 6
+text: 14
 text: Days to move
 text: 20
-text: Boxes packed
+text: Boxes
 text: 24
 text: Tasks done
-text: 20 of 20
-text: 24 of 89
+text: 3 of 20 Delivered
+text: 24 of 89 {what}
 text: Next up
 text: O-04
 text: 16 Dec 2026
@@ -86,6 +86,12 @@ text: K-05
 text: 18 Dec 2026
 text: B-03
 text: 19 Dec 2026
+text: L-03
+text: BA-02
+text: 20 Dec 2026
+text: K-03
+text: 21 Dec 2026
+text: L-02
 text: Room by room
 text: Living room
 text: 3 boxes

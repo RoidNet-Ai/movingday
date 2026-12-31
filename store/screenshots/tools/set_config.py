@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1891, 1800), "play": (1920, 1920), "ipad": (0, 0)},
+        bottom={"apple": (1842, 1800), "play": (1920, 1920), "ipad": (0, 0)},
         cap_en="Every box, and every state, counted as it happens",
         cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
@@ -146,7 +146,7 @@ FRAMES = [
     dict(
         capture="wall",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2245, 2245), "play": (1700, 1700), "ipad": (0, 0)},
+        bottom={"apple": (2150, 2140), "play": (1700, 1700), "ipad": (0, 0)},
         cap_en="Every box, at a glance",
         cap_ar="كل صندوق، في نظرة",
     ),
@@ -174,7 +174,7 @@ FRAMES = [
     dict(
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1746, 1709), "play": (1680, 1680), "ipad": (0, 0)},
+        bottom={"apple": (1746, 1687), "play": (1680, 1680), "ipad": (0, 0)},
         cap_en="Plan the whole move in one place",
         cap_ar="خطّط لنقل كامل من مكان واحد",
     ),
