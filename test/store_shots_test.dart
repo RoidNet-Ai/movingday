@@ -354,6 +354,9 @@ void main() {
       // state no user ever saw, and nothing in the picture says so. The state is
       // restored after the chapter frames and checked again at the end of the
       // pass.
+      final seededTasks = Map<String, bool>.from(controller.taskState);
+      final seededDone = controller.totalDone;
+      final key = GlobalKey();
       // Per-frame isolation. One frame whose preparation fails must not cost
       // the other sixty-one: a pass that dies at the third step of the second
       // chapter reports "failed" and tells you nothing about any frame, which is
@@ -374,9 +377,6 @@ void main() {
         }
       }
 
-      final seededTasks = Map<String, bool>.from(controller.taskState);
-      final seededDone = controller.totalDone;
-      final key = GlobalKey();
 
       // One move date for the whole pass, set before the first frame. It used to
       // be set only for the summary, so the home screen, the wall, the header
