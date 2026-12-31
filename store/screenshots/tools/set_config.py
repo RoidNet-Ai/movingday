@@ -131,7 +131,9 @@ FRAMES = [
         capture="timeline",
         no_ipad=True,
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2022, 2022), "play": (1839, 1847), "ipad": (0, 0)},
+        # No cut: the buckets now hold up to eight rows instead of five, so the
+        # band the old crop sat in is not the band this page has any more.
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         cap_en="What leaves this week, what is overdue, and what is delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
     ),

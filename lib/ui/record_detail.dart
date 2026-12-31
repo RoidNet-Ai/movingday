@@ -109,6 +109,16 @@ class RecordDetailPage extends StatelessWidget {
     );
     final fragile = record[fragileField.id] == true;
 
+    final roomId = groupField.isEmpty ? '' : '${record[groupField] ?? ''}'.trim();
+    final siblings = roomId.isEmpty
+        ? const <Map<String, dynamic>>[]
+        : c.sortedRecords
+            .where((other) =>
+                '${other[groupField] ?? ''}'.trim() == roomId &&
+                '${other['id'] ?? ''}' != '${record['id'] ?? ''}')
+            .take(6)
+            .toList();
+
     return Scaffold(
       appBar: AppBar(title: Text(recordTitle(c, record))),
       body: ListView(
@@ -151,6 +161,51 @@ class RecordDetailPage extends StatelessWidget {
                 ? Text(s.t('notSet'), style: theme.textTheme.bodyMedium)
                 : Column(children: rows),
           ),
+          // The other boxes that go to the same room. It is the question the
+          // page raises and does not answer - "what else is going in the
+          // kitchen" - and every row opens its own box rather than sending the
+          // person back to the list to find it.
+          if (siblings.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: s.t('sameRoom'),
+              child: Column(
+                children: [
+                  for (final other in siblings)
+                    InkWell(
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => RecordDetailPage(record: other),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                recordTitle(c, other),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              recordSubtitle(c, other),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall
+                                  ?.copyWith(color: p.inkSoft),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () => Navigator.of(context).push(

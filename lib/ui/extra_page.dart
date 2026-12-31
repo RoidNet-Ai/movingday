@@ -60,9 +60,11 @@ class ExtraPage extends StatelessWidget {
     Widget bucket(String title, List<Map<String, dynamic>> rows) {
       if (rows.isEmpty) return const SizedBox.shrink();
       final sorted = [...rows]..sort(byDate);
-      // Whole rows only: a bucket shows at most five, and the rest are named
-      // rather than sliced by the edge of the card.
-      final shown = sorted.take(5).toList();
+      // Whole rows only: a bucket shows at most eight, and the rest are named
+      // rather than sliced by the edge of the card. Eight rather than five
+      // because the page is a list of what is coming, and five boxes a group
+      // is a page that ends two thirds down a tablet with nothing wrong with it.
+      final shown = sorted.take(8).toList();
       final hidden = sorted.length - shown.length;
       return Padding(
         padding: const EdgeInsets.only(bottom: 16),
