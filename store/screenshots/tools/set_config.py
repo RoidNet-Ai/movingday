@@ -48,8 +48,8 @@ FRAMES = [
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2055, 2035), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Every box, and every state, counted as it happens",
-        cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
+        cap_en="Every box on one wall",
+        cap_ar="كل صندوق على جدار واحد",
     ),
     # The guide, from the top of its page: the page title, then the four runs of
     # steps with their progress. The card starts at a header, not in the middle
@@ -69,8 +69,8 @@ FRAMES = [
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
         bottom={"apple": (2145, 2015), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Every step until the truck leaves, dated",
-        cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
+        cap_en="Rooms, and the boxes in each",
+        cap_ar="الغرف، وصناديق كل غرفة",
     ),
     # The moving guide: the first step opened with its tasks ticked, the rest
     # still to come. The ticks are the point of the frame. Measured at 790d648:
@@ -93,8 +93,8 @@ FRAMES = [
         # The English capture has no ink after 1828 and ends on paper at its own
         # edge, so en/03 closes on paper and ar/03 closes on the next card.
         bottom={"apple": (2092, 2013), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A checklist that keeps its ticks, week by week",
-        cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
+        cap_en="The checklist, step by step",
+        cap_ar="القائمة، خطوة بخطوة",
     ),
     # The box form filled in: label, room, status, and the note written as the
     # box was sealed. Both stores open on the sheet's own first row, so the
@@ -109,8 +109,8 @@ FRAMES = [
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2181, 2188), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A box written up as it is sealed, before it reaches the van",
-        cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
+        cap_en="Write up a box before you seal it",
+        cap_ar="اكتب ما في الصندوق قبل إغلاقه",
     ),
     # The move summary: days left, boxes packed, tasks done, room by room. The
     # page is shot whole - nothing on it is a value, so nothing has to be cut
@@ -122,8 +122,8 @@ FRAMES = [
         # under the room list: what shows is the countdown, the totals and the
         # rooms. A tablet holds the whole page and is not cut.
         bottom={"apple": (2077, 2086), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="How far the move has come, and what is left",
-        cap_ar="كم تقدّم النقل، وما بقي منه",
+        cap_en="How far you have come",
+        cap_ar="كم بقي، وكم أُنجز",
     ),
 
     # The moving timeline: the dated groups the app builds from the boxes' own
@@ -135,8 +135,8 @@ FRAMES = [
         # No cut: the buckets now hold up to eight rows instead of five, so the
         # band the old crop sat in is not the band this page has any more.
         bottom={"apple": (2182, 2174), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="What leaves this week, what is overdue, and what is delivered",
-        cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
+        cap_en="This week, overdue, delivered",
+        cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
     # A later chapter, its first step open. The set used to carry the box wall
     # twice under two captions - Muse caught it - and a second chapter is a
@@ -149,8 +149,8 @@ FRAMES = [
         # at 2086 landed inside the third step's last line. Measured on the
         # capture from 8ea9cb7, in the blank band under it (2094-2161).
         bottom={"apple": (2127, 2120), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="The next phase of the checklist, step by step",
-        cap_ar="المرحلة التالية من القائمة، خطوة بخطوة",
+        cap_en="The next phase of the checklist",
+        cap_ar="المرحلة التالية من القائمة",
     ),
     # Search with the values hidden. A moving app is opened in front of movers
     # and neighbours, so the amounts are off on this screen, and a search frame
@@ -160,15 +160,15 @@ FRAMES = [
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2036, 2140), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Type a room, see only its boxes",
-        cap_ar="اكتب الغرفة، ولا ترَ إلا صناديقها",
+        cap_en="Type a room, see its boxes",
+        cap_ar="اكتب الغرفة، ترَ صناديقها",
     ),
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2147, 2150), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A box opened: what is inside it, where it goes, and its label",
-        cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
+        cap_en="One box, all its details",
+        cap_ar="صندوق واحد بكل تفاصيله",
         # Play carries eight frames; this screen and the first run are the two
         # it leaves out.
         no_play=True,
@@ -178,8 +178,8 @@ FRAMES = [
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (2063, 2044), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Plan the whole move in one place",
-        cap_ar="خطّط لنقل كامل من مكان واحد",
+        cap_en="Start with the first step",
+        cap_ar="ابدأ من أول خطوة",
         no_play=True,
     ),
 ]
