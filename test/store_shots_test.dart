@@ -267,11 +267,11 @@ Future<void> _loadFonts() async {
 
 String? _skipReason;
 // The gate is a trap worth naming where it lives. Without the define this test
-// SKIPS rather than fails, and _shoot skips a frame whose file already exists, so
-// a run without --dart-define=CAPTURE_MODE=true into a populated capture
-// directory reports success and writes nothing. Two silent behaviours compounding
-// into a confident green: if the shoot command looks like it worked, check that
-// the capture mtimes moved before believing it.
+// SKIPS rather than fails, so a run without --dart-define=CAPTURE_MODE=true
+// reports success and writes nothing. shot() itself always rewrites its PNG
+// and writes the tree evidence only after that rewrite, so a stale capture
+// can never sit beside fresh evidence; still, if the shoot command looks like
+// it worked, check that the capture mtimes moved before believing it.
 const _captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
 Future<AppController> _boot({required bool arabic}) async {
@@ -674,6 +674,15 @@ void main() {
       await pumpPage(const ExtraPage());
       drain();
       await shot('timeline');
+
+      // The same timeline scrolled deeper, the way records_b, library_b and
+      // chapter_b repeat their pages: the top frame cuts the last row inside
+      // its card, so no crop of it both fills a store frame and ends between
+      // two cards. This deeper window ends under a whole card instead.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('timeline_b');
 
       // The guide scrolled past its first cards, and the settings page past its
       // first rows: both pages are longer than one screen and the top of them is
