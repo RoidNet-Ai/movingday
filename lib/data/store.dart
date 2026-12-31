@@ -96,8 +96,13 @@ String formatDate(DateTime date, bool arabic) {
   // 17 ديسمبر 2026 with the year on the right, so the reader meets the year
   // first. Written year-month-day it draws with the day on the right, which is
   // the order an Arabic date is read in.
+  // The mark between the year and the month is load bearing. Without it the
+  // two numbers are treated as one run and the month is pushed to the right
+  // edge of the date, so the reader meets the month first. With it the parts
+  // sit in the order they are read: day on the right, then the month, then the
+  // year.
   return arabic
-      ? '${date.year} ${months[date.month - 1]} ${date.day}'
+      ? '${date.year}\u200F ${months[date.month - 1]} ${date.day}'
       : '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
