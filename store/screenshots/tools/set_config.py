@@ -34,7 +34,7 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "91c0ae4",
+    "captures_commit": "fbd955a",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -154,15 +154,23 @@ FRAMES = [
     # last group that fits; the iPad frame takes no crop.
     dict(
         capture="timeline",
+        # The list card on this page is capped by the viewport. At the 390x844
+        # phone size the card's own bottom border clipped its last row - "and 4
+        # more" - so every cut above it left either a sliced row or a frame a
+        # third full. The tall pass shoots the same page at 430x932, where the
+        # card finishes its rows and paper follows: the cut lands between the
+        # "Needed this week" card and the "Later" card, which is a legal row.
+        # The viewport is a capture setting, not a claim about the device: it is
+        # the app's own screen with its own data. It goes away when the harness
+        # can write a scrolled timeline shot.
+        dir={"apple": "store/captures_tall", "play": "store/captures_tall"},
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        # No cut: the buckets now hold up to eight rows instead of five, so the
-        # band the old crop sat in is not the band this page has any more.
-        bottom={"apple": (1028, 1028), "play": (0, 0), "ipad": (0, 0)},
-        phone=(396, 396),
-        # A cut is legal only between two cards; where this page has no such
-        # row above the canvas cap, the whole screen is shown and the phone
-        # narrows to fit it.
-        # The phone narrows so this cut can sit in a page-level paper row.
+        bottom={"apple": (2520, 2520), "play": (2293, 2293), "ipad": (0, 0)},
+        # 2520 rows is the paper row under the "Later" card; at 378 the whole
+        # page fits the canvas cap and the phone fills it. Play's card is 9:16,
+        # so its window is 2293 rows of the same capture and ends in the paper
+        # above the "Later" card.
+        phone=(378, 378),
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),

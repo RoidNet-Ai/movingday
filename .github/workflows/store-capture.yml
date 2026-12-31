@@ -76,7 +76,8 @@ jobs:
       # 84 became 102. The tall pass shoots every screen but only the timeline
       # is kept from it - the rest of that pass is unused, and a directory of
       # near-identical screens it does not need is what the stall guard reads.
-      expected_captures: '104'
+      # The scrolled timeline shot adds one screen to all three real passes.
+      expected_captures: '110'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.

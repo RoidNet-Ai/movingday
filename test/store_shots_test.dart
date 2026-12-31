@@ -675,6 +675,15 @@ void main() {
       drain();
       await shot('timeline');
 
+      // The timeline scrolled past its first group. The list card on this page
+      // is capped by the viewport, so the unscrolled shot ends with its own
+      // bottom border clipping the last row; scrolled, the page carries a card
+      // boundary the store frame can end on.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -420));
+      await tester.pump(const Duration(milliseconds: 500));
+      drain();
+      await shot('timeline_b');
+
       // The guide scrolled past its first cards, and the settings page past its
       // first rows: both pages are longer than one screen and the top of them is
       // already in the set. A frame that shows the second half is a different
