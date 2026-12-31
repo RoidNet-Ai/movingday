@@ -55,9 +55,14 @@ def read_end(im, blanks, cut, name):
     if cut >= h:
         _, tail = _edge_ink(im)
         return "screen", "edge ink last rows %s" % (tail,)
-    if blanks[cut]:
-        return "blank", "cut at row %d, page colour" % cut
-    return "INK", "cut at row %d carries content" % cut
+    # The bottom end is whole when the frame stops in a gap: either the row it
+    # stops on is blank, or the row after it is. It is cut only when the last
+    # visible row and the row beyond it both carry ink - the same adjacency
+    # test the render uses before it crops, so a frame cannot pass here and be
+    # refused there.
+    if blanks[cut] or blanks[cut - 1]:
+        return "blank", "cut at row %d, gap at %d" % (cut, cut if blanks[cut] else cut - 1)
+    return "INK", "rows %d and %d both carry ink" % (cut - 1, cut)
 
 
 def main():

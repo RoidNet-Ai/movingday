@@ -56,8 +56,13 @@ FRAMES = [
         # language: English at 1080x2032 ends at 1820, the paper row under the
         # Add button, with all five wall rows whole above it. The card needs
         # 1,270 of the 1,405 this canvas has at its tallest caption.
-        # Arabic at 1080x1920 ends at 1727, where its wall has finished.
-        bottom={"apple": (1817, 1918), "play": (1820, 1727), "ipad": (0, 0)},
+        # Arabic at 1080x1920 ends at 1449. Its wall's last whole row ends at
+        # 1425, and rows 1449 to 1451 are the tops of the next row, three rows
+        # of card edge with paper above and below: a sliver inside the frame,
+        # not a cut of ours, and Muse found it at full size after a measure that
+        # filtered short bands out. The frame now stops in the paper row above
+        # it.
+        bottom={"apple": (1817, 1918), "play": (1820, 1449), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.

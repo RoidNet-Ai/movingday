@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2027-01-01T00:31:50+03:00",
+  "built_at": "2027-01-01T00:47:25+03:00",
   "head": "6676fbd",
   "head_short": "6676fbd",
-  "repo_head": "aa236ce6edc793dd79f846a1145b244377bc4491",
+  "repo_head": "0ae5d813921f55a7f6f9933425db76efc6040d0d",
   "captures_commit": "6676fbd",
   "captures_dir": "store/captures",
   "frame_count": 22,
@@ -110,11 +110,11 @@
       "lang": "ar",
       "capture": "home",
       "offset": 0,
-      "bottom": 1727,
+      "bottom": 1449,
       "capture_file": "ar_home.png",
       "capture_sha256": "2e293a041eaf601196ca553828158a53b8c80333da10c9e806b798a104941b4d",
-      "sha256": "7096974768e71dd5390fd135dea6e2f6e9077a28a573e2ae0c7bd1dab6d0c976",
-      "bytes": 621626
+      "sha256": "ba05a7b26162e554c79c14f1ab6c3528847f98282afa217e52df03e16b6fe9b9",
+      "bytes": 636232
     },
     {
       "file": "google-play/ar/02.png",
@@ -247,8 +247,8 @@
       "bottom": 0,
       "capture_file": "en_search.png",
       "capture_sha256": "8a0bb6436c059794409f86e2acd716157869618d8a0c03df4ccd14065f0ed2e9",
-      "sha256": "b0b82e2433c27309c62caff0947496d48d49f268d788d9813ed53e8a9ed6f797",
-      "bytes": 2261209
+      "sha256": "b68b47db02a09f92ec2648ebbf225e4013b7770da4aeab669ab9cc4de75c8786",
+      "bytes": 2245120
     },
     {
       "file": "search-ads/ar/search.png",
