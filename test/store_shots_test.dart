@@ -692,13 +692,19 @@ void main() {
       // frame opened on L-01 with one row where the 6.7-inch frame opens on
       // K-05 with six. The row is put at the top of the list by name instead,
       // which is the same place in the page on every pass whatever the device.
-      final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
-      final rowTop = tester.getTopLeft(find.text('K-05')).dy;
       final position =
           tester.state<ScrollableState>(find.byType(Scrollable).first).position;
-      position.jumpTo(position.pixels + (rowTop - listViewport));
-      await tester.pump(const Duration(milliseconds: 500));
-      drain();
+      // Only where the page has room to scroll at all. On the iPad pass the
+      // whole timeline fits one screen, and an unconditional jump would move it
+      // a hundred pixels and write a second picture that is the same screen.
+      if (position.maxScrollExtent > 100) {
+        final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
+        final rowTop = tester.getTopLeft(find.text('K-05')).dy;
+        position.jumpTo((position.pixels + (rowTop - listViewport))
+            .clamp(0.0, position.maxScrollExtent));
+        await tester.pump(const Duration(milliseconds: 500));
+        drain();
+      }
       // Only where the page actually scrolled: on the iPad pass the whole
       // timeline fits one screen, the drag moves nothing, and a second shot
       // would be the same picture under a new name.
