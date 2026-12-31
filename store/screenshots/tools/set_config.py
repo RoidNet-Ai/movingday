@@ -154,6 +154,27 @@ FRAMES = [
         cap_en="Room by room, what the van will not take, and the address list",
         cap_ar="غرفة غرفة، وما لا تأخذه الشاحنة، وقائمة العناوين",
     ),
+
+    # The box's own page: the label it wears at the top - code, room, status,
+    # fragile mark - then every field it carries. Cut under the last row that
+    # fits; the label is the reason the page exists, so it is never cropped away.
+    dict(
+        capture="detail",
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1897, 1899), "play": (1869, 1812), "ipad": (0, 0)},
+        no_ipad=True,
+        cap_en="A box opened: what is inside it, where it goes, and its label",
+        cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
+    ),
+    # The first run: what the app promises before anything else is on screen.
+    dict(
+        capture="intro",
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1746, 1709), "play": (1680, 1680), "ipad": (0, 0)},
+        no_ipad=True,
+        cap_en="Plan the whole move in one place",
+        cap_ar="خطّط لنقل كامل من مكان واحد",
+    ),
 ]
 
 FEATURE = {
