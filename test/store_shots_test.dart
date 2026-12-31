@@ -79,91 +79,99 @@ Map<String, Object?> _box(String id, String label, String room, String status,
 
 // One house, halfway through a move: three rooms packed, one van already
 // unloaded, two boxes still open because they hold what the week needs.
+// The day the set is shot, and the day every seeded date is measured from.
+// A set shot against a clock fixed months ago ships dates that have already
+// passed: the frame then reads "14 days to move" beside a box that was due last
+// week, which is a mistake in the picture even when the app is right.
+final DateTime kShotBase = DateTime.now();
+
+String _d(int days) => isoDate(kShotBase.add(Duration(days: days)));
+
 final _recordsEn = [
-  _box('r1', 'K-01', 'kitchen', 'delivered', '2026-12-20', false,
+  _box('r1', 'K-01', 'kitchen', 'delivered', _d(6), false,
       'Pots and the good knives.'),
-  _box('r2', 'K-02', 'kitchen', 'delivered', '2026-12-20', true,
+  _box('r2', 'K-02', 'kitchen', 'delivered', _d(6), true,
       'Glasses, wrapped twice.'),
-  _box('r3', 'K-03', 'kitchen', 'loaded', '2026-12-21', false,
+  _box('r3', 'K-03', 'kitchen', 'loaded', _d(7), false,
       'Kettle, mugs, tea.'),
-  _box('r4', 'L-01', 'living', 'delivered', '2026-12-20', false,
+  _box('r4', 'L-01', 'living', 'delivered', _d(6), false,
       'Sofa cushions and the lamp.'),
-  _box('r5', 'L-02', 'living', 'loaded', '2026-12-21', true,
+  _box('r5', 'L-02', 'living', 'loaded', _d(7), true,
       'The mirror from the hall.'),
-  _box('r6', 'B-01', 'bedroom', 'packed', '2026-12-22', false,
+  _box('r6', 'B-01', 'bedroom', 'packed', _d(8), false,
       'Bedding for the first night.'),
-  _box('r7', 'B-02', 'bedroom', 'unpacked', '2026-12-22', false,
+  _box('r7', 'B-02', 'bedroom', 'unpacked', _d(8), false,
       'Clothes for the week.'),
-  _box('r8', 'O-01', 'office', 'packed', '2026-12-22', true,
+  _box('r8', 'O-01', 'office', 'packed', _d(8), true,
       'Monitor and the cables box.'),
-  _box('r9', 'O-02', 'office', 'unpacked', '2026-12-23', false,
+  _box('r9', 'O-02', 'office', 'unpacked', _d(9), false,
       'Files that stay with us.'),
-  _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
+  _box('r10', 'S-01', 'storage', 'packed', _d(14), false,
       'Winter things, into storage.'),
-  _box('r11', 'K-04', 'kitchen', 'packed', '2026-12-21', true,
+  _box('r11', 'K-04', 'kitchen', 'packed', _d(7), true,
       'Plates, wrapped in the tea towels.'),
-  _box('r12', 'K-05', 'kitchen', 'unpacked', '2026-12-18', false,
+  _box('r12', 'K-05', 'kitchen', 'unpacked', _d(4), false,
       'The spice rack, bagged by shelf.'),
-  _box('r13', 'B-03', 'bedroom', 'loaded', '2026-12-19', false,
+  _box('r13', 'B-03', 'bedroom', 'loaded', _d(5), false,
       'Bedding and the winter duvet.'),
-  _box('r14', 'B-04', 'bedroom', 'packed', '2026-12-23', true,
+  _box('r14', 'B-04', 'bedroom', 'packed', _d(9), true,
       'The mirror, taped across the glass.'),
-  _box('r15', 'BA-01', 'bath', 'unpacked', '2026-12-17', false,
+  _box('r15', 'BA-01', 'bath', 'unpacked', _d(3), false,
       'Towels and the first-night wash bag.'),
-  _box('r16', 'BA-02', 'bath', 'packed', '2026-12-20', true,
+  _box('r16', 'BA-02', 'bath', 'packed', _d(6), true,
       'Bottles, in a sealed bag.'),
-  _box('r17', 'L-03', 'living', 'loaded', '2026-12-19', false,
+  _box('r17', 'L-03', 'living', 'loaded', _d(5), false,
       'Lamp, shade off, bulb taped to the base.'),
-  _box('r18', 'O-03', 'office', 'packed', '2026-12-24', false,
+  _box('r18', 'O-03', 'office', 'packed', _d(10), false,
       'Printer and the paper box.'),
-  _box('r19', 'O-04', 'office', 'unpacked', '2026-12-16', false,
+  _box('r19', 'O-04', 'office', 'unpacked', _d(2), false,
       'The desk drawer, emptied into a tray.'),
-  _box('r20', 'S-02', 'storage', 'packed', '2026-12-29', false,
+  _box('r20', 'S-02', 'storage', 'packed', _d(15), false,
       'Bikes, tools and the paint tins.'),
 ];
 
 // Box codes stay Latin in both languages: they are written on the box, and the
 // app's own Arabic example prints them the same way.
 final _recordsAr = [
-  _box('r1', 'K-01', 'kitchen', 'delivered', '2026-12-20', false,
+  _box('r1', 'K-01', 'kitchen', 'delivered', _d(6), false,
       'القدور والسكاكين الجيدة.'),
-  _box('r2', 'K-02', 'kitchen', 'delivered', '2026-12-20', true,
+  _box('r2', 'K-02', 'kitchen', 'delivered', _d(6), true,
       'الكاسات، ملفوفة مرتين.'),
-  _box('r3', 'K-03', 'kitchen', 'loaded', '2026-12-21', false,
+  _box('r3', 'K-03', 'kitchen', 'loaded', _d(7), false,
       'الغلاية والأكواب والشاي.'),
-  _box('r4', 'L-01', 'living', 'delivered', '2026-12-20', false,
+  _box('r4', 'L-01', 'living', 'delivered', _d(6), false,
       'وسائد الكنبة والمصباح.'),
-  _box('r5', 'L-02', 'living', 'loaded', '2026-12-21', true,
+  _box('r5', 'L-02', 'living', 'loaded', _d(7), true,
       'مرآة المدخل.'),
-  _box('r6', 'B-01', 'bedroom', 'packed', '2026-12-22', false,
+  _box('r6', 'B-01', 'bedroom', 'packed', _d(8), false,
       'أغطية الليلة الأولى.'),
-  _box('r7', 'B-02', 'bedroom', 'unpacked', '2026-12-22', false,
+  _box('r7', 'B-02', 'bedroom', 'unpacked', _d(8), false,
       'ملابس الأسبوع.'),
-  _box('r8', 'O-01', 'office', 'packed', '2026-12-22', true,
+  _box('r8', 'O-01', 'office', 'packed', _d(8), true,
       'الشاشة وصندوق الأسلاك.'),
-  _box('r9', 'O-02', 'office', 'unpacked', '2026-12-23', false,
+  _box('r9', 'O-02', 'office', 'unpacked', _d(9), false,
       'الأوراق التي تبقى معنا.'),
-  _box('r10', 'S-01', 'storage', 'packed', '2026-12-28', false,
+  _box('r10', 'S-01', 'storage', 'packed', _d(14), false,
       'أغراض الشتاء إلى المخزن.'),
-  _box('r11', 'K-04', 'kitchen', 'packed', '2026-12-21', true,
+  _box('r11', 'K-04', 'kitchen', 'packed', _d(7), true,
       'الأطباق، ملفوفة بمناشف الشاي.'),
-  _box('r12', 'K-05', 'kitchen', 'unpacked', '2026-12-18', false,
+  _box('r12', 'K-05', 'kitchen', 'unpacked', _d(4), false,
       'رف التوابل، في أكياس حسب الرف.'),
-  _box('r13', 'B-03', 'bedroom', 'loaded', '2026-12-19', false,
+  _box('r13', 'B-03', 'bedroom', 'loaded', _d(5), false,
       'أغطية السرير واللحاف الشتوي.'),
-  _box('r14', 'B-04', 'bedroom', 'packed', '2026-12-23', true,
+  _box('r14', 'B-04', 'bedroom', 'packed', _d(9), true,
       'المرآة، بشريط لاصق على الزجاج.'),
-  _box('r15', 'BA-01', 'bath', 'unpacked', '2026-12-17', false,
+  _box('r15', 'BA-01', 'bath', 'unpacked', _d(3), false,
       'المناشف وحقيبة الليلة الأولى.'),
-  _box('r16', 'BA-02', 'bath', 'packed', '2026-12-20', true,
+  _box('r16', 'BA-02', 'bath', 'packed', _d(6), true,
       'العبوات، في كيس محكم.'),
-  _box('r17', 'L-03', 'living', 'loaded', '2026-12-19', false,
+  _box('r17', 'L-03', 'living', 'loaded', _d(5), false,
       'المصباح، بلا غطاء، والمبة ملصقة بالقاعدة.'),
-  _box('r18', 'O-03', 'office', 'packed', '2026-12-24', false,
+  _box('r18', 'O-03', 'office', 'packed', _d(10), false,
       'الطابعة وصندوق الورق.'),
-  _box('r19', 'O-04', 'office', 'unpacked', '2026-12-16', false,
+  _box('r19', 'O-04', 'office', 'unpacked', _d(2), false,
       'درج المكتب، مفرغ في صينية.'),
-  _box('r20', 'S-02', 'storage', 'packed', '2026-12-29', false,
+  _box('r20', 'S-02', 'storage', 'packed', _d(15), false,
       'الدراجات والعدد وعلب الدهان.'),
 ];
 
@@ -286,7 +294,7 @@ Future<AppController> _boot({required bool arabic}) async {
 // against. It sits before the earliest box date on purpose: a set shot on a day
 // when half the move is already in the past shows dates nobody can act on, and
 // "6 days to move" beside a box that was due last week reads as a mistake.
-final DateTime kShotAt = DateTime.utc(2026, 12, 14, 9, 30);
+final DateTime kShotAt = DateTime(kShotBase.year, kShotBase.month, kShotBase.day, 9, 30);
 
 void main() {
   setUpAll(() async {
@@ -506,6 +514,17 @@ void main() {
       drain();
       await shot('chapter');
 
+      // A later chapter, its first step open: the same screen further into the
+      // move, which is a different page rather than a second crop of the first.
+      final later = controller.content.chapters.length > 1
+          ? controller.content.chapters[1]
+          : controller.content.chapters.first;
+      await pumpPage(ChapterPage(chapter: later));
+      await tester.tap(find.text(later.items.first.title(arabic)));
+      await tester.pump(const Duration(milliseconds: 400));
+      drain();
+      await shot('chapter_b');
+
       // A box being written up: the editor half filled, which is the state the
       // screen exists for.
       await pumpPage(const RecordEditorPage());
@@ -585,7 +604,7 @@ void main() {
       // The move date is set for this frame only, so the countdown is a real
       // number and the screens shot before it keep the layout they were
       // measured on.
-      await controller.setMoveDate(DateTime(2026, 12, 28));
+      await controller.setMoveDate(kShotBase.add(const Duration(days: 14)));
       await pumpPage(const SummaryPage());
       drain();
       await shot('summary');

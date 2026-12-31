@@ -97,14 +97,24 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
               // figures can be reached without the marker on it.
               builder: (context, child) {
                 final c = AppScope.of(context);
-                return ColoredBox(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                  child: Column(
-                    children: [
-                      if (c.exampleActive)
-                        SafeArea(bottom: false, child: const ExampleNotice()),
-                      Expanded(child: child ?? const SizedBox.shrink()),
-                    ],
+                // The direction is set here, once, rather than left to the
+                // locale: a page that inherits its direction from the widget
+                // above it and a page that does not are two pages that disagree,
+                // and a review of the store set found exactly that - one Arabic
+                // screen running right to left and the next one running left to
+                // right with its rows in the wrong order.
+                return Directionality(
+                  textDirection:
+                      c.arabic ? TextDirection.rtl : TextDirection.ltr,
+                  child: ColoredBox(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    child: Column(
+                      children: [
+                        if (c.exampleActive)
+                          SafeArea(bottom: false, child: const ExampleNotice()),
+                        Expanded(child: child ?? const SizedBox.shrink()),
+                      ],
+                    ),
                   ),
                 );
               },
