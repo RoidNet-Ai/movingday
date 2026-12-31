@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2026-12-31T22:45:52+03:00",
+  "built_at": "2026-12-31T22:49:45+03:00",
   "head": "29a3dde",
   "head_short": "29a3dde",
-  "repo_head": "e074cf4f9d20235841a4ba8917d13087e885d9e8",
+  "repo_head": "ba74b1547db70481a43d6e6f8d14607cb9a79960",
   "captures_commit": "29a3dde",
   "captures_dir": "store/captures",
   "frame_count": 62,
@@ -605,8 +605,8 @@
       "bottom": 0,
       "capture_file": "ar_library.png",
       "capture_sha256": "9e4eb39e78a00ccb41513ed9629da321cb53481f4dfd4aacbe3b8666aa12f39f",
-      "sha256": "ca71a1f3a63e231c2147b3b113db3a90fc70f1964d3359ca21052c894a103330",
-      "bytes": 613989
+      "sha256": "2754a7f010b7a017b8c08f71e314df176b3f4a7100a862c0838c8d8f9f40ba8d",
+      "bytes": 601007
     },
     {
       "file": "google-play/ar/03.png",

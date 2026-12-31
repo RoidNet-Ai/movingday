@@ -246,7 +246,7 @@ FRAMES = [
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1601, 1601), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1601, 1601), "play": (0, 1727), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
