@@ -76,6 +76,4 @@ text: Pick a date
 text: Needed by
 text: Fragile
 text: What is inside
-text: Photo of contents
-text: Add a photo
 text: Add a box

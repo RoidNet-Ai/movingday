@@ -72,5 +72,4 @@ text: Give notice the way the lease says
 text: Book the van before the month fills
 text: List what you will not take
 text: Move the utilities and the address
-text: Count backwards from the van
 text: Six weeks out
