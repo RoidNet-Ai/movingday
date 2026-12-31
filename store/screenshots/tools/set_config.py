@@ -140,13 +140,15 @@ FRAMES = [
     ),
     # Setup: the language, the currency and the exports. Cut before the unlock
     # card, so the frame shows what the app does rather than what it costs.
+    # The box wall: every box as a tile in the colour of its state. The one
+    # screen that answers "which boxes are still on the van" in a single look,
+    # and it fills a tablet because it is a grid rather than a list.
     dict(
-        capture="settings",
-        no_ipad=True,
+        capture="wall",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2030, 2107), "play": (1849, 1849), "ipad": (0, 0)},
-        cap_en="Language, currency, and exports that leave with you",
-        cap_ar="اللغة والعملة، وتصدير يبقى معك",
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        cap_en="Every box, in the colour of where it is now",
+        cap_ar="كل صندوق، بلون المرحلة التي وصل إليها",
     ),
     # The guide scrolled to its later runs of steps. It starts at a card, not in
     # the middle of the one above it, which is what a scrolled page hands you.

@@ -35,6 +35,7 @@ import 'package:movingday/ui/record_detail.dart';
 import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 import 'package:movingday/ui/settings_page.dart';
+import 'package:movingday/ui/signature_page.dart';
 import 'package:movingday/ui/summary_page.dart';
 
 // Play is shot as its own pass: a frame must show the app laid out for a
@@ -568,6 +569,13 @@ void main() {
         drain();
         await shot('search');
       }
+
+      // The box wall: every box as a tile in the colour of its state. It is
+      // the screen that answers "which boxes are still on the van" in one
+      // look, and it was never shot.
+      await pumpPage(const SignaturePage());
+      drain();
+      await shot('wall');
 
       // The move summary: days left, boxes packed, tasks done, room by room.
       // The move date is set for this frame only, so the countdown is a real
