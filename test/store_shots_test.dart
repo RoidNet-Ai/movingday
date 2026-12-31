@@ -540,31 +540,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       drain();
 
-      // On the 9:16 pass the box wall's last visible row is cut by the page's
-      // own scroll viewport: the list scrolls, and the capture is taken at the
-      // top, so whichever row straddles the viewport edge is clipped there. The
-      // frame then shows a half row with the page's paper under it. The list is
-      // nudged until that row's bottom lands just inside the edge, so nothing in
-      // the capture is sliced. The taller passes end on a whole row already.
-      if (tester.view.physicalSize.width == 1080) {
-        final viewport = tester.getRect(find.byType(ListView).first);
-        final tiles = find.byWidgetPredicate((w) =>
-            w is Semantics &&
-            RegExp(r'^\d+\s').hasMatch(w.properties.label ?? ''));
-        for (var i = 0; i < tiles.evaluate().length; i++) {
-          final rect = tester.getRect(tiles.at(i));
-          if (rect.top < viewport.bottom && rect.bottom > viewport.bottom) {
-            final position =
-                tester.state<ScrollableState>(find.byType(Scrollable).first).position;
-            final delta = (rect.bottom - viewport.bottom) + 12;
-            position.jumpTo(
-                (position.pixels + delta).clamp(0.0, position.maxScrollExtent));
-            await tester.pump(const Duration(milliseconds: 300));
-            drain();
-            break;
-          }
-        }
-      }
+      // No scroll nudge on the home screen. Nudging the list so the bottom row
+      // met the viewport edge pushed the page's own header off the top: the
+      // frame then began inside a title. A frame has two ends, and moving the
+      // content to fix one breaks the other. The top stays where the app puts it
+      // and the bottom is cut on a blank row instead.
       await shot('home');
 
       final nav = controller.spec.nav;
@@ -648,30 +628,8 @@ void main() {
         await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
         await tester.pump(const Duration(milliseconds: 400));
         drain();
-        // On the 9:16 pass the list is short enough that its last visible row is
-        // cut by the viewport edge - the app clipping its own row, which a frame
-        // cut from this capture then shows. The list is nudged so that row's
-        // bottom lands just inside the edge with the page's own paper under it,
-        // and nothing in the capture is sliced. Only the 9:16 pass: the taller
-        // passes end on a whole row already.
-        if (tester.view.physicalSize.width == 1080) {
-          final viewport = tester.getRect(find.byType(ListView).first);
-          final tiles = find.byType(ExpansionTile);
-          for (var i = 0; i < tiles.evaluate().length; i++) {
-            final rect = tester.getRect(tiles.at(i));
-            if (rect.top < viewport.bottom && rect.bottom > viewport.bottom) {
-              final position = tester
-                  .state<ScrollableState>(find.byType(Scrollable).first)
-                  .position;
-              final delta = (rect.bottom - viewport.bottom) + 12;
-              position.jumpTo(
-                  (position.pixels + delta).clamp(0.0, position.maxScrollExtent));
-              await tester.pump(const Duration(milliseconds: 400));
-              drain();
-              break;
-            }
-          }
-        }
+        // Same rule as the home screen: no nudge. The frame starts where the
+        // page starts and the bottom is cut on a blank row.
         await shot('chapter_b');
       });
       // Opening the steps taps the tiles, and a tap on an already-open tile can
