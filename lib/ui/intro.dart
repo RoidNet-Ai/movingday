@@ -67,8 +67,8 @@ class _IntroPagesState extends State<IntroPages> {
                     // it and another below on every device that is not exactly
                     // the size it was chosen for.
                     return LayoutBuilder(builder: (context, constraints) {
-                      final art = (constraints.maxHeight * 0.46)
-                          .clamp(240.0, wide ? 560.0 : 380.0);
+                      final art = (constraints.maxHeight * 0.60)
+                          .clamp(260.0, wide ? 640.0 : 440.0);
                       return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.stretch,

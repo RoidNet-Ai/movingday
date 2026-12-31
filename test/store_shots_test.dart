@@ -521,7 +521,12 @@ void main() {
           ? controller.content.chapters[1]
           : controller.content.chapters.first;
       await pumpPage(ChapterPage(chapter: later));
-      await tester.tap(find.text(later.items.first.title(arabic)));
+      // Three steps open, not one: a single open step on a later chapter is a
+      // short page, and a short page on a tablet is more empty paper than card.
+      for (final item in later.items.take(3)) {
+        await tester.tap(find.text(item.title(arabic)).first);
+        await tester.pump(const Duration(milliseconds: 300));
+      }
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('chapter_b');
