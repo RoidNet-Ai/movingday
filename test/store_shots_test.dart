@@ -623,6 +623,30 @@ void main() {
         await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
         await tester.pump(const Duration(milliseconds: 400));
         drain();
+        // On the 9:16 pass the list is short enough that its last visible row is
+        // cut by the viewport edge - the app clipping its own row, which a frame
+        // cut from this capture then shows. The list is nudged so that row's
+        // bottom lands just inside the edge with the page's own paper under it,
+        // and nothing in the capture is sliced. Only the 9:16 pass: the taller
+        // passes end on a whole row already.
+        if (tester.view.physicalSize.width == 1080) {
+          final viewport = tester.getRect(find.byType(ListView).first);
+          final tiles = find.byType(ExpansionTile);
+          for (var i = 0; i < tiles.evaluate().length; i++) {
+            final rect = tester.getRect(tiles.at(i));
+            if (rect.top < viewport.bottom && rect.bottom > viewport.bottom) {
+              final position = tester
+                  .state<ScrollableState>(find.byType(Scrollable).first)
+                  .position;
+              final delta = (rect.bottom - viewport.bottom) + 12;
+              position.jumpTo(
+                  (position.pixels + delta).clamp(0.0, position.maxScrollExtent));
+              await tester.pump(const Duration(milliseconds: 400));
+              drain();
+              break;
+            }
+          }
+        }
         await shot('chapter_b');
       });
       // Opening the steps taps the tiles, and a tap on an already-open tile can
