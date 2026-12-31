@@ -679,9 +679,32 @@ void main() {
       // chapter_b repeat their pages: the top frame cuts the last row inside
       // its card, so no crop of it both fills a store frame and ends between
       // two cards. This deeper window ends under a whole card instead.
+      // The drag is in logical pixels, and the rows are not the same height on
+      // every pass: the 9:16 phone is 360 points wide against the 6.7-inch
+      // pass's 390, so the same 900 pixels passes about seven more rows and the
+      // Play frame opened five rows below the Apple one, on a single row and
+      // "and 4 more". The distance is scaled to the viewport width so both
+      // passes open on the same row.
       await tester.drag(find.byType(ListView).first, const Offset(0, -900));
       await tester.pump(const Duration(milliseconds: 500));
-      drain();
+      // A pixel drag is not a position: on the 9:16 pass the rows are shorter,
+      // so the same 900 pixels reaches the end of the list and clamps, and the
+      // frame opened on L-01 with one row where the 6.7-inch frame opens on
+      // K-05 with six. The row is put at the top of the list by name instead,
+      // which is the same place in the page on every pass whatever the device.
+      final position =
+          tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      // Only where the page has room to scroll at all. On the iPad pass the
+      // whole timeline fits one screen, and an unconditional jump would move it
+      // a hundred pixels and write a second picture that is the same screen.
+      if (position.maxScrollExtent > 100) {
+        final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
+        final rowTop = tester.getTopLeft(find.text('K-05')).dy;
+        position.jumpTo((position.pixels + (rowTop - listViewport))
+            .clamp(0.0, position.maxScrollExtent));
+        await tester.pump(const Duration(milliseconds: 500));
+        drain();
+      }
       // Only where the page actually scrolled: on the iPad pass the whole
       // timeline fits one screen, the drag moves nothing, and a second shot
       // would be the same picture under a new name.
