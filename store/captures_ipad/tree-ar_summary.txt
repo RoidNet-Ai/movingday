@@ -77,6 +77,15 @@ text: 24
 text: مهام أُنجزت
 text: 20 من 20
 text: 24 من 89
+text: التالي
+text: O-04
+text: 16 ديسمبر 2026
+text: BA-01
+text: 17 ديسمبر 2026
+text: K-05
+text: 18 ديسمبر 2026
+text: B-03
+text: 19 ديسمبر 2026
 text: غرفة غرفة
 text: الصالة
 text: 3 صناديق
@@ -88,13 +97,4 @@ text: الحمام
 text: صندوقان
 text: المكتب
 text: المخزن
-text: التالي
-text: O-04
-text: 16 ديسمبر 2026
-text: BA-01
-text: 17 ديسمبر 2026
-text: K-05
-text: 18 ديسمبر 2026
-text: B-03
-text: 19 ديسمبر 2026
 text: وصل

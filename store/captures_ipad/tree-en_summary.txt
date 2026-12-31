@@ -77,6 +77,15 @@ text: 24
 text: Tasks done
 text: 20 of 20
 text: 24 of 89
+text: Next up
+text: O-04
+text: 16 Dec 2026
+text: BA-01
+text: 17 Dec 2026
+text: K-05
+text: 18 Dec 2026
+text: B-03
+text: 19 Dec 2026
 text: Room by room
 text: Living room
 text: 3 boxes
@@ -88,13 +97,4 @@ text: Bathroom
 text: 2 boxes
 text: Office
 text: Storage
-text: Next up
-text: O-04
-text: 16 Dec 2026
-text: BA-01
-text: 17 Dec 2026
-text: K-05
-text: 18 Dec 2026
-text: B-03
-text: 19 Dec 2026
 text: Delivered
