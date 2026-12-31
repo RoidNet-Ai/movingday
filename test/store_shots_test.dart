@@ -433,6 +433,14 @@ void main() {
             reason: 'the "$fieldLabel" menu is still open over the form');
       }
 
+      // A page pumped on its own has to be laid out in the direction the app
+      // lays it out, or the capture is of a screen the app never draws. This
+      // wrapper carried the locale but not the delegates that read it, so the
+      // page fell back to English localisations and ran left to right: the
+      // Arabic summary, search, chapter and wall frames all shipped mirrored,
+      // and the review named two of them before the cause was found. The
+      // delegates and the Directionality below are the two lines RoidApp itself
+      // uses, copied rather than approximated.
       Future<void> pumpPage(Widget page) async {
         await tester.pumpWidget(
           RepaintBoundary(
@@ -452,6 +460,13 @@ void main() {
                   ]),
                 ),
                 locale: Locale(arabic ? 'ar' : 'en'),
+                supportedLocales: const [Locale('en'), Locale('ar')],
+                localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                builder: (context, child) => Directionality(
+                  textDirection:
+                      arabic ? TextDirection.rtl : TextDirection.ltr,
+                  child: child ?? const SizedBox.shrink(),
+                ),
                 home: page,
               ),
             ),
@@ -523,10 +538,30 @@ void main() {
       await pumpPage(ChapterPage(chapter: later));
       // Three steps open, not one: a single open step on a later chapter is a
       // short page, and a short page on a tablet is more empty paper than card.
-      for (final item in later.items.take(3)) {
-        await tester.tap(find.text(item.title(arabic)).first);
-        await tester.pump(const Duration(milliseconds: 300));
+      //
+      // Tapped by tile, and scrolled to first. Tapping the title text worked on
+      // the first chapter and threw here, because the third tile had been pushed
+      // below the fold by the two opened above it - and drain() swallows what a
+      // tap throws, so the set shipped a frame of five closed rows with nothing
+      // in it saying so. Each open is checked by looking for a task label that
+      // only an open tile prints.
+      for (var i = 0; i < 3 && i < later.items.length; i++) {
+        final tile = find.byType(ExpansionTile).at(i);
+        await tester.ensureVisible(tile);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(tile);
+        await tester.pump(const Duration(milliseconds: 500));
+        drain();
+        final opened = later.items[i].tasks.isNotEmpty &&
+            find
+                .text(later.items[i].tasks.first.label(arabic))
+                .evaluate()
+                .isNotEmpty;
+        expect(opened, isTrue,
+            reason: 'step ${i + 1} of the second chapter did not open');
       }
+      // Back to the top, so the frame starts where the page starts.
+      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('chapter_b');
