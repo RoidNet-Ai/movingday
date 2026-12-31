@@ -62,13 +62,20 @@ class _IntroPagesState extends State<IntroPages> {
                   onPageChanged: (i) => setState(() => _index = i),
                   itemBuilder: (context, i) {
                     final page = pages[i];
-                    return Column(
+                    // The illustration takes its share of the screen instead of
+                    // a fixed height: a fixed one leaves a band of paper above
+                    // it and another below on every device that is not exactly
+                    // the size it was chosen for.
+                    return LayoutBuilder(builder: (context, constraints) {
+                      final art = (constraints.maxHeight * 0.46)
+                          .clamp(240.0, wide ? 560.0 : 380.0);
+                      return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         HeroArt(
                           motif: c.spec.motif,
-                          height: wide ? 440 : 300,
+                          height: art,
                           caption: c.spec.tagline(arabic),
                         ),
                         const SizedBox(height: 28),
@@ -86,7 +93,8 @@ class _IntroPagesState extends State<IntroPages> {
                           ),
                         ),
                       ],
-                    );
+                      );
+                    });
                   },
                 ),
               ),
