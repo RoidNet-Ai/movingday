@@ -118,14 +118,16 @@ class _PaywallSheetState extends State<PaywallSheet> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
+          // A row of text, not a row of dead buttons. When the store answers
+          // nothing there is nothing to press, and a disabled button reads as a
+          // button that is broken rather than a price that has not arrived.
           for (final id in IapConfig.productIds)
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: OutlinedButton(
-                onPressed: null,
-                child: Text(
-                  '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
-                ),
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium,
               ),
             ),
         ] else
@@ -231,12 +233,11 @@ class _DiscountSheetState extends State<DiscountSheet> {
           const SizedBox(height: 10),
           for (final id in [IapConfig.yearlyDiscount, IapConfig.lifetimeDiscount])
             Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: OutlinedButton(
-                onPressed: null,
-                child: Text(
-                  '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
-                ),
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(
+                '${IapConfig.intendedPrices[id] ?? id} · ${s.t('pricePending')}',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium,
               ),
             ),
         ] else
