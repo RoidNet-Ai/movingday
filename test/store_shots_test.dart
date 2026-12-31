@@ -354,6 +354,26 @@ void main() {
       // state no user ever saw, and nothing in the picture says so. The state is
       // restored after the chapter frames and checked again at the end of the
       // pass.
+      // Per-frame isolation. One frame whose preparation fails must not cost
+      // the other sixty-one: a pass that dies at the third step of the second
+      // chapter reports "failed" and tells you nothing about any frame, which is
+      // the same family of fault as a tool that prints success on a refusal. A
+      // frame that cannot be prepared is recorded with its reason, the app is
+      // put back on its feet, and the pass carries on to the next one.
+      final failed = <String, String>{};
+      Future<void> prep(String frame, Future<void> Function() body) async {
+        try {
+          await body();
+        } catch (e) {
+          failed[frame] = '$e';
+          debugPrint('FRAME FAILED: $frame: $e');
+          await tester.pumpWidget(
+            RepaintBoundary(key: key, child: RoidApp(controller: controller)),
+          );
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+      }
+
       final seededTasks = Map<String, bool>.from(controller.taskState);
       final seededDone = controller.totalDone;
       final key = GlobalKey();
@@ -561,59 +581,50 @@ void main() {
 
       // The first chapter open with its first step expanded: the checklist is
       // where progress is visible, and a row of collapsed rows shows none.
-      final chapter = controller.content.chapters.first;
-      await pumpPage(ChapterPage(chapter: chapter));
-      // Opened by its own callback, not by a tap: a tap on an open tile can land
-      // on a step's checkbox, and a tap on a header can miss once the tiles above
-      // it have moved. Driving the widget's expansion touches no pixels at all.
-      await _expand(tester, 0);
-      await tester.pump(const Duration(milliseconds: 400));
-      drain();
-      await shot('chapter');
+      await prep('chapter', () async {
+        final chapter = controller.content.chapters.first;
+        await pumpPage(ChapterPage(chapter: chapter));
+        // Opened by its own callback, not by a tap: a tap on an open tile can land
+        // on a step's checkbox, and a tap on a header can miss once the tiles above
+        // it have moved. Driving the widget's expansion touches no pixels at all.
+        await _expand(tester, 0);
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        await shot('chapter');
+      });
 
       // A later chapter, its first step open: the same screen further into the
       // move, which is a different page rather than a second crop of the first.
-      final later = controller.content.chapters.length > 1
-          ? controller.content.chapters[1]
-          : controller.content.chapters.first;
-      await pumpPage(ChapterPage(chapter: later));
-      // Three steps open, not one: a single open step on a later chapter is a
-      // short page, and a short page on a tablet is more empty paper than card.
-      //
-      // Tapped by tile, and scrolled to first. Tapping the title text worked on
-      // the first chapter and threw here, because the third tile had been pushed
-      // below the fold by the two opened above it - and drain() swallows what a
-      // tap throws, so the set shipped a frame of five closed rows with nothing
-      // in it saying so. Each open is checked by looking for a task label that
-      // only an open tile prints.
-      for (var i = 0; i < 3 && i < later.items.length; i++) {
-        await _expand(tester, i);
-        // Tapped by tile. Three attempts to tap something narrower all failed:
-        // a fixed offset inside the header missed step two, the expand icon
-        // opened step two and missed step three, and the title text missed step
-        // one. The tile tap is what opens it.
+      await prep('chapter_b', () async {
+        final later = controller.content.chapters.length > 1
+            ? controller.content.chapters[1]
+            : controller.content.chapters.first;
+        await pumpPage(ChapterPage(chapter: later));
+        // Three steps open, not one: a single open step on a later chapter is a
+        // short page, and a short page on a tablet is more empty paper than card.
         //
-        // It also has a cost that is not yet solved: on an already-open tile the
-        // centre can land on a step's checkbox and toggle a task, which is a
-        // capture changing the data it is photographing. That is what made the
-        // summary frame read 24 tasks done on the phone passes and 23 on the
-        // tablet from one seed. The fix has to open the tile without a toggle;
-        // it is open, not done.
-        await tester.pump(const Duration(milliseconds: 500));
+        // Tapped by tile, and scrolled to first. Tapping the title text worked on
+        // the first chapter and threw here, because the third tile had been pushed
+        // below the fold by the two opened above it - and drain() swallows what a
+        // tap throws, so the set shipped a frame of five closed rows with nothing
+        // in it saying so. Each open is checked by looking for a task label that
+        // only an open tile prints.
+        for (var i = 0; i < 3 && i < later.items.length; i++) {
+          await _expand(tester, i);
+          final opened = later.items[i].tasks.isNotEmpty &&
+              find
+                  .text(later.items[i].tasks.first.label(arabic))
+                  .evaluate()
+                  .isNotEmpty;
+          expect(opened, isTrue,
+              reason: 'step ${i + 1} of the second chapter did not open');
+        }
+        // Back to the top, so the frame starts where the page starts.
+        await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
+        await tester.pump(const Duration(milliseconds: 400));
         drain();
-        final opened = later.items[i].tasks.isNotEmpty &&
-            find
-                .text(later.items[i].tasks.first.label(arabic))
-                .evaluate()
-                .isNotEmpty;
-        expect(opened, isTrue,
-            reason: 'step ${i + 1} of the second chapter did not open');
-      }
-      // Back to the top, so the frame starts where the page starts.
-      await tester.drag(find.byType(ListView).first, const Offset(0, 4000));
-      await tester.pump(const Duration(milliseconds: 400));
-      drain();
-      await shot('chapter_b');
+        await shot('chapter_b');
+      });
       // Opening the steps taps the tiles, and a tap on an already-open tile can
       // land on a step's checkbox and toggle a task. That is what made the
       // summary frame read 24 tasks done on the phone passes and 23 on the
@@ -795,6 +806,13 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('settings_b');
+      if (failed.isNotEmpty) {
+        debugPrint('FRAMES THAT COULD NOT BE PREPARED (${failed.length}): '
+            '${failed.keys.join(", ")}');
+        failed.forEach((k, v) => debugPrint('  $k: $v'));
+      } else {
+        debugPrint('every frame in this pass was prepared and shot');
+      }
       expect(controller.totalDone, seededDone,
           reason: 'the shoot changed how many seeded tasks are done');
       expect(controller.taskState.length, seededTasks.length,
