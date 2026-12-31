@@ -48,7 +48,7 @@ class SummaryPage extends StatelessWidget {
         ? null
         : DateTime(move.year, move.month, move.day).difference(today).inDays;
 
-    final taskTotal = c.spec.content.taskCount;
+    final taskTotal = c.content.taskCount;
     final taskDone = c.totalDone;
 
     // Room by room, in the order the app lists rooms, and only the rooms that
