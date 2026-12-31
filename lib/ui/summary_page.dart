@@ -23,21 +23,22 @@ class SummaryPage extends StatelessWidget {
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
 
+    // A tablet page has room for more than a phone page, and the page that
+    // leaves its bottom third empty is the page that did not use it.
+    final wide = MediaQuery.sizeOf(context).width > 600;
+
     final boxes = c.sortedRecords;
     final roomField = c.spec.record.groupField;
     final dateField = c.spec.record.dateField;
 
-    // A box counts as packed once it carries any state at all: the states are
-    // the steps after the box is filled, so an empty one is a box still to
-    // pack. Nothing here reads a value, which is why this page has no money on
-    // it at any point in the move.
-    var packed = 0;
+    // Delivered boxes against the total. Counting a box as "packed" once it
+    // carries any state is true and useless: every box in a household this far
+    // along carries one, so the bar is full on the day the move starts.
+    // Nothing here reads a value, which is why this page has no money on it at
+    // any point in the move.
     var delivered = 0;
     for (final box in boxes) {
-      final status = '${box['status'] ?? ''}'.trim();
-      if (status.isEmpty) continue;
-      packed++;
-      if (status == 'delivered') delivered++;
+      if ('${box['status'] ?? ''}'.trim() == 'delivered') delivered++;
     }
 
     final now = clock.now();
@@ -105,32 +106,39 @@ class SummaryPage extends StatelessWidget {
                             : (days < 0 ? '0' : '$days'),
                         label: s.t('daysToMove'),
                         color: p.primary,
-                        size: 30,
+                        size: wide ? 40 : 30,
                       ),
                     ),
                     Expanded(
                       child: Figure(
-                        value: '$packed',
-                        label: s.t('boxesReady'),
-                        size: 30,
+                        value: '${boxes.length}',
+                        label: s.t('boxesCount'),
+                        size: wide ? 40 : 30,
                       ),
                     ),
                     Expanded(
                       child: Figure(
                         value: '$taskDone',
                         label: s.t('tasksDoneLabel'),
-                        size: 30,
+                        size: wide ? 40 : 30,
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 14),
+                // Delivered, not "packed": every box in a household this far
+                // along has been packed, so a packed bar is full on day one and
+                // says nothing. How many have arrived is the number that moves.
                 ProgressLine(
-                  value: boxes.isEmpty ? 0 : packed / boxes.length,
+                  value: boxes.isEmpty ? 0 : delivered / boxes.length,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  s.t('ofTotal', {'done': '$packed', 'total': '${boxes.length}'}),
+                  s.t('ofTotal', {
+                    'done': '$delivered',
+                    'total': '${boxes.length}',
+                    'what': s.t('deliveredCount'),
+                  }),
                   style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
                 ),
                 if (taskTotal > 0) ...[
@@ -164,7 +172,7 @@ class SummaryPage extends StatelessWidget {
               title: s.t('nextUp'),
               child: Column(
                 children: [
-                  for (final box in upcoming.take(4))
+                  for (final box in upcoming.take(wide ? 8 : 4))
                     InkWell(
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(

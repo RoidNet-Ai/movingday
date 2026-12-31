@@ -68,7 +68,7 @@ class _IntroPagesState extends State<IntroPages> {
                       children: [
                         HeroArt(
                           motif: c.spec.motif,
-                          height: wide ? 420 : 200,
+                          height: wide ? 440 : 300,
                           caption: c.spec.tagline(arabic),
                         ),
                         const SizedBox(height: 28),

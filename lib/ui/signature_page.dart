@@ -106,28 +106,33 @@ class SignaturePage extends StatelessWidget {
           const SizedBox(height: 16),
           _MoveDateCard(boxCount: boxes.length),
 
-          SectionCard(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Figure(
-                    value: '${boxes.length}',
-                    label: s.t('boxesCount'),
-                    size: 26,
+          // The counts card is a tablet's luxury. On a phone it pushes the
+          // last row of tiles past the bottom of the screen, and the legend
+          // under the wall already counts every state it draws.
+          if (MediaQuery.sizeOf(context).width > 600) ...[
+            SectionCard(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Figure(
+                      value: '${boxes.length}',
+                      label: s.t('boxesCount'),
+                      size: 26,
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Figure(
-                    value: '$fragile',
-                    label: s.t('fragileCount'),
-                    color: p.accent,
-                    size: 26,
+                  Expanded(
+                    child: Figure(
+                      value: '$fragile',
+                      label: s.t('fragileCount'),
+                      color: p.accent,
+                      size: 26,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
           if (boxes.isEmpty)
             SectionCard(
               child: EmptyState(

@@ -48,8 +48,8 @@ FRAMES = [
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (1891, 1800), "play": (1920, 1920), "ipad": (0, 0)},
-        cap_en="Ten boxes, three of them fragile, and every state counted",
-        cap_ar="عشرة صناديق، ثلاثة منها قابلة للكسر، وكل حالة محسوبة",
+        cap_en="Every box, and every state, counted as it happens",
+        cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
     # The guide, from the top of its page: the page title, then the four runs of
     # steps with their progress. The card starts at a header, not in the middle
@@ -69,8 +69,8 @@ FRAMES = [
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
         bottom={"apple": (1911, 1700), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Six weeks out, and every step until the truck leaves",
-        cap_ar="ستة أسابيع قبل النقل، وكل خطوة حتى يوم الرحيل",
+        cap_en="Every step until the truck leaves, dated",
+        cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
     ),
     # The moving guide: the first step opened with its tasks ticked, the rest
     # still to come. The ticks are the point of the frame. Measured at 790d648:
@@ -146,9 +146,9 @@ FRAMES = [
     dict(
         capture="wall",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2150, 2120), "play": (1700, 1700), "ipad": (0, 0)},
-        cap_en="Every box, in the colour of where it is now",
-        cap_ar="كل صندوق، بلون المرحلة التي وصل إليها",
+        bottom={"apple": (2245, 2245), "play": (1700, 1700), "ipad": (0, 0)},
+        cap_en="Every box, at a glance",
+        cap_ar="كل صندوق، في نظرة",
     ),
     # The guide scrolled to its later runs of steps. It starts at a card, not in
     # the middle of the one above it, which is what a scrolled page hands you.

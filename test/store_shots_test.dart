@@ -282,7 +282,11 @@ Future<AppController> _boot({required bool arabic}) async {
 /// The instant every frame is drawn at. These screens print dates and countdowns,
 /// so a capture taken on the wall clock asserts the day it was shot; the harness
 /// pins the clock and lib/ reads it through clock.now().
-final DateTime kShotAt = DateTime.utc(2026, 12, 22, 9, 30);
+// The clock every frame is drawn at, and the clock the seeded dates are read
+// against. It sits before the earliest box date on purpose: a set shot on a day
+// when half the move is already in the past shows dates nobody can act on, and
+// "6 days to move" beside a box that was due last week reads as a mistake.
+final DateTime kShotAt = DateTime.utc(2026, 12, 14, 9, 30);
 
 void main() {
   setUpAll(() async {
