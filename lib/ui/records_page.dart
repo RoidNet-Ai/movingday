@@ -58,7 +58,7 @@ class _RecordsPageState extends State<RecordsPage> {
             .where((r) => r[commitField] == true)
             .fold<num>(0, (sum, r) => sum + c.amountOf(r));
     final pending = total - committed;
-    final hasMoney = c.spec.record.amountField.isNotEmpty;
+    final hasMoney = c.spec.record.amountField.isNotEmpty && !c.hideValues;
 
     Future<void> labels() async {
       if (Billing.isPro.value == false) {

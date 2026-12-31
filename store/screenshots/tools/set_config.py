@@ -138,31 +138,27 @@ FRAMES = [
         cap_en="What leaves this week, what is overdue, and what is delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
     ),
-    # Setup: the language, the currency and the exports. Cut before the unlock
-    # card, so the frame shows what the app does rather than what it costs.
-    # The box wall: every box as a tile in the colour of its state. The one
-    # screen that answers "which boxes are still on the van" in a single look,
-    # and it fills a tablet because it is a grid rather than a list.
+    # A later chapter, its first step open. The set used to carry the box wall
+    # twice under two captions - Muse caught it - and a second chapter is a
+    # different page rather than a second crop of the same one.
     dict(
-        capture="wall",
+        capture="chapter_b",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2150, 2140), "play": (1700, 1700), "ipad": (0, 0)},
-        cap_en="Every box, at a glance",
-        cap_ar="كل صندوق، في نظرة",
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        cap_en="The next phase of the checklist, step by step",
+        cap_ar="المرحلة التالية من القائمة، خطوة بخطوة",
     ),
-    # The guide scrolled to its later runs of steps. It starts at a card, not in
-    # the middle of the one above it, which is what a scrolled page hands you.
+    # Search with the values hidden. A moving app is opened in front of movers
+    # and neighbours, so the amounts are off on this screen, and a search frame
+    # is the one store image that could not exist while they were on: the
+    # results list prints a value against every box.
     dict(
-        capture="library_b",
-        offset={"apple": (195, 201), "play": (102, 189), "ipad": (0, 0)},
-        bottom={"apple": (2158, 2152), "play": (1881, 1862), "ipad": (0, 0)},
-        cap_en="Room by room, what the van will not take, and the address list",
-        cap_ar="غرفة غرفة، وما لا تأخذه الشاحنة، وقائمة العناوين",
+        capture="search",
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        cap_en="Type a room, see only its boxes",
+        cap_ar="اكتب الغرفة، ولا ترَ إلا صناديقها",
     ),
-
-    # The box's own page: the label it wears at the top - code, room, status,
-    # fragile mark - then every field it carries. Cut under the last row that
-    # fits; the label is the reason the page exists, so it is never cropped away.
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
