@@ -47,20 +47,31 @@ jobs:
         --dart-define=CAPTURE_SUBDIR=captures_play
         --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
+        --dart-define=CAPTURE_SUBDIR=captures_play_tall
+        --dart-define=SHOT_SIZE=1080x2032 test/store_shots_test.dart
+        && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_ipad
         --dart-define=SHOT_SIZE=2064x2752
         --dart-define=SHOT_DPR=2 test/store_shots_test.dart
-      artifact_dirs: store/captures store/captures_play store/captures_ipad
+      artifact_dirs: store/captures store/captures_play store/captures_play_tall store/captures_ipad
       # Three more screens since the first set (the move summary, the box wall
       # and a second chapter) mean six more captures: 28 per pass became 34, so
       # 84 became 102. The scrolled timeline_b adds one per language per pass:
       # 34 per pass became 36 on the phone and Play passes; the iPad timeline
       # fits one screen, so no timeline_b is shot there and 102 became 106.
-      expected_captures: '106'
+      expected_captures: '142'
+      # The Play pass runs twice, because the two listings do not need the same
+      # viewport. English at 1080x1920 leaves the box wall's last row cut at
+      # capture row 1451; at 1080x2032 its rows finish inside the wall at 1554
+      # and the wall's edge falls in the gap under them. Arabic is the other way
+      # round: at 1920 its rows finish at 1425 inside the wall, and at 2032 it
+      # grows a fourth row that the wall cuts at 1563. Each listing is shot at
+      # the height that lets its own wall end on a whole row, and set_config
+      # picks the directory per language, so neither listing mixes two sizes.
       # timeline_b is new in every pass and not committed yet: name its PNG
       # and tree evidence so the guard knows the extra files are declared,
       # not stray. Omar commits the captures with the set.
-      allow_new: 'en_timeline_b.png,ar_timeline_b.png,tree-en_timeline_b.txt,tree-ar_timeline_b.txt'
+      allow_new: 'en_timeline_b.png,ar_timeline_b.png,tree-en_timeline_b.txt,tree-ar_timeline_b.txt,ar_chapter.png,ar_chapter_b.png,ar_detail.png,ar_editor.png,ar_home.png,ar_intro.png,ar_library.png,ar_library_b.png,ar_records.png,ar_records_b.png,ar_search.png,ar_settings.png,ar_settings_b.png,ar_summary.png,ar_timeline.png,ar_timeline_b.png,ar_tools.png,ar_wall.png,en_chapter.png,en_chapter_b.png,en_detail.png,en_editor.png,en_home.png,en_intro.png,en_library.png,en_library_b.png,en_records.png,en_records_b.png,en_search.png,en_settings.png,en_settings_b.png,en_summary.png,en_timeline.png,en_timeline_b.png,en_tools.png,en_wall.png,tree-ar_chapter.txt,tree-ar_chapter_b.txt,tree-ar_detail.txt,tree-ar_editor.txt,tree-ar_home.txt,tree-ar_intro.txt,tree-ar_library.txt,tree-ar_library_b.txt,tree-ar_records.txt,tree-ar_records_b.txt,tree-ar_search.txt,tree-ar_settings.txt,tree-ar_settings_b.txt,tree-ar_summary.txt,tree-ar_timeline.txt,tree-ar_timeline_b.txt,tree-ar_tools.txt,tree-ar_wall.txt,tree-en_chapter.txt,tree-en_chapter_b.txt,tree-en_detail.txt,tree-en_editor.txt,tree-en_home.txt,tree-en_intro.txt,tree-en_library.txt,tree-en_library_b.txt,tree-en_records.txt,tree-en_records_b.txt,tree-en_search.txt,tree-en_settings.txt,tree-en_settings_b.txt,tree-en_summary.txt,tree-en_timeline.txt,tree-en_timeline_b.txt,tree-en_tools.txt,tree-en_wall.txt'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.

@@ -72,10 +72,10 @@ text: 14
 text: Days to move
 text: 20
 text: Boxes
-text: 23
+text: 24
 text: Tasks done
 text: 3 of 20 Delivered
-text: 23 of 89 Tasks done
+text: 24 of 89 Tasks done
 text: Next up
 text: O-04
 text: 2 Jan 2027

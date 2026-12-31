@@ -1,0 +1,123 @@
+frame: ar_records_b.png
+language: ar
+screen: records_b
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              AppScope
+                MaterialApp
+                  ScrollConfiguration
+                    HeroControllerScope
+                      WidgetsApp
+                        RootRestorationScope
+                          UnmanagedRestorationScope
+                            RestorationScope
+                              UnmanagedRestorationScope
+                                SharedAppData
+                                  NotificationListener<NavigationNotification>
+                                    Shortcuts
+                                      Focus
+                                        Semantics
+                                          DefaultTextEditingShortcuts
+                                            Shortcuts
+                                              Focus
+                                                Semantics
+                                                  Actions
+                                                    FocusTraversalGroup
+                                                      Focus
+                                                        TapRegionSurface
+                                                          ShortcutRegistrar
+                                                            Shortcuts
+                                                              Focus
+                                                                Semantics
+                                                                  Localizations
+                                                                    Semantics
+                                                                      Directionality
+                                                                        Title
+                                                                          Focus
+                                                                            Semantics
+                                                                              DefaultTextStyle
+                                                                                AnimatedTheme
+                                                                                  Theme
+                                                                                    CupertinoTheme
+                                                                                      IconTheme
+                                                                                        IconTheme
+                                                                                          DefaultSelectionStyle
+                                                                                            ScaffoldMessenger
+                                                                                              DefaultSelectionStyle
+                                                                                                Directionality
+                                                                                                  FocusScope
+                                                                                                    Semantics
+                                                                                                      Navigator
+                                                                                                        HeroControllerScope
+                                                                                                          NotificationListener<NavigationNotification>
+                                                                                                            Listener
+                                                                                                              AbsorbPointer
+                                                                                                                FocusTraversalGroup
+                                                                                                                  Focus
+                                                                                                                    Focus
+                                                                                                                      UnmanagedRestorationScope
+                                                                                                                        Overlay
+root: AppScope
+error-widget: absent
+text: S-02
+text: 15/01/2027 · المخزن
+text: $140
+text: S-01
+text: 14/01/2027 · المخزن
+text: $110
+text: O-03
+text: 10/01/2027 · المكتب
+text: $65
+text: O-02
+text: 09/01/2027 · المكتب
+text: $50
+text: B-04
+text: 09/01/2027 · غرفة النوم
+text: $35
+text: B-01
+text: 08/01/2027 · غرفة النوم
+text: $90
+text: B-02
+text: $30
+text: O-01
+text: 08/01/2027 · المكتب
+text: $200
+text: K-03
+text: 07/01/2027 · المطبخ
+text: L-02
+text: 07/01/2027 · الصالة
+text: $60
+text: K-04
+text: $70
+text: K-01
+text: 06/01/2027 · المطبخ
+text: $120
+text: K-02
+text: $80
+text: L-01
+text: 06/01/2027 · الصالة
+text: $150
+text: BA-02
+text: 06/01/2027 · الحمام
+text: $55
+text: B-03
+text: 05/01/2027 · غرفة النوم
+text: $160
+text: L-03
+text: 05/01/2027 · الصالة
+text: $130
+text: K-05
+text: 04/01/2027 · المطبخ
+text: $45
+text: BA-01
+text: 03/01/2027 · الحمام
+text: $95
+text: O-04
+text: 02/01/2027 · المكتب
+text: $25
+text: إضافة

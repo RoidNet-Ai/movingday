@@ -1,0 +1,79 @@
+frame: en_tools.png
+language: en
+screen: tools
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              RoidApp
+                AppScope
+                  TickerMode
+                    MaterialApp
+                      ScrollConfiguration
+                        HeroControllerScope
+                          WidgetsApp
+                            RootRestorationScope
+                              UnmanagedRestorationScope
+                                RestorationScope
+                                  UnmanagedRestorationScope
+                                    SharedAppData
+                                      NotificationListener<NavigationNotification>
+                                        Shortcuts
+                                          Focus
+                                            Semantics
+                                              DefaultTextEditingShortcuts
+                                                Shortcuts
+                                                  Focus
+                                                    Semantics
+                                                      Actions
+                                                        FocusTraversalGroup
+                                                          Focus
+                                                            TapRegionSurface
+                                                              ShortcutRegistrar
+                                                                Shortcuts
+                                                                  Focus
+                                                                    Semantics
+                                                                      Localizations
+                                                                        Semantics
+                                                                          Directionality
+                                                                            Title
+                                                                              Focus
+                                                                                Semantics
+                                                                                  DefaultTextStyle
+                                                                                    AnimatedTheme
+                                                                                      Theme
+                                                                                        CupertinoTheme
+                                                                                          IconTheme
+                                                                                            IconTheme
+                                                                                              DefaultSelectionStyle
+                                                                                                ScaffoldMessenger
+                                                                                                  DefaultSelectionStyle
+                                                                                                    Directionality
+                                                                                                      ColoredBox
+                                                                                                        Column
+                                                                                                          Expanded
+                                                                                                            FocusScope
+                                                                                                              Semantics
+                                                                                                                Navigator
+                                                                                                                  HeroControllerScope
+                                                                                                                    NotificationListener<NavigationNotification>
+                                                                                                                      Listener
+                                                                                                                        AbsorbPointer
+root: RoidApp
+error-widget: absent
+text: CALCULATORS
+text: Load
+text: Every figure is computed on this phone from what you type.
+text: Van size from box count
+text: A rough rule: a small van takes about 15 boxes, a medium 30, a large 60. Use it to compare quotes, not to replace one.
+text: Move cost so far
+text: Add the quotes you have paid and the extras you bought. This is the number to compare against the budget you set.
+text: Cost per box
+text: What the move costs divided by the number of boxes. It makes two quotes comparable even when their totals differ.
+text: Box wall
+text: Boxes
+text: Guide
+text: Setup

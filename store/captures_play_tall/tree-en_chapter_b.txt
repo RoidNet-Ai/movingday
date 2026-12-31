@@ -1,0 +1,76 @@
+frame: en_chapter_b.png
+language: en
+screen: chapter_b
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              AppScope
+                MaterialApp
+                  ScrollConfiguration
+                    HeroControllerScope
+                      WidgetsApp
+                        RootRestorationScope
+                          UnmanagedRestorationScope
+                            RestorationScope
+                              UnmanagedRestorationScope
+                                SharedAppData
+                                  NotificationListener<NavigationNotification>
+                                    Shortcuts
+                                      Focus
+                                        Semantics
+                                          DefaultTextEditingShortcuts
+                                            Shortcuts
+                                              Focus
+                                                Semantics
+                                                  Actions
+                                                    FocusTraversalGroup
+                                                      Focus
+                                                        TapRegionSurface
+                                                          ShortcutRegistrar
+                                                            Shortcuts
+                                                              Focus
+                                                                Semantics
+                                                                  Localizations
+                                                                    Semantics
+                                                                      Directionality
+                                                                        Title
+                                                                          Focus
+                                                                            Semantics
+                                                                              DefaultTextStyle
+                                                                                AnimatedTheme
+                                                                                  Theme
+                                                                                    CupertinoTheme
+                                                                                      IconTheme
+                                                                                        IconTheme
+                                                                                          DefaultSelectionStyle
+                                                                                            ScaffoldMessenger
+                                                                                              DefaultSelectionStyle
+                                                                                                Directionality
+                                                                                                  FocusScope
+                                                                                                    Semantics
+                                                                                                      Navigator
+                                                                                                        HeroControllerScope
+                                                                                                          NotificationListener<NavigationNotification>
+                                                                                                            Listener
+                                                                                                              AbsorbPointer
+                                                                                                                FocusTraversalGroup
+                                                                                                                  Focus
+                                                                                                                    Focus
+                                                                                                                      UnmanagedRestorationScope
+                                                                                                                        Overlay
+root: AppScope
+error-widget: absent
+text: Pack one room at a time and finish it before opening the next.
+text: Pack the room you use least first
+text: The guest room, the storage cupboard, the seasonal clothes. Finishing a room you do not need gives you a visible win and space for boxes.
+text: Choose the first room
+text: Add each box as you fill it
+text: Keep one box for the first night
+text: Bedding, towels, chargers, the kettle, medicine, documents and a change of clothes. Label it clearly and load it last so it comes out first.
+text: Pack the first-night box
+text: Label it FIRST NIGHT
+text: Packing without chaos

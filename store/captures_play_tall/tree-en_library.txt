@@ -1,0 +1,84 @@
+frame: en_library.png
+language: en
+screen: library
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              RoidApp
+                AppScope
+                  TickerMode
+                    MaterialApp
+                      ScrollConfiguration
+                        HeroControllerScope
+                          WidgetsApp
+                            RootRestorationScope
+                              UnmanagedRestorationScope
+                                RestorationScope
+                                  UnmanagedRestorationScope
+                                    SharedAppData
+                                      NotificationListener<NavigationNotification>
+                                        Shortcuts
+                                          Focus
+                                            Semantics
+                                              DefaultTextEditingShortcuts
+                                                Shortcuts
+                                                  Focus
+                                                    Semantics
+                                                      Actions
+                                                        FocusTraversalGroup
+                                                          Focus
+                                                            TapRegionSurface
+                                                              ShortcutRegistrar
+                                                                Shortcuts
+                                                                  Focus
+                                                                    Semantics
+                                                                      Localizations
+                                                                        Semantics
+                                                                          Directionality
+                                                                            Title
+                                                                              Focus
+                                                                                Semantics
+                                                                                  DefaultTextStyle
+                                                                                    AnimatedTheme
+                                                                                      Theme
+                                                                                        CupertinoTheme
+                                                                                          IconTheme
+                                                                                            IconTheme
+                                                                                              DefaultSelectionStyle
+                                                                                                ScaffoldMessenger
+                                                                                                  DefaultSelectionStyle
+                                                                                                    Directionality
+                                                                                                      ColoredBox
+                                                                                                        Column
+                                                                                                          Expanded
+                                                                                                            FocusScope
+                                                                                                              Semantics
+                                                                                                                Navigator
+                                                                                                                  HeroControllerScope
+                                                                                                                    NotificationListener<NavigationNotification>
+                                                                                                                      Listener
+                                                                                                                        AbsorbPointer
+root: RoidApp
+error-widget: absent
+text: REFERENCE
+text: Guide
+text: Reference material, checklists and templates, kept offline.
+text: 47 items
+text: Move summary
+text: Where the move stands, in one look.
+text: Six weeks out
+text: Do this by 3 Dec 2026
+text: The move is decided by what you do before you pack a single box.
+text: 6 of 18 steps
+text: Packing without chaos
+text: Do this by 24 Dec 2026
+text: Pack one room at a time and finish it before opening the next.
+text: 3 of 9 steps
+text: Box wall
+text: Boxes
+text: Load
+text: Setup

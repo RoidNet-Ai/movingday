@@ -32,7 +32,12 @@ APP = {
     "palette": dict(primary="#7A4B22", paper="#F6F1E8", accent="#3C6E63", ink="#1C1913"),
     "motif": "boxes",
     "captures_dir": "store/captures",
-    "captures_dir_play": "store/captures_play",
+    # One Play listing, one viewport per language. English needs 1080x2032: at
+    # 1920 the box wall cuts its last row at capture row 1451, and at 2032 the
+    # rows finish inside the wall at 1554. Arabic needs 1080x1920: its rows
+    # finish at 1425 there, and at 2032 it grows a fourth row the wall cuts at
+    # 1563. A listing is never mixed: every frame in it reads one directory.
+    "captures_dir_play": {"en": "store/captures_play_tall", "ar": "store/captures_play"},
     "captures_dir_ipad": "store/captures_ipad",
     "captures_commit": "29a3dde",
 }
@@ -47,7 +52,12 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1817, 1918), "play": (0, 0), "ipad": (0, 0)},
+        # Play's two listings are shot at two heights, so the cut is per
+        # language: English at 1080x2032 ends at 1820, the paper row under the
+        # Add button, with all five wall rows whole above it. The card needs
+        # 1,270 of the 1,405 this canvas has at its tallest caption.
+        # Arabic at 1080x1920 ends at 1727, where its wall has finished.
+        bottom={"apple": (1817, 1918), "play": (1820, 1727), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -103,7 +113,7 @@ FRAMES = [
         # Arabic Play: the page runs taller than English, so the whole-capture
         # frame sliced "اكتب ما لن تأخذه" through the glyphs at the card's edge.
         # 1825 is the last gap in the Arabic capture; English keeps the whole.
-        bottom={"apple": (2090, 2015), "play": (0, 1825), "ipad": (0, 0)},
+        bottom={"apple": (2090, 2015), "play": (1913, 1895), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -212,6 +222,11 @@ FRAMES = [
         # above the bottom while the Arabic frame filled it. 2175 is the gap
         # under the next card, which is the same point in the page for both
         # languages and puts the English frame at the same band as the Arabic.
+        # Play ends on the capture's own bottom edge: the list runs past the
+        # viewport, so the screen cuts the next row itself. Every gap above it
+        # sits at row 1289 (en) and 1139 (ar), and cutting there would leave a
+        # third of the card as dead paper to hide a cut the app already makes
+        # honestly at its own edge. Our crop never cuts a row here.
         bottom={"apple": (2175, 1956), "play": (0, 0), "ipad": (0, 0)},
         # 390 rather than 396: at 396 the English frame passed with the card's
         # rounded bottom 2px off the canvas edge. Legal, but a frame with nothing

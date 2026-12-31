@@ -1,0 +1,85 @@
+frame: ar_settings.png
+language: ar
+screen: settings
+RootWidget
+  View
+    RawView
+      MediaQuery
+        FocusTraversalGroup
+          Focus
+            RepaintBoundary
+              RoidApp
+                AppScope
+                  TickerMode
+                    MaterialApp
+                      ScrollConfiguration
+                        HeroControllerScope
+                          WidgetsApp
+                            RootRestorationScope
+                              UnmanagedRestorationScope
+                                RestorationScope
+                                  UnmanagedRestorationScope
+                                    SharedAppData
+                                      NotificationListener<NavigationNotification>
+                                        Shortcuts
+                                          Focus
+                                            Semantics
+                                              DefaultTextEditingShortcuts
+                                                Shortcuts
+                                                  Focus
+                                                    Semantics
+                                                      Actions
+                                                        FocusTraversalGroup
+                                                          Focus
+                                                            TapRegionSurface
+                                                              ShortcutRegistrar
+                                                                Shortcuts
+                                                                  Focus
+                                                                    Semantics
+                                                                      Localizations
+                                                                        Semantics
+                                                                          Directionality
+                                                                            Title
+                                                                              Focus
+                                                                                Semantics
+                                                                                  DefaultTextStyle
+                                                                                    AnimatedTheme
+                                                                                      Theme
+                                                                                        CupertinoTheme
+                                                                                          IconTheme
+                                                                                            IconTheme
+                                                                                              DefaultSelectionStyle
+                                                                                                ScaffoldMessenger
+                                                                                                  DefaultSelectionStyle
+                                                                                                    Directionality
+                                                                                                      ColoredBox
+                                                                                                        Column
+                                                                                                          Expanded
+                                                                                                            FocusScope
+                                                                                                              Semantics
+                                                                                                                Navigator
+                                                                                                                  HeroControllerScope
+                                                                                                                    NotificationListener<NavigationNotification>
+                                                                                                                      Listener
+                                                                                                                        AbsorbPointer
+root: RoidApp
+error-widget: absent
+text: الإعداد
+text: اللغة
+text: لغة الهاتف
+text: English
+text: العربية
+text: قيمة الصناديق
+text: إخفاء قيمة الصناديق
+text: تختفي المبالغ من كل الشاشات وقائمة الصناديق وصفحاتها. لا يتغير شيء غير ذلك.
+text: العملة
+text: USD
+text: بياناتك
+text: تصدير CSV
+text: تصدير PDF
+text: حفظ نسخة احتياطية
+text: استعادة نسخة
+text: جدار الصناديق
+text: الصناديق
+text: دليل
+text: التحميل
