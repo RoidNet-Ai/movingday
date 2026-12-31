@@ -25,7 +25,6 @@ class SummaryPage extends StatelessWidget {
 
     final boxes = c.sortedRecords;
     final roomField = c.spec.record.groupField;
-    final statusField = c.spec.field('status');
     final dateField = c.spec.record.dateField;
 
     // A box counts as packed once it carries any state at all: the states are
