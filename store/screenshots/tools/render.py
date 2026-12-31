@@ -446,6 +446,12 @@ def main():
             for i, s in enumerate(cfg.FRAMES, start=1):
                 if lang in s.get("hold", ()):
                     continue
+                # Play carries eight frames, not ten: the review set that count
+                # on 31 December, and the two screens it leaves out are named in
+                # the config rather than dropped from FRAMES, so the Apple and
+                # iPad sets keep their numbering and their screens.
+                if s.get("no_play"):
+                    continue
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1

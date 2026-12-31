@@ -169,6 +169,9 @@ FRAMES = [
         bottom={"apple": (2147, 2150), "play": (0, 0), "ipad": (0, 0)},
         cap_en="A box opened: what is inside it, where it goes, and its label",
         cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
+        # Play carries eight frames; this screen and the first run are the two
+        # it leaves out.
+        no_play=True,
     ),
     # The first run: what the app promises before anything else is on screen.
     dict(
@@ -177,6 +180,7 @@ FRAMES = [
         bottom={"apple": (2063, 2044), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Plan the whole move in one place",
         cap_ar="خطّط لنقل كامل من مكان واحد",
+        no_play=True,
     ),
 ]
 
