@@ -90,7 +90,12 @@ const List<String> _monthsAr = [
 
 String formatDate(DateTime date, bool arabic) {
   final months = arabic ? _monthsAr : _monthsEn;
-  return '${date.day} ${months[date.month - 1]} ${date.year}';
+  final text = '${date.day} ${months[date.month - 1]} ${date.year}';
+  // A date is three runs of two scripts in a row. Left to the bidi algorithm
+  // the Arabic month and the Latin year swap places, and the date reads as
+  // month-day-year on a screen that is set right to left. The isolate pins the
+  // whole date as one right-to-left run so the day stays on the right.
+  return arabic ? '\u2067$text\u2069' : text;
 }
 
 String isoDate(DateTime date) {
