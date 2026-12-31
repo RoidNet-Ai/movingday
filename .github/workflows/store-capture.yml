@@ -50,12 +50,13 @@ jobs:
         --dart-define=CAPTURE_SUBDIR=captures_ipad
         --dart-define=SHOT_SIZE=2064x2752
         --dart-define=SHOT_DPR=2 test/store_shots_test.dart
+        && rm -f store/captures_ipad/*timeline_b*
       artifact_dirs: store/captures store/captures_play store/captures_ipad
       # Three more screens since the first set (the move summary, the box wall
       # and a second chapter) mean six more captures: 28 per pass became 34, so
       # 84 became 102. The scrolled timeline_b adds one per language per pass:
       # 34 per pass became 36, so 102 became 108.
-      expected_captures: '108'
+      expected_captures: '106'
       # timeline_b is new in every pass and not committed yet: name its PNG
       # and tree evidence so the guard knows the extra files are declared,
       # not stray. Omar commits the captures with the set.

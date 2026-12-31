@@ -153,13 +153,19 @@ FRAMES = [
     # dates, with the counts at the top. Cropped in the blank band under the
     # last group that fits; the iPad frame takes no crop.
     dict(
-        capture="timeline_b",
-        # The scrolled shot. The unscrolled timeline ends with the list card's
-        # own bottom border clipping its last row, so no crop of it both fills
-        # the frame and ends between two cards. Scrolled, the page carries a
-        # card boundary a frame can end on.
+        # The scrolled shot, except on a tablet: the iPad page is tall enough
+        # that there is nothing to scroll, so its timeline_b is the same screen
+        # and the tablet frame reads the plain shot.
+        capture={"apple": "timeline_b", "play": "timeline_b", "ipad": "timeline"},
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        # The unscrolled timeline ends with the list card's own bottom border
+        # clipping its last row, so no crop of it both fills a frame and ends
+        # between two cards. Scrolled, the "Needed this week" card ends at 882
+        # and the "Later" card ends at 2109 with page paper under it: the cut at
+        # 2115 is that paper, and at 396 the whole window fills the canvas. Play
+        # shows the same page whole, which is 9:16 exactly and ends on the paper
+        # under the Later card.
+        bottom={"apple": (2115, 2115), "play": (0, 0), "ipad": (0, 0)},
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
