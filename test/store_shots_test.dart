@@ -571,13 +571,12 @@ void main() {
         // the second step because the tile had moved under the first open one.
         final icon = find.descendant(
             of: tile, matching: find.byIcon(Icons.expand_more));
-        if (icon.evaluate().isNotEmpty) {
-          await tester.tap(icon.first, warnIfMissed: false);
-        } else {
-          await tester.tap(
-              find.descendant(of: tile, matching: find.byType(Text)).first,
-              warnIfMissed: false);
-        }
+        final target = icon.evaluate().isNotEmpty
+            ? icon.first
+            : find.descendant(of: tile, matching: find.byType(Text)).first;
+        await tester.ensureVisible(target);
+        await tester.pump(const Duration(milliseconds: 200));
+        await tester.tap(target);
         await tester.pump(const Duration(milliseconds: 500));
         drain();
         final opened = later.items[i].tasks.isNotEmpty &&
@@ -722,6 +721,18 @@ void main() {
         final rowTop = tester.getTopLeft(find.text('K-05')).dy;
         position.jumpTo((position.pixels + (rowTop - listViewport))
             .clamp(0.0, position.maxScrollExtent));
+        await tester.pump(const Duration(milliseconds: 500));
+        drain();
+      }
+      // On the 9:16 pass the list viewport is short enough that the aligned
+      // window always ends inside a row: the app clips whatever straddles its
+      // own viewport edge, and a frame cut from that capture shows a row sliced
+      // through its glyphs with the card's paper under it. Scrolling the list to
+      // its end puts the last row above the viewport edge with the page's own
+      // paper below it, so the capture contains no sliced row at all.
+      if (position.maxScrollExtent > 100 &&
+          tester.view.physicalSize.width == 1080) {
+        position.jumpTo(position.maxScrollExtent);
         await tester.pump(const Duration(milliseconds: 500));
         drain();
       }
