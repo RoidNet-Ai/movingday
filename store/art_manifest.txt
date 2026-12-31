@@ -116,7 +116,7 @@ store/screenshots/app-store-ipad/ar/02.png	5a60c5f70abda5b390a4ae988b1c25607f204
 store/screenshots/app-store-ipad/ar/03.png	62d339d7a7a2ff8d853279550fde93d799597995fca9db4b9fbf65d86d094dc9
 store/screenshots/app-store-ipad/ar/04.png	367424b2206ea240aae0e22feeae36f98dbafd9fb35491c5ba7e3340b015a495
 store/screenshots/app-store-ipad/ar/05.png	bb42bcb15a447426d02ffe24383d20b62ef29a1ad1885b5c52ccefd425e192b0
-store/screenshots/app-store-ipad/ar/06.png	dc1b69b8b8262042585cb21af5cc63147d26901f9a435f17bf4910b7248a31d3
+store/screenshots/app-store-ipad/ar/06.png	641957d7d340e51ce9b2a2ca158dd141a309698d84e11b0727d856fee20f3485
 store/screenshots/app-store-ipad/ar/07.png	6bd8b60499aa6c115faacb034cd6e6fa4e9de54b0e718efdf17d544a5dd60715
 store/screenshots/app-store-ipad/ar/08.png	ae0841b4f475e19645f5b57ba1ab3f619dca65a717a2bb6aa6f673f96270c38d
 store/screenshots/app-store-ipad/ar/09.png	4366bdd30a7ca36140ec6e44b635de41fa48ac4bfc6b94489709cce2752adb2a
@@ -126,7 +126,7 @@ store/screenshots/app-store-ipad/en/02.png	37e6714abdb44e8b0ca1c662b6870dc68044d
 store/screenshots/app-store-ipad/en/03.png	bf7e17b599aa56a082f622766358b99a62f5dca317af7b5a5ace62d56b8c1f9c
 store/screenshots/app-store-ipad/en/04.png	df44eddeb5b74947d39236b8180917d8296545cc137b736e121a02241fd727ff
 store/screenshots/app-store-ipad/en/05.png	1854c123d25fd11a04fd677765daf02e16d9fa71dd7ab636e1016078ff5605ce
-store/screenshots/app-store-ipad/en/06.png	d470a67c2ba60248efbc47b0dde4f1a1f2247e2390cdcdcbcdaf86b39f5482ba
+store/screenshots/app-store-ipad/en/06.png	c9595f08af41d0a6d8d6a1a2ec40b3975f38a474d837fdbbad744559d24e21ed
 store/screenshots/app-store-ipad/en/07.png	9e7ba04270de805483f437cb0690a0bf4b3263d7de519e183ef706a06751a5a3
 store/screenshots/app-store-ipad/en/08.png	01524cb78fba8556a7a85a2e5ed7f3d34bfeb0dbf1ee05a823b51d12fc1e29eb
 store/screenshots/app-store-ipad/en/09.png	326e7ded3ba6af952a4e062293a7e06e30d8f95f1931a33f47443e3edd938c8b
