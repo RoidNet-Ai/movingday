@@ -120,6 +120,39 @@ def _ink_rows(im):
     return out
 
 
+def page_colour(im, tol=6):
+    """The capture's page colour, read from its outer edge."""
+    from collections import Counter
+    rgb = im.convert("RGB"); w, h = rgb.size; px = rgb.load()
+    c = Counter(); step = max(1, h // 240)
+    for y in range(0, h, step):
+        for x in list(range(0, 4)) + list(range(w - 4, w)):
+            c[px[x, y]] += 1
+    return c.most_common(1)[0][0]
+
+
+def blank_rows(im, tol=6):
+    """Rows that are entirely the page colour.
+
+    Ink is the wrong test on a dark page and a blind one inside a card: a light
+    grid square sliced through its middle leaves ink at the card's border, so a
+    border test passes it. A row counts as blank only when every sampled pixel in
+    it is the page colour taken from the capture's outer edge.
+    """
+    page = page_colour(im)
+    rgb = im.convert("RGB"); w, h = rgb.size; px = rgb.load()
+    out = []
+    for y in range(h):
+        blank = True
+        for x in range(0, w, 4):
+            q = px[x, y]
+            if (abs(q[0]-page[0]) > tol or abs(q[1]-page[1]) > tol
+                    or abs(q[2]-page[2]) > tol):
+                blank = False; break
+        out.append(blank)
+    return out
+
+
 def _require_gap(im, top, bottom):
     """Refuse a crop whose cut falls inside a line of text.
 
