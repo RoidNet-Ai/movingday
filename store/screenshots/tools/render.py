@@ -338,7 +338,7 @@ body{width:3840px;height:2560px;overflow:hidden;font-family:%s}
 .name{font-size:84px;font-weight:700;color:rgba(255,255,255,.95)}
 h1{font-size:158px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .sub{font-size:66px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.86);margin-top:56px}
-.dev{position:absolute;inset-inline-end:210px;top:220px;width:980px;height:2121px;
+.dev{position:absolute;inset-inline-end:210px;top:50%%;transform:translateY(-50%%);width:980px;
   border-radius:84px;overflow:hidden;background:%s;box-shadow:0 60px 140px rgba(0,0,0,.35)}
 .dev img{display:block;width:980px}
 </style></head><body><div class="g">
