@@ -69,7 +69,10 @@ text: Box wall
 text: Timeline
 text: Every box as a tile in the colour of its state, and the count of each state beside it. Tap one to open it.
 text: Moving day
-text: Set the date
+text: Change
+text: 14 Jan 2027
+text: in 14 days
+text: 20 Boxes
 text: Changing the date does not touch a box: what you packed stays packed.
 text: P
 text: 1
@@ -95,14 +98,6 @@ text: 17
 text: 18
 text: 19
 text: 20
-text: Packed
-text: · 8
-text: On the van
-text: · 4
-text: Delivered
-text: · 3
-text: Unpacked
-text: · 5
 text: Add
 text: Boxes
 text: Guide

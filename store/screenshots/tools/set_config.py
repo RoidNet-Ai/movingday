@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2055, 1992), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2055, 2035), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every box, and every state, counted as it happens",
         cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
@@ -68,7 +68,7 @@ FRAMES = [
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (2145, 1978), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2145, 2015), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every step until the truck leaves, dated",
         cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
     ),

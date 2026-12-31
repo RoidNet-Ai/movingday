@@ -1,8 +1,8 @@
 {
   "app": "Moving Day",
-  "built_at": "2026-12-31T07:51:07+03:00",
-  "head": "8ea9cb71ae46ff05a7b4c2fbcd686cd0ca6b9010",
-  "head_short": "8ea9cb7",
+  "built_at": "2026-12-31T09:03:25+03:00",
+  "head": "fe9b33bcb5cbe33915cc38bc0aa4508c8e414ab4",
+  "head_short": "fe9b33b",
   "captures_commit": "91c0ae4",
   "captures_dir": "store/captures",
   "frame_count": 42,
@@ -15,9 +15,9 @@
       "offset": 0,
       "bottom": 2055,
       "capture_file": "en_home.png",
-      "capture_sha256": "724e69062451068dd95e0a0f5a744d48e6b5dffe346ea725d8458f94d10e810e",
-      "sha256": "758aea4725129567fba9e1a27e3cb63aedda37e18cf0b4e56f6467bb579072e4",
-      "bytes": 877439
+      "capture_sha256": "37ba5539344dd05b2115201db4096521cfd69b347faa2faaab90ec2f460fa8f7",
+      "sha256": "5d9248ea9ae2635d1d8e32d5ec5ebb1fca5f2458bdf34c533172de505dfa071b",
+      "bytes": 866615
     },
     {
       "file": "app-store/en/02.png",
@@ -27,9 +27,9 @@
       "offset": 0,
       "bottom": 2145,
       "capture_file": "en_library.png",
-      "capture_sha256": "8bbc1090e2f07229f9321aa89dd440dc413735177ae89b13eb0abb261ab26701",
-      "sha256": "82db98ef2ae6d37c99d3d909f1637807cb3e7ef5ee050d64165d3ae0410a3400",
-      "bytes": 845306
+      "capture_sha256": "69f2c5f644de47ca2c033e4ccb47d5cb15b73a2a0310a76f78979c45de4434f1",
+      "sha256": "2b98b1ad5f188f0c8f0c8caf546e42859c546dd58d2a0df9bc6421dc44f4146e",
+      "bytes": 862326
     },
     {
       "file": "app-store/en/03.png",
@@ -133,11 +133,11 @@
       "lang": "ar",
       "capture": "home",
       "offset": 0,
-      "bottom": 1992,
+      "bottom": 2035,
       "capture_file": "ar_home.png",
-      "capture_sha256": "7a7aadcfb3c89fe534c3961bc8e8dc3b528d7f5365752fea7149ead100bad735",
-      "sha256": "bb3bca87860d33c84801fd50d974985cfb9e0efbdd8b46371991f421e4ec442a",
-      "bytes": 820837
+      "capture_sha256": "2e293a041eaf601196ca553828158a53b8c80333da10c9e806b798a104941b4d",
+      "sha256": "e5a6e4adda47e8e6829bd7bb8006af795d47cafca20c75b2e55f0af137474a35",
+      "bytes": 835752
     },
     {
       "file": "app-store/ar/02.png",
@@ -145,11 +145,11 @@
       "lang": "ar",
       "capture": "library",
       "offset": 0,
-      "bottom": 1978,
+      "bottom": 2015,
       "capture_file": "ar_library.png",
-      "capture_sha256": "e2dd51a669d3c77719f0fdf2602aeb627621d82291bf9b6fb3b4cdbfb69954eb",
-      "sha256": "a367547d66de32db4821ffaf95128e50f6ab6216c17ac6f112c7a5403a42acae",
-      "bytes": 803447
+      "capture_sha256": "9e4eb39e78a00ccb41513ed9629da321cb53481f4dfd4aacbe3b8666aa12f39f",
+      "sha256": "5fe73cd2906572630de686f3cb2a441d7abcbf359e718728a0cd126d117e1c3a",
+      "bytes": 822037
     },
     {
       "file": "app-store/ar/03.png",
@@ -255,9 +255,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "en_home.png",
-      "capture_sha256": "724e69062451068dd95e0a0f5a744d48e6b5dffe346ea725d8458f94d10e810e",
-      "sha256": "a73438f8831ee7066c308f9f9bf60f79ca936c6a462729bd04c36498ae8bacbc",
-      "bytes": 654661
+      "capture_sha256": "37ba5539344dd05b2115201db4096521cfd69b347faa2faaab90ec2f460fa8f7",
+      "sha256": "8c09a09aef220278351263440b237ecc4e9c5c1bc4566d89fa0c29d30df4453e",
+      "bytes": 651226
     },
     {
       "file": "google-play/en/02.png",
@@ -267,9 +267,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "en_library.png",
-      "capture_sha256": "8bbc1090e2f07229f9321aa89dd440dc413735177ae89b13eb0abb261ab26701",
-      "sha256": "9ab32b29a92f9e3eb95acb3f614f109b08172f31d3de91f8e19fb741497fb453",
-      "bytes": 650882
+      "capture_sha256": "69f2c5f644de47ca2c033e4ccb47d5cb15b73a2a0310a76f78979c45de4434f1",
+      "sha256": "217a915f8cb63993f9c1c197b92d8e88b694807605bb699016d33ae9f97fecec",
+      "bytes": 658981
     },
     {
       "file": "google-play/en/03.png",
@@ -375,9 +375,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "ar_home.png",
-      "capture_sha256": "7a7aadcfb3c89fe534c3961bc8e8dc3b528d7f5365752fea7149ead100bad735",
-      "sha256": "62bcaf82ef4c14b4f7e17c59ce2017b615c5234292871b0e5fa0747a853db988",
-      "bytes": 631727
+      "capture_sha256": "2e293a041eaf601196ca553828158a53b8c80333da10c9e806b798a104941b4d",
+      "sha256": "c6bfca80f513c398cd17f785f93dc222aecbae6cae389672a1592d777e047cf4",
+      "bytes": 617519
     },
     {
       "file": "google-play/ar/02.png",
@@ -387,9 +387,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "ar_library.png",
-      "capture_sha256": "e2dd51a669d3c77719f0fdf2602aeb627621d82291bf9b6fb3b4cdbfb69954eb",
-      "sha256": "8e840ec8b6254c0c5d0835683cc24732842a988f73c82ad994414287ae50c5b5",
-      "bytes": 616336
+      "capture_sha256": "9e4eb39e78a00ccb41513ed9629da321cb53481f4dfd4aacbe3b8666aa12f39f",
+      "sha256": "76187ae4aa52ced56661d58524290a7fe2d94ef327550921a1f1b4386ba474f1",
+      "bytes": 622280
     },
     {
       "file": "google-play/ar/03.png",
@@ -472,8 +472,8 @@
       "bottom": 0,
       "capture_file": "ar_detail.png",
       "capture_sha256": "eca77ca02285643b87d76227d46899a407444e8e04fe6dd975d4c4592285f2a0",
-      "sha256": "91fea71be07527f9987c40ae26d7cc390eb15c5fdf239952c3e2e6a3a9c674d5",
-      "bytes": 586304
+      "sha256": "15974dab7eebf8707d21d3056412038dc16da7f56f006ef5c89a273a4f0a6310",
+      "bytes": 595721
     },
     {
       "file": "google-play/ar/10.png",
@@ -495,9 +495,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "en_home.png",
-      "capture_sha256": "724e69062451068dd95e0a0f5a744d48e6b5dffe346ea725d8458f94d10e810e",
-      "sha256": "e25690b85f4c5a20b3716dd53caf0d6068874ba143068e8413bd1623af8346d7",
-      "bytes": 269900
+      "capture_sha256": "37ba5539344dd05b2115201db4096521cfd69b347faa2faaab90ec2f460fa8f7",
+      "sha256": "8b42f45ed7578ec0279e4e9c6ad43692ac5e2da1c20e88e73f9dea3d4a11f619",
+      "bytes": 271442
     },
     {
       "file": "graphics/ar/feature.png",
@@ -507,9 +507,9 @@
       "offset": 0,
       "bottom": 0,
       "capture_file": "ar_home.png",
-      "capture_sha256": "7a7aadcfb3c89fe534c3961bc8e8dc3b528d7f5365752fea7149ead100bad735",
-      "sha256": "b48802aef157d38f2c04ea60d29d6fd30e961af5dbd284599dab08699b5f1d07",
-      "bytes": 257530
+      "capture_sha256": "2e293a041eaf601196ca553828158a53b8c80333da10c9e806b798a104941b4d",
+      "sha256": "41bc7f93a6056d96a38c7454584aa4092ecd6cb330e1cfe2ab67e302ee794054",
+      "bytes": 261618
     }
   ]
 }
