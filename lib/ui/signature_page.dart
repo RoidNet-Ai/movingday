@@ -145,8 +145,14 @@ class SignaturePage extends StatelessWidget {
             LayoutBuilder(builder: (context, constraints) {
               final available = constraints.maxWidth;
               final columns = available >= 560 ? 4 : 5;
+              // A tablet gets bigger tiles, not the same tiles on a wider
+              // sheet: at 124 points a wall of twenty boxes is four rows at the
+              // top of the page and two thirds of the card empty. The cap rises
+              // with the width, and a box on a tablet is a box you could point
+              // at from across the room.
+              final cap = available >= 900 ? 200.0 : (available >= 560 ? 140.0 : 124.0);
               final tile = ((available - 8 * (columns - 1)) / columns)
-                  .clamp(56.0, 124.0);
+                  .clamp(56.0, cap);
               return Wrap(
               spacing: 8,
               runSpacing: 8,
