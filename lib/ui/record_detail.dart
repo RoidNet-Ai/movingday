@@ -60,6 +60,9 @@ class RecordDetailPage extends StatelessWidget {
 
     final rows = <Widget>[];
     for (final field in c.spec.fields) {
+      // Hidden means hidden: a value behind a tap is still a value on the
+      // screen of a phone that is being passed around.
+      if (c.hideValues && field.isMoney) continue;
       final value = _value(c, field, arabic);
       if (value.isEmpty) continue;
       rows.add(Padding(

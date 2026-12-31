@@ -576,23 +576,6 @@ void main() {
       drain();
       await shot('intro');
 
-      // The search field doing its job: a room typed in, the list cut down to
-      // that room. The field exists on the box list; a store frame of it is a
-      // frame of a real state, not a mock-up.
-      await pumpPage(const RecordsPage());
-      final searchField = find.byType(TextField);
-      if (searchField.evaluate().isNotEmpty) {
-        final roomField = controller.spec.fields.firstWhere((f) => f.id == 'room');
-        await tester.enterText(
-            searchField.first,
-            roomField.options
-                .firstWhere((o) => o.id == 'kitchen')
-                .label(arabic));
-        await tester.pump(const Duration(milliseconds: 400));
-        drain();
-        await shot('search');
-      }
-
       // The box wall: every box as a tile in the colour of its state. It is
       // the screen that answers "which boxes are still on the van" in one
       // look, and it was never shot.
@@ -608,6 +591,28 @@ void main() {
       await pumpPage(const SummaryPage());
       drain();
       await shot('summary');
+
+      // Search with the values hidden, which is the state a moving app is
+      // actually used in: the phone is open in front of movers and neighbours,
+      // and what the household owns is nobody else's business. It is also the
+      // only search frame a store set may carry, because the results list
+      // otherwise prints a value against every box.
+      await controller.setHideValues(true);
+      await pumpPage(const RecordsPage());
+      drain();
+      final searchField = find.byType(TextField);
+      if (searchField.evaluate().isNotEmpty) {
+        final roomField = controller.spec.fields.firstWhere((f) => f.id == 'room');
+        await tester.enterText(
+            searchField.first,
+            roomField.options
+                .firstWhere((o) => o.id == 'kitchen')
+                .label(arabic));
+        await tester.pump(const Duration(milliseconds: 400));
+        drain();
+        await shot('search');
+      }
+      await controller.setHideValues(false);
 
       // The moving timeline: the dated groups the app builds from the boxes'
       // own dates. It is the tallest honest page the app has and it was never

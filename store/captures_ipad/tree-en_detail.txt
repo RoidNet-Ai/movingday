@@ -69,11 +69,11 @@ text: Box label
 text: K-03
 text: Kitchen
 text: On the van
-text: 21 Dec 2026 · Kitchen
+text: 7 Jan 2027 · Kitchen
 text: Goes to
 text: Status
 text: Needed by
-text: 21 Dec 2026 · In 7 days
+text: 7 Jan 2027 · In 7 days
 text: Fragile
 text: No
 text: What is inside
@@ -81,9 +81,9 @@ text: Kettle, mugs, tea.
 text: Also in this room
 text: K-04
 text: K-01
-text: 20 Dec 2026 · Kitchen
+text: 6 Jan 2027 · Kitchen
 text: K-02
 text: K-05
-text: 18 Dec 2026 · Kitchen
+text: 4 Jan 2027 · Kitchen
 text: Edit
 text: Kept on this phone only. No account, no upload.

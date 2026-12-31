@@ -47,6 +47,22 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SectionCard(
+          title: s.t('valuesTitle'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: c.hideValues,
+                onChanged: (v) => c.setHideValues(v),
+                title: Text(s.t('hideValues'), style: theme.textTheme.bodyLarge),
+              ),
+              Text(s.t('hideValuesBody'), style: theme.textTheme.bodySmall),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
           title: s.t('currency'),
           child: DropdownButtonFormField<String>(
             initialValue: c.currency,

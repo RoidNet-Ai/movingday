@@ -319,6 +319,17 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whether the app shows what the boxes are worth. Off by default: a moving
+  /// app is opened in front of movers, neighbours and whoever is helping, and
+  /// the value of a household's things is nobody else's business. When it is on,
+  /// every screen drops the amount rather than hiding it behind a tap.
+  bool get hideValues => _prefs.getBool('hidevalues') ?? false;
+
+  Future<void> setHideValues(bool value) async {
+    await _prefs.setBool('hidevalues', value);
+    notifyListeners();
+  }
+
   Future<void> setCurrency(String value) async {
     currency = value;
     await _prefs.setString('currency', value);

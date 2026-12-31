@@ -77,7 +77,8 @@ class RecordTile extends StatelessWidget {
     final p = Palette.of(c.spec, theme.brightness);
     final subtitle = recordSubtitle(c, record);
     final amount = c.amountOf(record);
-    final hasAmount = c.spec.record.amountField.isNotEmpty &&
+    final hasAmount = !c.hideValues &&
+        c.spec.record.amountField.isNotEmpty &&
         record[c.spec.record.amountField] != null &&
         amount != 0;
     final done = c.isDone(record);
