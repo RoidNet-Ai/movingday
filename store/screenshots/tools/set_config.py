@@ -177,7 +177,17 @@ FRAMES = [
         # 2115 is that paper, and at 396 the whole window fills the canvas. Play
         # shows the same page whole, which is 9:16 exactly and ends on the paper
         # under the Later card.
-        bottom={"apple": (2300, 2300), "play": (0, 0), "ipad": (2603, 2603)},
+        # The tablet takes no bottom cut either, re-measured on 31 December: the
+        # 2603 cut ended the card on the last ink of the Later card, which made
+        # the tablet card 0.98 as tall as it is wide against 1.33 on the other
+        # nine, and left 23.1% of the canvas empty under it - six times the band
+        # the rest of the tablet set ends on. Ending at the capture's own bottom
+        # edge keeps the app's own Add button in the frame, ends the card where
+        # the screen itself ends rather than at a cut, and brings the band to
+        # 19.0%. It is still the shortest card in the tablet set: the screen
+        # above it prints a zero-state counts row the rules ban, so the top cut
+        # at 584 cannot move up to buy the card height back.
+        bottom={"apple": (2300, 2300), "play": (0, 0), "ipad": (0, 0)},
         # 2300 is the end of the paper band under the Later card, so the frame
         # ends in paper with a real margin instead of running the card into the
         # canvas edge. 360, not 375: at 375 the cropped card is taller than the

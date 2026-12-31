@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2026-12-31T20:58:53+03:00",
+  "built_at": "2026-12-31T21:07:59+03:00",
   "head": "29a3dde",
   "head_short": "29a3dde",
-  "repo_head": "80027fefd0a5d259952f91be25cc25099537f491",
+  "repo_head": "4a46651e6e09d7d43338032efe2dfd30fd1131cc",
   "captures_commit": "29a3dde",
   "captures_dir": "store/captures",
   "frame_count": 62,
@@ -314,11 +314,11 @@
       "lang": "en",
       "capture": "timeline",
       "offset": 584,
-      "bottom": 2603,
+      "bottom": 0,
       "capture_file": "en_timeline.png",
       "capture_sha256": "fec4a5f973dff19fd4ff78df634a0bc736072358cb5555e50eb855436306e273",
-      "sha256": "d470a67c2ba60248efbc47b0dde4f1a1f2247e2390cdcdcbcdaf86b39f5482ba",
-      "bytes": 1267981
+      "sha256": "c9595f08af41d0a6d8d6a1a2ec40b3975f38a474d837fdbbad744559d24e21ed",
+      "bytes": 1251720
     },
     {
       "file": "app-store-ipad/en/07.png",
@@ -434,11 +434,11 @@
       "lang": "ar",
       "capture": "timeline",
       "offset": 584,
-      "bottom": 2603,
+      "bottom": 0,
       "capture_file": "ar_timeline.png",
       "capture_sha256": "1aea4b0878181edf97ef4fb354a276526b7e71e2bf6a9259c6f715fb1e2cae3f",
-      "sha256": "dc1b69b8b8262042585cb21af5cc63147d26901f9a435f17bf4910b7248a31d3",
-      "bytes": 1254223
+      "sha256": "641957d7d340e51ce9b2a2ca158dd141a309698d84e11b0727d856fee20f3485",
+      "bytes": 1236151
     },
     {
       "file": "app-store-ipad/ar/07.png",
