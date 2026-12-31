@@ -119,7 +119,10 @@ FRAMES = [
     dict(
         capture="summary",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        # The page is taller than a phone card, so it is cut in the blank band
+        # under the room list: what shows is the countdown, the totals and the
+        # rooms. A tablet holds the whole page and is not cut.
+        bottom={"apple": (2050, 2050), "play": (1800, 1800), "ipad": (0, 0)},
         cap_en="How far the move has come, and what is left",
         cap_ar="كم تقدّم النقل، وما بقي منه",
     ),

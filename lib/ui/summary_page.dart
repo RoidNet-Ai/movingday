@@ -170,6 +170,11 @@ class SummaryPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // The count, not a bar. A household that has
+                          // finished packing draws six full bars, which is true
+                          // and tells nobody anything; the number of boxes in
+                          // each room is the thing you act on when the van is
+                          // outside.
                           Row(
                             children: [
                               Expanded(
@@ -179,23 +184,11 @@ class SummaryPage extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                '${rooms[room]!.where((b) => '${b['status'] ?? ''}'.trim().isNotEmpty).length}'
-                                ' / ${rooms[room]!.length}',
+                                s.tn('boxesCount', rooms[room]!.length),
                                 style: theme.textTheme.bodySmall
                                     ?.copyWith(color: p.inkSoft),
                               ),
                             ],
-                          ),
-                          const SizedBox(height: 6),
-                          ProgressLine(
-                            value: rooms[room]!.isEmpty
-                                ? 0
-                                : rooms[room]!
-                                        .where((b) =>
-                                            '${b['status'] ?? ''}'.trim().isNotEmpty)
-                                        .length /
-                                    rooms[room]!.length,
-                            height: 6,
                           ),
                         ],
                       ),
