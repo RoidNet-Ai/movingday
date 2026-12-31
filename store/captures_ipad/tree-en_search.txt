@@ -86,16 +86,16 @@ text: Running out of free boxes
 text: Watch one short ad and five more boxes are yours for this move. Pro removes the ads and the limit.
 text: Watch an ad for 5 boxes
 text: K-03
-text: 21 Dec 2026 · Kitchen
+text: 7 Jan 2027 · Kitchen
 text: K-04
 text: $70
 text: K-01
-text: 20 Dec 2026 · Kitchen
+text: 6 Jan 2027 · Kitchen
 text: $120
 text: K-02
 text: $80
 text: K-05
-text: 18 Dec 2026 · Kitchen
+text: 4 Jan 2027 · Kitchen
 text: $45
 text: Export CSV
 text: Export PDF

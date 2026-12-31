@@ -51,17 +51,17 @@ RootWidget
                                                                                               DefaultSelectionStyle
                                                                                                 ScaffoldMessenger
                                                                                                   DefaultSelectionStyle
-                                                                                                    ColoredBox
-                                                                                                      Column
-                                                                                                        Expanded
-                                                                                                          FocusScope
-                                                                                                            Semantics
-                                                                                                              Navigator
-                                                                                                                HeroControllerScope
-                                                                                                                  NotificationListener<NavigationNotification>
-                                                                                                                    Listener
-                                                                                                                      AbsorbPointer
-                                                                                                                        FocusTraversalGroup
+                                                                                                    Directionality
+                                                                                                      ColoredBox
+                                                                                                        Column
+                                                                                                          Expanded
+                                                                                                            FocusScope
+                                                                                                              Semantics
+                                                                                                                Navigator
+                                                                                                                  HeroControllerScope
+                                                                                                                    NotificationListener<NavigationNotification>
+                                                                                                                      Listener
+                                                                                                                        AbsorbPointer
 root: RoidApp
 error-widget: absent
 text: سجلاتك

@@ -76,16 +76,16 @@ text: Boxes
 text: 24
 text: Tasks done
 text: 3 of 20 Delivered
-text: 24 of 89 {what}
+text: 24 of 89 Tasks done
 text: Next up
 text: O-04
-text: 16 Dec 2026
+text: 2 Jan 2027
 text: BA-01
-text: 17 Dec 2026
+text: 3 Jan 2027
 text: K-05
-text: 18 Dec 2026
+text: 4 Jan 2027
 text: B-03
-text: 19 Dec 2026
+text: 5 Jan 2027
 text: Room by room
 text: Living room
 text: 3 boxes

@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1842, 1800), "play": (1920, 1920), "ipad": (0, 0)},
+        bottom={"apple": (2055, 1992), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every box, and every state, counted as it happens",
         cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
@@ -68,7 +68,7 @@ FRAMES = [
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (1911, 1700), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2150, 1978), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every step until the truck leaves, dated",
         cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
     ),
@@ -92,7 +92,7 @@ FRAMES = [
         # item label itself is whole and inside the frame, ink band 1698-1744.
         # The English capture has no ink after 1828 and ends on paper at its own
         # edge, so en/03 closes on paper and ar/03 closes on the next card.
-        bottom={"apple": (2090, 2016), "play": (1920, 1900), "ipad": (0, 0)},
+        bottom={"apple": (2092, 2013), "play": (0, 0), "ipad": (0, 0)},
         cap_en="A checklist that keeps its ticks, week by week",
         cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
     ),
@@ -108,7 +108,7 @@ FRAMES = [
     dict(
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1920, 1924), "play": (1920, 1920), "ipad": (0, 0)},
+        bottom={"apple": (2181, 2188), "play": (0, 0), "ipad": (0, 0)},
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
@@ -121,7 +121,7 @@ FRAMES = [
         # The page is taller than a phone card, so it is cut in the blank band
         # under the room list: what shows is the countdown, the totals and the
         # rooms. A tablet holds the whole page and is not cut.
-        bottom={"apple": (1996, 2002), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2077, 2086), "play": (0, 0), "ipad": (0, 0)},
         cap_en="How far the move has come, and what is left",
         cap_ar="كم تقدّم النقل، وما بقي منه",
     ),
@@ -134,7 +134,7 @@ FRAMES = [
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         # No cut: the buckets now hold up to eight rows instead of five, so the
         # band the old crop sat in is not the band this page has any more.
-        bottom={"apple": (2095, 2095), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2182, 2174), "play": (0, 0), "ipad": (0, 0)},
         cap_en="What leaves this week, what is overdue, and what is delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
     ),
@@ -144,7 +144,7 @@ FRAMES = [
     dict(
         capture="chapter_b",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2127, 2086), "play": (0, 0), "ipad": (0, 0)},
         cap_en="The next phase of the checklist, step by step",
         cap_ar="المرحلة التالية من القائمة، خطوة بخطوة",
     ),
@@ -155,14 +155,14 @@ FRAMES = [
     dict(
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2105, 2092), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Type a room, see only its boxes",
         cap_ar="اكتب الغرفة، ولا ترَ إلا صناديقها",
     ),
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2060, 2060), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2147, 2150), "play": (0, 0), "ipad": (0, 0)},
         cap_en="A box opened: what is inside it, where it goes, and its label",
         cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
     ),
@@ -170,7 +170,7 @@ FRAMES = [
     dict(
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1746, 1687), "play": (1680, 1680), "ipad": (0, 0)},
+        bottom={"apple": (2063, 2044), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Plan the whole move in one place",
         cap_ar="خطّط لنقل كامل من مكان واحد",
     ),
