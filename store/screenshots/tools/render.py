@@ -181,9 +181,18 @@ def frame(shot_cfg, lang, out, profile="apple"):
     from PIL import Image as _Image
     _w, _h = _Image.open(src).size
     _scale = canvas2.PROFILES[profile]["phone_scale"]
-    card_h = int(round(_h * 396.0 / _w * _scale))
+    # A frame may narrow its own phone. The only legal cut is a page-level paper
+    # row between two cards - a cut inside a card body slices the card even when
+    # no text is hit - and on a page whose cards run past the canvas height the
+    # choice is a narrower phone or a shorter crop. A shorter crop is the thing
+    # being removed, so the phone narrows instead, and the config says by how
+    # much. Everything else keeps the profile's own width.
+    phone_w = 396
+    if profile == "apple" and shot_cfg.get("phone"):
+        phone_w = pick(shot_cfg["phone"], profile, lang)
+    card_h = int(round(_h * float(phone_w) / _w * _scale))
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
-             "style='display:block;width:396px'></div>" % (shift, src))
+             "style='display:block;width:%dpx'></div>" % (shift, src, int(phone_w)))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
