@@ -71,17 +71,17 @@ text: 47 items
 text: Move summary
 text: Where the move stands, in one look.
 text: Six weeks out
+text: Do this by 3 Dec 2026
 text: The move is decided by what you do before you pack a single box.
 text: 6 of 18 steps
 text: Packing without chaos
+text: Do this by 24 Dec 2026
 text: Pack one room at a time and finish it before opening the next.
 text: 3 of 9 steps
 text: Moving day
+text: Do this by 14 Jan 2027
 text: The day is logistics, not packing. Everything is already in a box.
 text: 1 of 10 steps
-text: The first week
-text: Unpack in the order you actually live, not the order you packed.
-text: 3 of 8 steps
 text: Box wall
 text: Boxes
 text: Load

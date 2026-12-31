@@ -328,6 +328,14 @@ void main() {
       final controller = await _boot(arabic: arabic);
       final key = GlobalKey();
 
+      // One move date for the whole pass, set before the first frame. It used to
+      // be set only for the summary, so the home screen, the wall, the header
+      // and the feature graphic all printed "set the date" while the summary
+      // counted down 14 days to a move the rest of the set said was not planned
+      // yet. A review is right to read that as a broken app: the screens are of
+      // one household, on one day.
+      await controller.setMoveDate(kShotBase.add(const Duration(days: 14)));
+
       // Framework assertions raised while a screen is drawn are drained: this
       // file writes pictures, it does not police the app.
       void drain() {
@@ -625,10 +633,8 @@ void main() {
       await shot('wall');
 
       // The move summary: days left, boxes packed, tasks done, room by room.
-      // The move date is set for this frame only, so the countdown is a real
-      // number and the screens shot before it keep the layout they were
-      // measured on.
-      await controller.setMoveDate(kShotBase.add(const Duration(days: 14)));
+      // The date it counts down to was set before the first frame, so this page
+      // agrees with the home screen, the wall and the graphics.
       await pumpPage(const SummaryPage());
       drain();
       await shot('summary');

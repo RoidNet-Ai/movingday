@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2055, 1992), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2055, 2035), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every box, and every state, counted as it happens",
         cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
     ),
@@ -68,7 +68,7 @@ FRAMES = [
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (2145, 1978), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2145, 2015), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every step until the truck leaves, dated",
         cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
     ),
@@ -195,4 +195,18 @@ FEATURE = {
     "promise_ar": "الصناديق والغرف التي تذهب إليها وقائمة الخطوات التي تُخرجك",
     "sub_en": "Every box labelled, every task dated, nothing left behind",
     "sub_ar": "كل صندوق مسمّى وكل مهمة بتاريخ، ولا شيء يُنسى",
+}
+
+# The 3840x2560 search banner: the search screen with the values hidden, which
+# is the screen a search result should show. It is cut from the search capture
+# as it is, because that frame is already the window this banner wants - five
+# kitchen boxes, no amounts, no ad.
+SEARCH = {
+    "capture": "search",
+    "offset": 0,
+    "bottom": 0,
+    "promise_en": "Type a room, see only its boxes",
+    "promise_ar": "اكتب الغرفة، ولا ترَ إلا صناديقها",
+    "sub_en": "The boxes in that room, and nothing else on the screen",
+    "sub_ar": "صناديق الغرفة وحدها، ولا شيء آخر على الشاشة",
 }
