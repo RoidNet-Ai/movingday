@@ -276,8 +276,9 @@ class _RootShellState extends State<RootShell> {
       BuildContext context, List<String> labels, int slots) {
     if (labels.isEmpty || slots <= 0) return 1;
     final theme = Theme.of(context);
-    final style =
-        theme.navigationBarTheme.labelTextStyle ?? theme.textTheme.labelMedium;
+    final style = theme.navigationBarTheme.labelTextStyle
+            ?.resolve(const <WidgetState>{}) ??
+        theme.textTheme.labelMedium;
     final screen = MediaQuery.sizeOf(context).width;
     final width = screen < _contentMaxWidth ? screen : _contentMaxWidth;
     // The bar leaves a gap between slots; 0.88 of an even share is what a label
