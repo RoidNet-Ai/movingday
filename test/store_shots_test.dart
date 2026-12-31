@@ -765,6 +765,23 @@ void main() {
       // whole timeline fits one screen, and an unconditional jump would move it
       // a hundred pixels and write a second picture that is the same screen.
       if (position.maxScrollExtent > 100) {
+        // A drag is a distance, not a position. On a taller viewport it passes
+        // more rows and K-05 is no longer built, so the finder below found
+        // nothing at 1900 and 2032 where it found the row at 1920 - the run
+        // stopped here and every capture after it was never written. Walk the
+        // list from its own top until the row exists, so the row is the row on
+        // every pass whatever its height.
+        if (find.text('K-05').evaluate().isEmpty) {
+          position.jumpTo(0);
+          await tester.pump();
+          for (var step = 0;
+              step < 80 && find.text('K-05').evaluate().isEmpty;
+              step++) {
+            position.jumpTo(
+                (position.pixels + 120).clamp(0.0, position.maxScrollExtent));
+            await tester.pump();
+          }
+        }
         final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
         final rowTop = tester.getTopLeft(find.text('K-05')).dy;
         position.jumpTo((position.pixels + (rowTop - listViewport))
