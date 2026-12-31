@@ -165,7 +165,7 @@ FRAMES = [
         # 2115 is that paper, and at 396 the whole window fills the canvas. Play
         # shows the same page whole, which is 9:16 exactly and ends on the paper
         # under the Later card.
-        bottom={"apple": (2115, 2115), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2160, 2160), "play": (0, 0), "ipad": (0, 0)},
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
