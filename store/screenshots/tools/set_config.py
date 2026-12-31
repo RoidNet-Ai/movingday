@@ -34,7 +34,7 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "91c0ae4",
+    "captures_commit": "29a3dde",
 }
 
 # One entry per frame. capture/offset/bottom take either one value or a dict
@@ -47,9 +47,13 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2055, 2035), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Every box, and every state, counted as it happens",
-        cap_ar="كل صندوق، وكل حالة، محسوبة أولاً بأول",
+        bottom={"apple": (1817, 1918), "play": (0, 0), "ipad": (0, 0)},
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="Every box on one wall",
+        cap_ar="كل صندوق على جدار واحد",
     ),
     # The guide, from the top of its page: the page title, then the four runs of
     # steps with their progress. The card starts at a header, not in the middle
@@ -68,9 +72,13 @@ FRAMES = [
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (2145, 2015), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Every step until the truck leaves, dated",
-        cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
+        bottom={"apple": (1838, 1631), "play": (0, 0), "ipad": (0, 0)},
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="Rooms, and the boxes in each",
+        cap_ar="الغرف، وصناديق كل غرفة",
     ),
     # The moving guide: the first step opened with its tasks ticked, the rest
     # still to come. The ticks are the point of the frame. Measured at 790d648:
@@ -92,9 +100,13 @@ FRAMES = [
         # item label itself is whole and inside the frame, ink band 1698-1744.
         # The English capture has no ink after 1828 and ends on paper at its own
         # edge, so en/03 closes on paper and ar/03 closes on the next card.
-        bottom={"apple": (2092, 2013), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A checklist that keeps its ticks, week by week",
-        cap_ar="قائمة خطوات تحفظ ما أنجزته، أسبوعاً بأسبوع",
+        bottom={"apple": (2090, 2015), "play": (0, 0), "ipad": (0, 0)},
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="The checklist, step by step",
+        cap_ar="القائمة، خطوة بخطوة",
     ),
     # The box form filled in: label, room, status, and the note written as the
     # box was sealed. Both stores open on the sheet's own first row, so the
@@ -108,9 +120,16 @@ FRAMES = [
     dict(
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2181, 2188), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A box written up as it is sealed, before it reaches the van",
-        cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        phone=(338, 338),
+        # The whole page, uncut. This form is one card from its heading to its
+        # save button: the only paper rows on it are above the heading and below
+        # the button, so any interior cut either slices a field or leaves a card
+        # a third of the canvas tall. Shown whole, nothing is clipped - the save
+        # button and the footer both sit inside the card - so the phone narrows
+        # to fit the page instead of the crop shortening.
+        cap_en="Write up a box before you seal it",
+        cap_ar="اكتب ما في الصندوق قبل إغلاقه",
     ),
     # The move summary: days left, boxes packed, tasks done, room by room. The
     # page is shot whole - nothing on it is a value, so nothing has to be cut
@@ -121,22 +140,34 @@ FRAMES = [
         # The page is taller than a phone card, so it is cut in the blank band
         # under the room list: what shows is the countdown, the totals and the
         # rooms. A tablet holds the whole page and is not cut.
-        bottom={"apple": (2077, 2086), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="How far the move has come, and what is left",
-        cap_ar="كم تقدّم النقل، وما بقي منه",
+        bottom={"apple": (1682, 1682), "play": (0, 0), "ipad": (0, 0)},
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="How far you have come",
+        cap_ar="كم بقي، وكم أُنجز",
     ),
 
     # The moving timeline: the dated groups the app builds from the boxes' own
     # dates, with the counts at the top. Cropped in the blank band under the
     # last group that fits; the iPad frame takes no crop.
     dict(
-        capture="timeline",
+        # The scrolled shot, except on a tablet: the iPad page is tall enough
+        # that there is nothing to scroll, so its timeline_b is the same screen
+        # and the tablet frame reads the plain shot.
+        capture={"apple": "timeline_b", "play": "timeline_b", "ipad": "timeline"},
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        # No cut: the buckets now hold up to eight rows instead of five, so the
-        # band the old crop sat in is not the band this page has any more.
-        bottom={"apple": (2182, 2174), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="What leaves this week, what is overdue, and what is delivered",
-        cap_ar="ما يخرج هذا الأسبوع، وما تأخر، وما وصل",
+        # The unscrolled timeline ends with the list card's own bottom border
+        # clipping its last row, so no crop of it both fills a frame and ends
+        # between two cards. Scrolled, the "Needed this week" card ends at 882
+        # and the "Later" card ends at 2109 with page paper under it: the cut at
+        # 2115 is that paper, and at 396 the whole window fills the canvas. Play
+        # shows the same page whole, which is 9:16 exactly and ends on the paper
+        # under the Later card.
+        bottom={"apple": (2160, 2160), "play": (0, 0), "ipad": (0, 0)},
+        cap_en="This week, overdue, delivered",
+        cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
     # A later chapter, its first step open. The set used to carry the box wall
     # twice under two captions - Muse caught it - and a second chapter is a
@@ -148,9 +179,14 @@ FRAMES = [
         # open steps make a taller page than five closed rows, and the old cut
         # at 2086 landed inside the third step's last line. Measured on the
         # capture from 8ea9cb7, in the blank band under it (2094-2161).
-        bottom={"apple": (2127, 2120), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="The next phase of the checklist, step by step",
-        cap_ar="المرحلة التالية من القائمة، خطوة بخطوة",
+        bottom={"apple": (1268, 1956), "play": (0, 0), "ipad": (0, 0)},
+        phone=(396, 396),
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="The next phase of the checklist",
+        cap_ar="المرحلة التالية من القائمة",
     ),
     # Search with the values hidden. A moving app is opened in front of movers
     # and neighbours, so the amounts are off on this screen, and a search frame
@@ -159,24 +195,40 @@ FRAMES = [
     dict(
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2036, 2140), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Type a room, see only its boxes",
-        cap_ar="اكتب الغرفة، ولا ترَ إلا صناديقها",
+        bottom={"apple": (1241, 2138), "play": (0, 0), "ipad": (0, 0)},
+        phone=(396, 396),
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="Type a room, see its boxes",
+        cap_ar="اكتب الغرفة، ترَ صناديقها",
     ),
     dict(
         capture="detail",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2147, 2150), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="A box opened: what is inside it, where it goes, and its label",
-        cap_ar="صندوق مفتوح: ما بداخله، وإلى أين يذهب، وملصقه",
+        bottom={"apple": (1601, 1601), "play": (0, 0), "ipad": (0, 0)},
+        # A cut is legal only between two cards; where this page has no such
+        # row above the canvas cap, the whole screen is shown and the phone
+        # narrows to fit it.
+        # The phone narrows so this cut can sit in a page-level paper row.
+        cap_en="One box, all its details",
+        cap_ar="صندوق واحد بكل تفاصيله",
+        # Play carries eight frames; this screen and the first run are the two
+        # it leaves out.
+        no_play=True,
     ),
     # The first run: what the app promises before anything else is on screen.
     dict(
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2063, 2044), "play": (0, 0), "ipad": (0, 0)},
-        cap_en="Plan the whole move in one place",
-        cap_ar="خطّط لنقل كامل من مكان واحد",
+        # One illustration page with no card to slice, so the whole screen is
+        # shown and the phone narrows to fit it.
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        phone=(292, 292),
+        cap_en="Start with the first step",
+        cap_ar="ابدأ من أول خطوة",
+        no_play=True,
     ),
 ]
 

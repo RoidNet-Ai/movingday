@@ -64,7 +64,6 @@ RootWidget
                                                                                                                         Overlay
 root: AppScope
 error-widget: absent
-text: الإعداد
 text: اللغة
 text: لغة الهاتف
 text: English
@@ -85,8 +84,11 @@ text: افتح النسخة الكاملة
 text: استعادة المشتريات
 text: الخصوصية
 text: كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة.
+text: تواصل معنا
+text: تواصل عبر واتساب
+text: قيّم التطبيق
 text: عن التطبيق
 text: الإصدار
-text: 1.0.0
+text: 1.0.1
 text: Package
 text: com.roidnet.movingday

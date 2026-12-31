@@ -86,11 +86,9 @@ text: Unlock Pro
 text: Restore purchases
 text: Privacy
 text: Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. Ads are served by Google and are off if you unlock Pro.
-text: About
-text: Version
-text: 1.0.0
-text: Package
-text: com.roidnet.movingday
+text: Contact us
+text: Email support
+text: Rate the app
 text: Box wall
 text: Boxes
 text: Guide
