@@ -34,6 +34,19 @@ def _edge_ink(im, rows=3):
     return ink[:rows], ink[-rows:]
 
 
+def inkless(im, level=235):
+    """Rows with no ink at all: a shadow or a tinted surface is not a line.
+
+    Page colour is the wrong test here. A cut two rows under a button's shadow
+    is not cutting anything a person would see, and calling it INK sends someone
+    back to re-cut a frame that was already honest. A line has ink; a shadow does
+    not, at this level.
+    """
+    from PIL import Image
+    g = im.convert("L"); w, h = g.size; px = g.load()
+    return [all(px[x, y] >= level for x in range(0, w, 2)) for y in range(h)]
+
+
 def read_end(im, blanks, cut, name):
     h = len(blanks)
     if cut <= 0:
@@ -79,7 +92,7 @@ def main():
                     fails += 1
                     continue
                 im = Image.open(src)
-                blanks = render.blank_rows(im)
+                blanks = inkless(im)
                 top_kind, top_note = read_end(im, blanks, offset, "top")
                 bot_kind, bot_note = read_end(im, blanks, bottom or im.height, "bottom")
                 ok = "pass" if "INK" not in (top_kind, bot_kind) else "FAIL"

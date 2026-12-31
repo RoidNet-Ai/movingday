@@ -26,8 +26,14 @@ PROFILES = {
     # frame can show: the whole screen has to fit inside the canvas.
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
-                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=754,
-                 phone_scale=754/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
+                 # 746, not 754: the English Play listing is shot at 1080x2032,
+                 # and a whole 2032-row screen needs 1404 px of card where this
+                 # canvas has 1405 at its tallest caption. 754 put the card 14 px
+                 # over, which the render refuses rather than clips. The eight
+                 # pixels come off the card's width, not off the screen: every
+                 # frame still shows its capture whole or cut on a paper row.
+                 sub_gap=56, head_gap=77, phone_inset=48, phone_w=746,
+                 phone_scale=746/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800),
     # The iPad frame: 2064x2752, the 13-inch portrait size App Store Connect
     # asks for. A tablet capture is 2064x2752, so at 396 CSS px wide it is 528
     # CSS px tall; at scale s the card is 528*s. The canvas is 2752 and the card

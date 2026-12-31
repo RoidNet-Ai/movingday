@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2026-12-31T23:42:36+03:00",
+  "built_at": "2027-01-01T00:28:52+03:00",
   "head": "29a3dde",
   "head_short": "29a3dde",
-  "repo_head": "90e3977815ed02a066d65f5bcafa52317a1e69e0",
+  "repo_head": "6676fbd7350dbf58ac1e8dfda9b7eabceab83955",
   "captures_commit": "29a3dde",
   "captures_dir": "store/captures",
   "frame_count": 22,
@@ -14,11 +14,11 @@
       "lang": "en",
       "capture": "home",
       "offset": 0,
-      "bottom": 1727,
+      "bottom": 1820,
       "capture_file": "en_home.png",
       "capture_sha256": "37ba5539344dd05b2115201db4096521cfd69b347faa2faaab90ec2f460fa8f7",
-      "sha256": "7a90de3f1881352210c4c00866442cda7eb2ccd540427e54561907aea2db4a5c",
-      "bytes": 640265
+      "sha256": "444002b026e2ac52f930f6356879762639d495bbe3a8964d1c4a9f012600597b",
+      "bytes": 643708
     },
     {
       "file": "google-play/en/02.png",
@@ -29,8 +29,8 @@
       "bottom": 0,
       "capture_file": "en_library.png",
       "capture_sha256": "69f2c5f644de47ca2c033e4ccb47d5cb15b73a2a0310a76f78979c45de4434f1",
-      "sha256": "23f4f0c19f924425172d31bda1b8dfe7f160e0706d75b218d9434cdbea62ff25",
-      "bytes": 656495
+      "sha256": "0ab7e3f3a1817840652d90eab924cf64841b94cded0a40b99679d1fcbf576d77",
+      "bytes": 650527
     },
     {
       "file": "google-play/en/03.png",
@@ -41,8 +41,8 @@
       "bottom": 1913,
       "capture_file": "en_chapter.png",
       "capture_sha256": "03c397dfeadec7cbda8ca30fab5a81ccd28f719b06c835b5cb983974a63c95ac",
-      "sha256": "9f20a4b9253ebee666bd77183d3caf86d33fa871e32a6e244ebe3ef533a49e07",
-      "bytes": 662650
+      "sha256": "344d920a30f8cc9d6259d8293e99be3a58de3346f6ffcbba9c2e63bbde54a03c",
+      "bytes": 666316
     },
     {
       "file": "google-play/en/04.png",
@@ -53,8 +53,8 @@
       "bottom": 0,
       "capture_file": "en_editor.png",
       "capture_sha256": "74b86eb565a56538d480b383be37faf23c4ffd0a954a0e9263eba32d9a63e916",
-      "sha256": "090512c08bb21f7459fad9e33a0e48fcbe6b0ddfa3ebc925741735dc4ddb8c1d",
-      "bytes": 583687
+      "sha256": "825e60143164aeee887d987b1c51104a70e4e660494e86fd1c74421ca156fc15",
+      "bytes": 583429
     },
     {
       "file": "google-play/en/05.png",
@@ -65,8 +65,8 @@
       "bottom": 0,
       "capture_file": "en_summary.png",
       "capture_sha256": "10eb36d39870025f031ea04e64f1bb0716deb30e029cd56b2d026de1f095fe5d",
-      "sha256": "c98702b2a14060b9dc19b363f94f329a10fb520f4869c959676901122f835f70",
-      "bytes": 605302
+      "sha256": "a9e6f95a7039f07193e3459a52764cdeb23061e4d6661636d359bcfc15562360",
+      "bytes": 606637
     },
     {
       "file": "google-play/en/06.png",
@@ -77,8 +77,8 @@
       "bottom": 0,
       "capture_file": "en_timeline_b.png",
       "capture_sha256": "0d29c551762b058c76326ee64c4a82141f7802dd591d38ed0bddb2792dbd7b08",
-      "sha256": "ea33cce787b35a5cfacc23eb0e0f0867094ede92b2d2331172299c0d51543660",
-      "bytes": 622188
+      "sha256": "406526ad876351f1c80e63b8cd24f12b67b013055abc22cc949971fb84a747a0",
+      "bytes": 624901
     },
     {
       "file": "google-play/en/07.png",
@@ -89,8 +89,8 @@
       "bottom": 0,
       "capture_file": "en_chapter_b.png",
       "capture_sha256": "047022bb1d4cd3617a265b6dac4b663d9117a56f408fe931a27f7d2df69c4351",
-      "sha256": "0e7d858d0b02840a2a5edbe2fadf6ebb557f1cea055d8996aac803bcad8783f8",
-      "bytes": 705775
+      "sha256": "00112a85e878b7ed2dcf83fae2478305627c9c451808e79054e6afe6f6b4d8a6",
+      "bytes": 696306
     },
     {
       "file": "google-play/en/08.png",
@@ -101,8 +101,8 @@
       "bottom": 0,
       "capture_file": "en_search.png",
       "capture_sha256": "8a0bb6436c059794409f86e2acd716157869618d8a0c03df4ccd14065f0ed2e9",
-      "sha256": "83f398b1ecbe055cc95efd1a1383c3536ac3ce7d249ebe6ceaa7957975f27107",
-      "bytes": 607061
+      "sha256": "bbe76979196361be7f1a8a4442ac2123fee81ed6386fe1ae05c51e7c9f4813f2",
+      "bytes": 601887
     },
     {
       "file": "google-play/ar/01.png",
@@ -113,8 +113,8 @@
       "bottom": 1727,
       "capture_file": "ar_home.png",
       "capture_sha256": "2e293a041eaf601196ca553828158a53b8c80333da10c9e806b798a104941b4d",
-      "sha256": "820006c80533fb12502e033973f0fcceba0daa36d0f87f2631942a2199920054",
-      "bytes": 620006
+      "sha256": "7096974768e71dd5390fd135dea6e2f6e9077a28a573e2ae0c7bd1dab6d0c976",
+      "bytes": 621626
     },
     {
       "file": "google-play/ar/02.png",
@@ -125,8 +125,8 @@
       "bottom": 0,
       "capture_file": "ar_library.png",
       "capture_sha256": "9e4eb39e78a00ccb41513ed9629da321cb53481f4dfd4aacbe3b8666aa12f39f",
-      "sha256": "ca71a1f3a63e231c2147b3b113db3a90fc70f1964d3359ca21052c894a103330",
-      "bytes": 613989
+      "sha256": "a655ad9fe446a394cbeec18cefec645760d26b9dad7dca5f62ec10bda70d300f",
+      "bytes": 619507
     },
     {
       "file": "google-play/ar/03.png",
@@ -137,8 +137,8 @@
       "bottom": 1895,
       "capture_file": "ar_chapter.png",
       "capture_sha256": "3e131766813a9b70818d104ce503206049dda6660b4862964818c65aa322548c",
-      "sha256": "530d1e8387466cd694a43910c37ad1f0516a56da42bbdf7f39a52251f30b8a6c",
-      "bytes": 616212
+      "sha256": "c6489b6b0add381d5f506de336f96f4e22ee080a38093229e9e305d0ca960543",
+      "bytes": 621645
     },
     {
       "file": "google-play/ar/04.png",
@@ -149,8 +149,8 @@
       "bottom": 0,
       "capture_file": "ar_editor.png",
       "capture_sha256": "50afdbaa877de861f5c4a3fc77444bfbeaa8a204c54a2409470960aaaf7d362a",
-      "sha256": "cadf47bf5003db29d40b47ec06f9bb4f3d56c17badd891b3cdce8d29d05efdb4",
-      "bytes": 562427
+      "sha256": "50d532eeeeda75c4f1705c067b25c4fc5a4d9368c80daae8129dbdcdc461bbd9",
+      "bytes": 567682
     },
     {
       "file": "google-play/ar/05.png",
@@ -161,8 +161,8 @@
       "bottom": 1680,
       "capture_file": "ar_summary.png",
       "capture_sha256": "4ef09ba13963fb521a42abeaf8b6378c31df2403b08cb3214adca5925d9f3290",
-      "sha256": "0343d1f2bd4095c3bb4ed4b283ce6427d5ff6b5badd2799f0e6f5cd9548533ea",
-      "bytes": 602673
+      "sha256": "078d70542b4af08e24bea69cbb0d2abdfe1accdd237150e2d673977ef5391e41",
+      "bytes": 605437
     },
     {
       "file": "google-play/ar/06.png",
@@ -173,8 +173,8 @@
       "bottom": 0,
       "capture_file": "ar_timeline_b.png",
       "capture_sha256": "f37bc3383311d24c2d177fe6de5156d7b9c471d49bc4ec716f2ba4cfdc781493",
-      "sha256": "d1ea854703e9be17a3ef336e498fa3647999c5859ee7501f6d5857670ff60008",
-      "bytes": 604597
+      "sha256": "ee019d541675bd32dd90dda9fd72d13747f8f06bae29cc189d408a6b23b7949b",
+      "bytes": 608441
     },
     {
       "file": "google-play/ar/07.png",
@@ -185,8 +185,8 @@
       "bottom": 0,
       "capture_file": "ar_chapter_b.png",
       "capture_sha256": "bd8ff4722db4f4c341d6a30603ee7b3e9eb325d9177146bbb818201d35a92e0a",
-      "sha256": "cff17c6ccec59e811e0987a3f5d007819e117b0e2a72e2fc973a451536f9669a",
-      "bytes": 633526
+      "sha256": "aa967b14183780ec582b91e5bb25380ea52ef8723ec1996cf2de3e20ef58f40d",
+      "bytes": 637536
     },
     {
       "file": "google-play/ar/08.png",
@@ -197,8 +197,8 @@
       "bottom": 0,
       "capture_file": "ar_search.png",
       "capture_sha256": "465336b245b3ce0497a82d554b67a1d697c403daa5035ea1da5303c909e6e252",
-      "sha256": "acf0a2f294c245d1612fa8055af89a5dd847c95f956445a8ebdc8f21a444fb7a",
-      "bytes": 582049
+      "sha256": "ab9218851fd13909905005eefe4c0a5d1825ee623d9423a6aece9a0b33956167",
+      "bytes": 585783
     },
     {
       "file": "graphics/en/feature.png",
@@ -228,15 +228,15 @@
       "file": "app-store-header/en/header.png",
       "store": "header",
       "lang": "en",
-      "sha256": "898f7c1a1148775fd5e9317a75f15ca8a31cc3ad932219dfda716e415d354adc",
-      "bytes": 1611739
+      "sha256": "5d120e52bd85e86a74699dd9407bfe185e572ec8817572c373211a34a5ed7691",
+      "bytes": 1728588
     },
     {
       "file": "app-store-header/ar/header.png",
       "store": "header",
       "lang": "ar",
-      "sha256": "b7bef6c4e9663cc35ea63014a94ab981d6a46e67ba5661611b66ed9d0bb455a5",
-      "bytes": 1582113
+      "sha256": "df19c9821ee21aa567ba00dee0ea746cf4530d7857d7a6d8b1e168f0df2888cb",
+      "bytes": 1707396
     },
     {
       "file": "search-ads/en/search.png",

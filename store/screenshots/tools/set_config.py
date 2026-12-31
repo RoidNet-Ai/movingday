@@ -52,7 +52,12 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1817, 1918), "play": (1727, 1727), "ipad": (0, 0)},
+        # Play's two listings are shot at two heights, so the cut is per
+        # language: English at 1080x2032 ends at 1820, the paper row under the
+        # Add button, with all five wall rows whole above it. The card needs
+        # 1,270 of the 1,405 this canvas has at its tallest caption.
+        # Arabic at 1080x1920 ends at 1727, where its wall has finished.
+        bottom={"apple": (1817, 1918), "play": (1820, 1727), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
