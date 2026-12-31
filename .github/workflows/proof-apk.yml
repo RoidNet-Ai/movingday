@@ -10,12 +10,12 @@ name: Proof APK
 #
 # Why profile by default: the app compiles its test-ad path out of a release
 # build on purpose (`proofMode` is `ADMOB_PROOF && !kReleaseMode`), so a release
-# APK cannot show the five placements at all. A proof build that cannot show the
+# APK can never carry Google's test units. A proof build that cannot show the
 # ads proves nothing about the ads, so the default here is a profile build with
 # Google's test units and the app's own allowTestAdmob switch. `mode: release`
 # builds the signed release APK, which is far smaller - R8 shrinks the dex a
-# profile build carries in full - and shows the same test ads because the build
-# passes the second, explicit ADMOB_PROOF_RELEASE flag.
+# profile build carries in full - and it carries the app's real AdMob ids, which
+# is what his test gate should see.
 
 on:
   workflow_dispatch:
@@ -84,8 +84,11 @@ jobs:
           # arm64 only: the universal APK carries both ABIs and lands near 91 MB,
           # which is past what a bot can hand over. His phones are arm64.
           if [ "${{ inputs.mode }}" = "release" ]; then
-            flutter build apk --release --target-platform android-arm64 \
-              --dart-define=ADMOB_PROOF=true --dart-define=ADMOB_PROOF_RELEASE=true
+            # The release build serves the app's real AdMob ids, so it takes the
+            # real application id too: env -u drops the proof-lane switch, and
+            # there is no longer a flag that puts test ads in a release build.
+            env -u ALLOW_TEST_ADMOB flutter build apk --release --target-platform android-arm64 \
+              --dart-define=ADMOB_PROOF=true
           else
             flutter build apk --profile --target-platform android-arm64 --dart-define=ADMOB_PROOF=true
           fi

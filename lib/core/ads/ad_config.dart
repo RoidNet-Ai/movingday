@@ -16,16 +16,13 @@ class AdConfig {
   /// Proof builds may serve Google's public test ads so a device can prove the
   /// ad path end to end.
   ///
-  /// Two flags, not one. A profile build takes ADMOB_PROOF alone. A release
-  /// build - the only shape small enough to hand someone as a file - needs
-  /// ADMOB_PROOF_RELEASE as well, a name that says out loud what it is doing.
-  /// So the original guarantee still holds: a release build that carries
-  /// ADMOB_PROOF and nothing else serves no test ads, because the extra flag is
-  /// a compile-time constant that is absent unless a build passes it. The
-  /// Android side has the same rule already: a release build that resolves to
-  /// Google's test publisher fails in Gradle unless allowTestAdmob is passed.
-  static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF') &&
-      (!kReleaseMode || bool.fromEnvironment('ADMOB_PROOF_RELEASE'));
+  /// One rule, and it has no second door. A proof build is a debug or profile
+  /// build; a release build serves no test ads at all, because a release build
+  /// is the one that can reach a store. The condition is a compile-time
+  /// constant ANDed with kReleaseMode, so in a release build the test units are
+  /// not merely unused, they are compiled out. There is deliberately no flag
+  /// that turns them back on for a release.
+  static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
 
   /// Every banner in this engine asks for non-personalised ads, because the
   /// store listing declares no tracking and no ATT prompt. A default
