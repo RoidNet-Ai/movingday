@@ -121,7 +121,9 @@ FRAMES = [
         capture="editor",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        phone=(338, 338),
+        # 320 is the widest the whole page fits with paper under the card: at 338
+        # the card ran off the canvas edge with no bottom border and no margin.
+        phone=(320, 320),
         # The whole page, uncut. This form is one card from its heading to its
         # save button: the only paper rows on it are above the heading and below
         # the button, so any interior cut either slices a field or leaves a card
@@ -157,7 +159,12 @@ FRAMES = [
         # that there is nothing to scroll, so its timeline_b is the same screen
         # and the tablet frame reads the plain shot.
         capture={"apple": "timeline_b", "play": "timeline_b", "ipad": "timeline"},
-        offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        # The tablet opens above its first card and stops in the paper under the
+        # last one, so the page fills the card and the counts row - which prints
+        # "0 Overdue", a zero state her rules ban outright - is out of the crop.
+        # Starting below that card instead left a third of the tablet frame
+        # empty, which is the other rule this set has to meet.
+        offset={"apple": (0, 0), "play": (0, 0), "ipad": (584, 584)},
         # The unscrolled timeline ends with the list card's own bottom border
         # clipping its last row, so no crop of it both fills a frame and ends
         # between two cards. Scrolled, the "Needed this week" card ends at 882
@@ -165,7 +172,11 @@ FRAMES = [
         # 2115 is that paper, and at 396 the whole window fills the canvas. Play
         # shows the same page whole, which is 9:16 exactly and ends on the paper
         # under the Later card.
-        bottom={"apple": (2160, 2160), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2300, 2300), "play": (0, 0), "ipad": (2603, 2603)},
+        # 2300 is the end of the paper band under the Later card, so the frame
+        # ends in paper with a real margin instead of running the card into the
+        # canvas edge; 375 is the widest phone that still fits that crop.
+        phone=(375, 375),
         cap_en="This week, overdue, delivered",
         cap_ar="ما يخرج هذا الأسبوع، وما تأخر",
     ),
@@ -195,8 +206,11 @@ FRAMES = [
     dict(
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1241, 2138), "play": (0, 0), "ipad": (0, 0)},
-        phone=(396, 396),
+        # The English cut used to stop at 1241, in the gap above the results
+        # card: the frame showed "5 Your records" and none of the five rows. The
+        # results card ends at 2237 and 2300 is the paper under it.
+        bottom={"apple": (2300, 2138), "play": (0, 0), "ipad": (0, 0)},
+        phone=(360, 360),
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.

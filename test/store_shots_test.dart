@@ -679,7 +679,16 @@ void main() {
       // chapter_b repeat their pages: the top frame cuts the last row inside
       // its card, so no crop of it both fills a store frame and ends between
       // two cards. This deeper window ends under a whole card instead.
-      await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+      // The drag is in logical pixels, and the rows are not the same height on
+      // every pass: the 9:16 phone is 360 points wide against the 6.7-inch
+      // pass's 390, so the same 900 pixels passes about seven more rows and the
+      // Play frame opened five rows below the Apple one, on a single row and
+      // "and 4 more". The distance is scaled to the viewport width so both
+      // passes open on the same row.
+      final dragLogical = tester.view.physicalSize.width /
+          tester.view.devicePixelRatio;
+      final timelineDrag = -(900 * dragLogical / 390).roundToDouble();
+      await tester.drag(find.byType(ListView).first, Offset(0, timelineDrag));
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       // Only where the page actually scrolled: on the iPad pass the whole
