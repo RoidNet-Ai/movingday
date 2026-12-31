@@ -56,6 +56,10 @@ jobs:
       # 84 became 102. The scrolled timeline_b adds one per language per pass:
       # 34 per pass became 36, so 102 became 108.
       expected_captures: '108'
+      # timeline_b is new in every pass and not committed yet: name its PNG
+      # and tree evidence so the guard knows the extra files are declared,
+      # not stray. Omar commits the captures with the set.
+      allow_new: 'en_timeline_b.png,ar_timeline_b.png,tree-en_timeline_b.txt,tree-ar_timeline_b.txt'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.
