@@ -45,7 +45,7 @@ jobs:
         flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play
-        --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
+        --dart-define=SHOT_SIZE=1080x1900 test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play_tall
         --dart-define=SHOT_SIZE=1080x2032 test/store_shots_test.dart
