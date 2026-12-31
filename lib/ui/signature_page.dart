@@ -82,13 +82,15 @@ class SignaturePage extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      // The add button floats in the last strip of the screen, so the list
-      // stops above it: no card can ever run under the button, at any scroll
-      // position and whatever the legend's length.
-      body: Padding(
-        padding: const EdgeInsets.only(bottom: 92),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+      // The add button floats over the bottom of the screen, so the list keeps
+      // 92 points clear for it - inside the list, not around it. Around it, the
+      // list stopped 92 points above the navigation bar and the wall's last row
+      // was clipped by that edge with an empty strip under it, which reads as a
+      // broken screen in a store frame and looked the same in the app. The
+      // reserve belongs at the end of the scroll, where it keeps the last card
+      // above the button, and nowhere else.
+      body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 92),
         children: [
           PageHeader(
             kicker: c.spec.name(arabic),
@@ -270,8 +272,7 @@ class SignaturePage extends StatelessWidget {
                 ),
             ],
           ),
-          ],
-        ),
+        ],
       ),
     );
   }
