@@ -39,26 +39,26 @@ class AdConfig {
   static const bool captureMode = bool.fromEnvironment('CAPTURE_MODE');
 
   static const String _androidAppId =
-      String.fromEnvironment('ADMOB_APP_ID_ANDROID');
-  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS');
+      String.fromEnvironment('ADMOB_APP_ID_ANDROID', defaultValue: 'ca-app-pub-1953373847953177~4611515926');
+  static const String _iosAppId = String.fromEnvironment('ADMOB_APP_ID_IOS', defaultValue: 'ca-app-pub-1953373847953177~6583761502');
   static const String _androidBanner =
-      String.fromEnvironment('ADMOB_BANNER_ANDROID');
-  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS');
+      String.fromEnvironment('ADMOB_BANNER_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1769730164');
+  static const String _iosBanner = String.fromEnvironment('ADMOB_BANNER_IOS', defaultValue: 'ca-app-pub-1953373847953177/3957598165');
   static const String _androidInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/9919682927');
   static const String _iosInterstitial =
-      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS');
+      String.fromEnvironment('ADMOB_INTERSTITIAL_IOS', defaultValue: 'ca-app-pub-1953373847953177/8231196733');
   static const String _androidAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID');
+      String.fromEnvironment('ADMOB_APP_OPEN_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/1306695731');
   static const String _iosAppOpen =
-      String.fromEnvironment('ADMOB_APP_OPEN_IOS');
+      String.fromEnvironment('ADMOB_APP_OPEN_IOS', defaultValue: 'ca-app-pub-1953373847953177/9105294702');
   static const String _androidNative =
-      String.fromEnvironment('ADMOB_NATIVE_ANDROID');
-  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS');
+      String.fromEnvironment('ADMOB_NATIVE_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/5517403485');
+  static const String _iosNative = String.fromEnvironment('ADMOB_NATIVE_IOS', defaultValue: 'ca-app-pub-1953373847953177/3106862568');
   static const String _androidRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_ANDROID');
+      String.fromEnvironment('ADMOB_REWARDED_ANDROID', defaultValue: 'ca-app-pub-1953373847953177/3413984325');
   static const String _iosRewarded =
-      String.fromEnvironment('ADMOB_REWARDED_IOS');
+      String.fromEnvironment('ADMOB_REWARDED_IOS', defaultValue: 'ca-app-pub-1953373847953177/6918115062');
 
   /// Google's public test units. Used only when [proofMode] is true, which a
   /// release build can never be.
