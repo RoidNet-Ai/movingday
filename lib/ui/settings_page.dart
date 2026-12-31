@@ -47,7 +47,7 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SectionCard(
-          title: s.t('privacyTitle'),
+          title: s.t('valuesTitle'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

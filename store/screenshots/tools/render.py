@@ -261,6 +261,50 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
 
 
 
+def apple_header(lang, out_dir):
+    """The 3840x1646 header the rest of the fleet ships to the App Store.
+
+    Same idea as the Play graphic at a different size: the app's name, one
+    promise, and a real screen cut from the same captures. Written to its own
+    directory so it is never counted as a screenshot.
+    """
+    src = cropped(capture_path(cfg.FEATURE["capture"], lang),
+                  pick_lang(cfg.FEATURE.get("offset"), lang),
+                  pick_lang(cfg.FEATURE.get("bottom"), lang), "header_" + lang)
+    p = pal()
+    rtl = lang == "ar"
+    fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
+    name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
+    promise = cfg.FEATURE["promise_en"] if lang == "en" else cfg.FEATURE["promise_ar"]
+    sub = cfg.FEATURE.get("sub_en" if lang == "en" else "sub_ar", "")
+    html = """<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8">
+<style>%s
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:3840px;height:1646px;overflow:hidden;font-family:%s}
+.g{position:relative;width:3840px;height:1646px;overflow:hidden;
+  background:linear-gradient(135deg,%s 0%%,%s 72%%,%s 100%%);color:#fff}
+.txt{position:absolute;inset-inline-start:220px;top:0;bottom:0;width:2000px;
+  display:flex;flex-direction:column;justify-content:center}
+.kicker{display:flex;align-items:center;gap:36px;margin-bottom:64px}
+.icon{width:140px;height:140px;border-radius:44px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.name{font-size:80px;font-weight:700;color:rgba(255,255,255,.95)}
+h1{font-size:150px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.sub{font-size:64px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.86);margin-top:56px}
+.dev{position:absolute;inset-inline-end:210px;top:90px;width:840px;height:1466px;
+  border-radius:80px;overflow:hidden;background:%s;box-shadow:0 60px 140px rgba(0,0,0,.35)}
+.dev img{display:block;width:840px}
+</style></head><body><div class="g">
+<div class="txt"><div class="kicker"><div class="icon">%s</div>
+<span class="name">%s</span></div><h1>%s</h1><p class="sub">%s</p></div>
+<div class="dev"><img src="file://%s"></div>
+</div></body></html>""" % (
+        lang, "rtl" if rtl else "ltr", fonts_css(rtl), fam,
+        p.primary, p.deep, darken(p.deep, 0.22), p.paper,
+        icon(MOTIFS.get(cfg.APP["motif"], "list"), 72, "#fff"), name, promise, sub, src)
+    shot(html, os.path.join(out_dir, "app-store-header", lang, "header.png"), (3840, 1646))
+
+
 FILL_ROWS = []
 
 
@@ -364,6 +408,8 @@ def main():
             # beside it. No search graphic: the frames are what a search result
             # shows, and the store tree schema keeps that banner out.
             graphics(lang, os.path.join(args.out, "graphics"))
+            made += 1
+            apple_header(lang, args.out)
             made += 1
     # The fill table, one row per frame, written by the pass that measured it.
     # A frame that was not rendered has no row; a table a program writes cannot
