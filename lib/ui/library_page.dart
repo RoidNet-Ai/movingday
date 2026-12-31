@@ -4,6 +4,7 @@ import '../app.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import 'summary_page.dart';
 import 'widgets.dart';
 
 class LibraryPage extends StatelessWidget {
@@ -33,6 +34,8 @@ class LibraryPage extends StatelessWidget {
                     tone: PillTone.quiet,
                   ),
                 ),
+                const SizedBox(height: 16),
+                const SummaryLinkCard(),
                 const SizedBox(height: 16),
                 for (final chapter in c.content.chapters) ...[
                   SectionCard(

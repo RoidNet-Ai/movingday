@@ -5,6 +5,7 @@ import '../app.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import 'record_detail.dart';
+import 'summary_page.dart';
 import '../ui/record_editor.dart';
 import 'widgets.dart';
 
@@ -140,7 +141,9 @@ class ExtraPage extends StatelessWidget {
             PageHeader(kicker: c.spec.name(arabic), title: s.t('tlTitle')),
             const SizedBox(height: 6),
             Text(s.t('tlBody'), style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
+            const SummaryLinkCard(),
+            const SizedBox(height: 16),
             if (records.isEmpty)
               SectionCard(
                 child: EmptyState(
