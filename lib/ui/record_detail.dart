@@ -182,7 +182,11 @@ class RecordDetailPage extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 9),
                         child: Row(
                           children: [
+                            // Both sides flex: a code and a subtitle side by
+                            // side at 320 points overflowed by 22, and a row
+                            // that clips its own text is worse than a short one.
                             Expanded(
+                              flex: 3,
                               child: Text(
                                 recordTitle(c, other),
                                 maxLines: 1,
@@ -191,12 +195,16 @@ class RecordDetailPage extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              recordSubtitle(c, other),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall
-                                  ?.copyWith(color: p.inkSoft),
+                            Expanded(
+                              flex: 2,
+                              child: Text(
+                                recordSubtitle(c, other),
+                                maxLines: 1,
+                                textAlign: TextAlign.end,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall
+                                    ?.copyWith(color: p.inkSoft),
+                              ),
                             ),
                           ],
                         ),
