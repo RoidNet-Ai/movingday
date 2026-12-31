@@ -98,6 +98,14 @@ text: 17
 text: 18
 text: 19
 text: 20
+text: Packed
+text: · 8
+text: On the van
+text: · 4
+text: Delivered
+text: · 3
+text: Unpacked
+text: · 5
 text: Add
 text: Boxes
 text: Guide

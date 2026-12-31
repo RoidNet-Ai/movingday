@@ -47,7 +47,7 @@ FRAMES = [
     dict(
         capture="home",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1817, 1918), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (1817, 1918), "play": (1715, 1727), "ipad": (0, 0)},
         # A cut is legal only between two cards; where this page has no such
         # row above the canvas cap, the whole screen is shown and the phone
         # narrows to fit it.
@@ -212,7 +212,7 @@ FRAMES = [
         # above the bottom while the Arabic frame filled it. 2175 is the gap
         # under the next card, which is the same point in the page for both
         # languages and puts the English frame at the same band as the Arabic.
-        bottom={"apple": (2175, 1956), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2175, 1956), "play": (1849, 1856), "ipad": (0, 0)},
         # 390 rather than 396: at 396 the English frame passed with the card's
         # rounded bottom 2px off the canvas edge. Legal, but a frame with nothing
         # to spare is the next one someone finds at 1:1.
