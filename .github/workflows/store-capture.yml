@@ -41,8 +41,15 @@ jobs:
       # size, and a tablet frame must show the app laid out for a tablet - not a
       # phone screenshot blown up. The iPad pass is 2064x2752 at 2x, the 13-inch
       # portrait size App Store Connect asks for.
+      # The harness skips a frame whose file already exists, and the capture
+      # directories are committed, so a run into a populated checkout reports
+      # success having written nothing - the stale picture then sits inside a
+      # store frame and no run at that head can reproduce it. The directories are
+      # emptied first, which is what makes every file in the artifact provably
+      # this run's output.
       capture_command: >-
-        flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+        rm -rf store/captures store/captures_play store/captures_ipad store/captures_tall
+        && flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play
         --dart-define=SHOT_SIZE=1080x1920 test/store_shots_test.dart
