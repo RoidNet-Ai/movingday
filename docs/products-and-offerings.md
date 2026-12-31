@@ -46,7 +46,17 @@ and on writes.
 
 `com.roidnet.movingday.pro_lifetime_discount` reads `MISSING_METADATA` in App
 Store Connect: it has its localizations and its prices, and what it still wants
-is the App Store review screenshot. It has to come from the app's real purchase
-screen. The repo has no capture of that screen (the capture lane covers home,
-timeline, boxes, records, settings and tools, not the paywall), so it has to be
-taken on a device or by adding the paywall to the capture lane.
+is the App Store review screenshot.
+
+It has to be a real capture of the purchase screen, at one of the sizes Apple
+accepts for an in-app purchase review screenshot (640x920, 640x960, 640x1136,
+750x1334, 1242x2208 or 2208x1242). A drawn or composed stand-in is rejected and
+costs a submission cycle.
+
+Where it comes from: the phone trial. The release gate already puts the build in
+Muhammad's hands before anything is submitted, and the purchase screen is one of
+the things he sees, so one screenshot from that trial is the whole fix. The repo
+has no capture of that screen and the capture lane does not reach it: it covers
+home, timeline, boxes, records, search, settings and tools, and `en_wall`/`ar_wall`
+are the box-wall feature, not the paywall. Do not go looking through
+`store/captures` for it again.
