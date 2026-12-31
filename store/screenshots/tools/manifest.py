@@ -237,8 +237,14 @@ def _graphic_spec(name, lang):
 
 def write(out, root):
     entries = []
-    for store_dir, store in (("app-store", "apple"), ("google-play", "play"),
-                             ("graphics", "graphics")):
+    # Every directory the set ships from, not just the two store lists: the
+    # tablet frames and the two canvases were missing from this manifest, so an
+    # uploader driven by it published 42 of 66 files and silently skipped every
+    # iPad frame, the header and the search banner.
+    for store_dir, store in (("app-store", "apple"), ("app-store-ipad", "ipad"),
+                             ("google-play", "play"), ("graphics", "graphics"),
+                             ("app-store-header", "header"),
+                             ("search-ads", "search")):
         for lang in ("en", "ar"):
             d = os.path.join(out, store_dir, lang)
             if not os.path.isdir(d):
@@ -267,12 +273,17 @@ def write(out, root):
                 entry["sha256"] = sha256(path)
                 entry["bytes"] = os.path.getsize(path)
                 entries.append(entry)
-    head = git(root, "rev-parse", "HEAD")
+    repo_head = git(root, "rev-parse", "HEAD")
+    # The head a frame is shot from is the app head the captures came from, not
+    # the store branch's own tip: the store commit cannot contain its own hash,
+    # so naming it here would always be one commit behind the truth.
+    head = cfg.APP.get("captures_commit") or repo_head
     doc = {
         "app": cfg.APP.get("name_en"),
         "built_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "head": head,
         "head_short": head[:7],
+        "repo_head": repo_head,
         "captures_commit": cfg.APP.get("captures_commit"),
         "captures_dir": cfg.APP.get("captures_dir"),
         "frame_count": len(entries),
