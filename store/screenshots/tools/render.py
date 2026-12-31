@@ -244,9 +244,9 @@ body{width:1024px;height:500px;overflow:hidden;font-family:%s}
 .name{font-size:%dpx;font-weight:700;letter-spacing:.01em;color:rgba(255,255,255,.95)}
 h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
 .sub{font-size:30px;font-weight:500;line-height:1.4;color:rgba(255,255,255,.86);margin-top:20px}
-.dev{position:absolute;inset-inline-end:58px;top:52px;width:224px;height:448px;
+.dev{position:absolute;inset-inline-end:52px;top:30px;width:252px;height:452px;
   border-radius:26px;overflow:hidden;background:%s;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.dev img{display:block;width:224px}
+.dev img{display:block;width:252px}
 </style></head><body><div class="g">
 <div class="txt"><div class="kicker"><div class="icon">%s</div>
 <span class="name">%s</span></div><h1>%s</h1>%s</div>

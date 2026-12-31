@@ -184,10 +184,13 @@ FEATURE = {
     # Text only: at this size a device box would have to be shrunk or stretched to
     # hold a real screen, and either tells the reader something untrue about the
     # app. The promise and the app's own line carry the graphic.
-    "device": False,
+    # A real screen in the graphic, not a drawn one: the boxes, the rooms and
+    # the checklist are what the app does, and a picture of the app says it
+    # faster than a sentence about it.
+    "device": True,
     "capture": "home",
-    "offset": 210,
-    "bottom": 2400,
+    "offset": 0,
+    "bottom": 0,
     "promise_en": "The boxes, the rooms they go to, and the checklist that gets you out",
     "promise_ar": "الصناديق والغرف التي تذهب إليها وقائمة الخطوات التي تُخرجك",
     "sub_en": "Every box labelled, every task dated, nothing left behind",
