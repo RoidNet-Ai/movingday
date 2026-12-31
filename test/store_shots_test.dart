@@ -569,16 +569,7 @@ void main() {
         // step's checkbox. Tapping the tile's centre toggled a step at one width
         // and not at another; tapping a fixed offset inside the header missed at
         // the second step because the tile had moved under the first open one.
-        // The step's own title, which sits in the header. It cannot be a step's
-        // checkbox - tapping the tile's centre toggled one at some widths and
-        // not others - and unlike the expand icon it is a wide target that stays
-        // put when the tiles above it open.
-        final title = find.descendant(
-            of: tile, matching: find.byType(Text)).first;
-        await tester.ensureVisible(title);
-        await tester.pump(const Duration(milliseconds: 200));
-        await tester.tap(title);
-        await tester.pump(const Duration(milliseconds: 600));
+        await tester.tap(tile);
         await tester.pump(const Duration(milliseconds: 500));
         drain();
         final opened = later.items[i].tasks.isNotEmpty &&
