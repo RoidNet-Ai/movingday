@@ -326,6 +326,13 @@ void main() {
       addTearDown(tester.view.reset);
 
       final controller = await _boot(arabic: arabic);
+      // The fixture as the seed made it. A capture harness photographs a state;
+      // if it changes that state while it shoots, the later frames are of a
+      // state no user ever saw, and nothing in the picture says so. The state is
+      // restored after the chapter frames and checked again at the end of the
+      // pass.
+      final seededTasks = Map<String, bool>.from(controller.taskState);
+      final seededDone = controller.totalDone;
       final key = GlobalKey();
 
       // One move date for the whole pass, set before the first frame. It used to
@@ -584,6 +591,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       drain();
       await shot('chapter_b');
+      // Opening the steps taps the tiles, and a tap on an already-open tile can
+      // land on a step's checkbox and toggle a task. That is what made the
+      // summary frame read 24 tasks done on the phone passes and 23 on the
+      // tablet from one seed on one head in one run. The seed is put back before
+      // anything else is photographed.
+      controller.taskState = Map<String, bool>.from(seededTasks);
+      expect(controller.totalDone, seededDone,
+          reason: 'the chapter taps left a task toggled');
 
       // A box being written up: the editor half filled, which is the state the
       // screen exists for.
@@ -757,6 +772,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       drain();
       await shot('settings_b');
+      expect(controller.totalDone, seededDone,
+          reason: 'the shoot changed how many seeded tasks are done');
+      expect(controller.taskState.length, seededTasks.length,
+          reason: 'the shoot added or removed a task in the seeded store');
 
       await tester.pumpAndSettle();
     }), timeout: const Timeout(Duration(seconds: 120)));
