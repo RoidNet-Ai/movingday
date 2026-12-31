@@ -208,7 +208,7 @@ SEARCH = {
     # banner cut it in half at the phone's edge. It stops under the results card
     # instead, above the CSV row: the list ends a sentence, and nothing below it
     # is sliced. English ends on the list's own bottom edge already.
-    "bottom": (0, 2185),
+    "bottom": (0, 2166),
     "promise_en": "Type a room, see only its boxes",
     "promise_ar": "اكتب الغرفة، ولا ترَ إلا صناديقها",
     "sub_en": "The boxes in that room, and nothing else on the screen",
