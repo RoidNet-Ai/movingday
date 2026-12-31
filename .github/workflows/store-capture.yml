@@ -60,6 +60,7 @@ jobs:
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_tall
         --dart-define=SHOT_SIZE=1290x2796 test/store_shots_test.dart
+        && find store/captures_tall -type f ! -name '*timeline*' -delete
       # The fourth pass is the timeline's. Its list card is capped by the
       # viewport, so at 390x844 points the card's own bottom border clips its
       # last row ("and 4 more") and no legal cut can sit above it - the only
@@ -72,8 +73,10 @@ jobs:
       artifact_dirs: store/captures store/captures_play store/captures_ipad store/captures_tall
       # Three more screens since the first set (the move summary, the box wall
       # and a second chapter) mean six more captures: 28 per pass became 34, so
-      # 84 became 102. The tall pass adds 34 more.
-      expected_captures: '136'
+      # 84 became 102. The tall pass shoots every screen but only the timeline
+      # is kept from it - the rest of that pass is unused, and a directory of
+      # near-identical screens it does not need is what the stall guard reads.
+      expected_captures: '104'
       # --profile all, not both: "both" was Apple and Play, and Apple now wants
       # the iPad set as well. The compositor writes app-store-ipad from
       # store/captures_ipad for the frames whose screens can fill a tablet.
