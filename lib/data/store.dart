@@ -83,27 +83,26 @@ const List<String> _monthsEn = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
-const List<String> _monthsAr = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
-];
-
 String formatDate(DateTime date, bool arabic) {
-  final months = arabic ? _monthsAr : _monthsEn;
+  final months = _monthsEn;
   // The date is built in the order that reads correctly in each language
   // rather than in one order and left to the bidi algorithm. Measured on the
   // rendered frame: written day-month-year, an Arabic date drew as
   // 17 ديسمبر 2026 with the year on the right, so the reader meets the year
   // first. Written year-month-day it draws with the day on the right, which is
   // the order an Arabic date is read in.
-  // The mark between the year and the month is load bearing. Without it the
-  // two numbers are treated as one run and the month is pushed to the right
-  // edge of the date, so the reader meets the month first. With it the parts
-  // sit in the order they are read: day on the right, then the month, then the
-  // year.
-  return arabic
-      ? '${date.year}\u200F ${months[date.month - 1]} ${date.day}'
-      : '${date.day} ${months[date.month - 1]} ${date.year}';
+  // An Arabic date is written with numbers only, day first. A month name puts
+  // a run of Arabic between two runs of digits, and the bidi algorithm then
+  // decides where the month sits: measured on three rendered frames it put the
+  // month at the right edge, then the year, and a mark between the parts made
+  // the digits merge into one number. A date of digits and slashes is one run
+  // in either direction and cannot reorder.
+  if (arabic) {
+    final m = date.month.toString().padLeft(2, '0');
+    final d = date.day.toString().padLeft(2, '0');
+    return '$d/$m/${date.year}';
+  }
+  return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
 String isoDate(DateTime date) {
