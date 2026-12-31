@@ -113,15 +113,15 @@ FRAMES = [
         cap_en="A box written up as it is sealed, before it reaches the van",
         cap_ar="صندوق يُسجَّل عند إغلاقه، قبل أن يصل إلى الشاحنة",
     ),
-    # The load tools: how much the van holds, what the move costs to run, and
-    # the weight of each box, worked out from the boxes already listed.
+    # The move summary: days left, boxes packed, tasks done, room by room. The
+    # page is shot whole - nothing on it is a value, so nothing has to be cut
+    # away, and a tablet gets the same page rather than a crop of it.
     dict(
-        capture="tools",
-        no_ipad=True,
+        capture="summary",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (1760, 1510), "play": (1920, 1920), "ipad": (0, 0)},
-        cap_en="What the van holds, and what each box adds to the load",
-        cap_ar="كم تحمل الشاحنة، وكم يضيف كل صندوق إلى الحمولة",
+        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        cap_en="How far the move has come, and what is left",
+        cap_ar="كم تقدّم النقل، وما بقي منه",
     ),
 
     # The moving timeline: the dated groups the app builds from the boxes' own

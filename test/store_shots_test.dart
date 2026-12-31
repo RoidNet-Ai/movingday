@@ -35,6 +35,7 @@ import 'package:movingday/ui/record_detail.dart';
 import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 import 'package:movingday/ui/settings_page.dart';
+import 'package:movingday/ui/summary_page.dart';
 
 // Play is shot as its own pass: a frame must show the app laid out for a
 // 9:16 phone, not a 6.7-inch screen squeezed into that window. The pass is
@@ -567,6 +568,15 @@ void main() {
         drain();
         await shot('search');
       }
+
+      // The move summary: days left, boxes packed, tasks done, room by room.
+      // The move date is set for this frame only, so the countdown is a real
+      // number and the screens shot before it keep the layout they were
+      // measured on.
+      await controller.setMoveDate(DateTime(2026, 12, 28));
+      await pumpPage(const SummaryPage());
+      drain();
+      await shot('summary');
 
       // The moving timeline: the dated groups the app builds from the boxes'
       // own dates. It is the tallest honest page the app has and it was never
