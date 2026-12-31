@@ -140,7 +140,7 @@ class ExtraPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           children: [
-            PageHeader(kicker: c.spec.name(arabic), title: s.t('tlTitle')),
+            PageHeader(kicker: c.spec.nameShort(arabic), title: s.t('tlTitle')),
             const SizedBox(height: 6),
             Text(s.t('tlBody'), style: theme.textTheme.bodyMedium),
             const SizedBox(height: 16),

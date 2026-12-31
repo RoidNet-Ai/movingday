@@ -83,7 +83,7 @@ class SummaryPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
         children: [
           PageHeader(
-            kicker: c.spec.name(arabic),
+            kicker: c.spec.nameShort(arabic),
             title: s.t('summaryTitle'),
             subtitle: s.t('summaryIntro'),
             trailing: Pill(

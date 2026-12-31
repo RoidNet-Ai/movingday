@@ -91,7 +91,7 @@ class SignaturePage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
         children: [
           PageHeader(
-            kicker: c.spec.name(arabic),
+            kicker: c.spec.nameShort(arabic),
             title: s.t('boxWall'),
             trailing: TextButton.icon(
               onPressed: () => Navigator.of(context).push(
