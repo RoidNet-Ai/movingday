@@ -68,7 +68,7 @@ FRAMES = [
         # the last blank row instead left the fourth card's title and one line of
         # its body in the frame with the rest of the card cut off, which reads as
         # a page chopped rather than a screen shown.
-        bottom={"apple": (2150, 1978), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2145, 1978), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Every step until the truck leaves, dated",
         cap_ar="كل خطوة حتى يوم الرحيل، بتاريخها",
     ),
@@ -155,7 +155,7 @@ FRAMES = [
     dict(
         capture="search",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (2105, 2092), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2036, 2140), "play": (0, 0), "ipad": (0, 0)},
         cap_en="Type a room, see only its boxes",
         cap_ar="اكتب الغرفة، ولا ترَ إلا صناديقها",
     ),

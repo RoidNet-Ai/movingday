@@ -70,6 +70,9 @@ text: Language
 text: Phone language
 text: English
 text: العربية
+text: What the boxes are worth
+text: Hide what the boxes are worth
+text: The amounts leave every screen, the box list and the box pages alike. Nothing else changes.
 text: Currency
 text: USD
 text: Your data
@@ -77,10 +80,6 @@ text: Export CSV
 text: Export PDF
 text: Save a backup
 text: Restore a backup
-text: Unlock everything
-text: One move, one price. A month for a single move, a year for less than the other apps charge, or one payment that never renews.
-text: Unlock Pro
-text: Restore purchases
 text: Box wall
 text: Boxes
 text: Guide
