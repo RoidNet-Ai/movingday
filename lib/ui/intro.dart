@@ -31,6 +31,11 @@ class _IntroPagesState extends State<IntroPages> {
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
 
+    // A tablet shows the same three promises with room to draw them. The
+    // illustration is the only part that can grow without inventing anything,
+    // and at phone height a tablet page is two thirds paper.
+    final wide = MediaQuery.sizeOf(context).width > 600;
+
     final pages = [
       (s.t('intro1Title'), s.t('intro1Body')),
       (s.t('intro2Title'), s.t('intro2Body')),
@@ -63,7 +68,7 @@ class _IntroPagesState extends State<IntroPages> {
                       children: [
                         HeroArt(
                           motif: c.spec.motif,
-                          height: 200,
+                          height: wide ? 420 : 200,
                           caption: c.spec.tagline(arabic),
                         ),
                         const SizedBox(height: 28),

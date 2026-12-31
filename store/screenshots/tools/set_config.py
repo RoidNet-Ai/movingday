@@ -173,7 +173,6 @@ FRAMES = [
         capture="intro",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
         bottom={"apple": (1746, 1709), "play": (1680, 1680), "ipad": (0, 0)},
-        no_ipad=True,
         cap_en="Plan the whole move in one place",
         cap_ar="خطّط لنقل كامل من مكان واحد",
     ),
