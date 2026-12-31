@@ -146,7 +146,7 @@ FRAMES = [
     dict(
         capture="wall",
         offset={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
-        bottom={"apple": (0, 0), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2150, 2120), "play": (1700, 1700), "ipad": (0, 0)},
         cap_en="Every box, in the colour of where it is now",
         cap_ar="كل صندوق، بلون المرحلة التي وصل إليها",
     ),
