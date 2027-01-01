@@ -91,8 +91,8 @@ text: K-02
 text: L-01
 text: 11 Jan 2027 · Living room · Delivered
 text: and 4 more
-text: Later
-text: 8
+text: Next week
+text: 7
 text: B-01
 text: 13 Jan 2027 · Bedroom · Packed
 text: B-02
@@ -107,6 +107,8 @@ text: O-03
 text: 15 Jan 2027 · Office · Packed
 text: S-01
 text: 19 Jan 2027 · Storage · Packed
+text: The week after
+text: 1
 text: S-02
 text: 20 Jan 2027 · Storage · Packed
 text: Add
