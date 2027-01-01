@@ -97,11 +97,17 @@ final DateTime kShotBase = DateTime(2027, 1, 5);
 
 /// How far ahead of the base every seeded date sits. At least this much, so a
 /// base up to [kShotStaleDays] behind the real today still reads as the future.
-const int kShotAhead = 34;
+///
+/// Bounded above by the app, not by taste: the timeline shows a window of the
+/// move, and pushing the seeded dates past it emptied the page - a capture pass
+/// with the base 34 days ahead wrote 140 of 142 captures and skipped the two
+/// timeline_b shots because the page no longer scrolled.
+const int kShotAhead = 12;
 
 /// The guard's window. Past this the capture fails and the set is re-shot: the
-/// number is a calendar commitment, not a code one.
-const int kShotStaleDays = 30;
+/// number is a calendar commitment, not a code one, and it is as long as the
+/// app's own timeline window allows the seed to reach ahead.
+const int kShotStaleDays = 10;
 
 String _d(int days) => isoDate(kShotBase.add(Duration(days: kShotAhead + days)));
 
