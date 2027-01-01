@@ -825,42 +825,35 @@ void main() {
             await tester.pump();
           }
         }
-        // A row is not a card. Aligning K-05 to the top put the top of the
-        // frame in the middle of the "This week" card: the card above it was
-        // cut away above the frame and the card's own title and first rows
-        // were gone. The window is placed on the page's own card edges
-        // instead: its top is the top of a section card, and its bottom falls
-        // in the gap between two cards. Both edges then land on the page's
-        // paper and no card is cut at either end.
+        // A row is not a card. Aligning K-05 to the top put the frame's top
+        // edge inside the "This week" card: the card above it was cut away
+        // above the frame, and the card's own title and first rows were gone.
+        // The window is placed on the card instead - the card that holds K-05
+        // is scrolled so its top edge sits at the top of the list - so the
+        // frame opens on a whole card with its title, in both languages and on
+        // both canvases. The bottom of the window is the composer's business:
+        // it cuts the capture at the gap after the last whole card, which it
+        // measures from the capture itself.
         final listTop = tester.getTopLeft(find.byType(ListView).first).dy;
-        final listBottom = tester.getBottomLeft(find.byType(ListView).first).dy;
-        final viewport = listBottom - listTop;
-        final pixels = position.pixels;
-        final cards = find.byType(SectionCard).evaluate().map((e) {
-          final box = e.renderObject as RenderBox;
-          final top = box.localToGlobal(Offset.zero).dy - listTop + pixels;
-          return (top: top, bottom: top + box.size.height);
-        }).toList()
-          ..sort((a, b) => a.top.compareTo(b.top));
-        double? target;
-        for (final card in cards) {
-          // Deep enough that the frame is about the timeline and not the
-          // page's own introduction, and scrollable to.
-          if (card.top < 600 || card.top > position.maxScrollExtent) continue;
-          final bottomEdge = card.top + viewport;
-          final straddles = cards.any(
-              (c) => c.top < bottomEdge - 1 && c.bottom > bottomEdge + 1);
-          if (!straddles) {
-            target = card.top;
-            break;
+        double? cardTop;
+        final row = find.text('K-05');
+        if (row.evaluate().isNotEmpty) {
+          final card = find
+              .ancestor(of: row.first, matching: find.byType(SectionCard))
+              .evaluate();
+          if (card.isNotEmpty) {
+            final box = card.first.renderObject as RenderBox;
+            cardTop = box.localToGlobal(Offset.zero).dy;
           }
         }
-        if (target == null) {
-          debugPrint('timeline_b: no window opens and closes on a card edge '
-              '(${cards.length} cards, viewport $viewport)');
+        if (cardTop == null) {
+          // The card is not built on this pass; the row itself is the next
+          // best anchor, and it is still better than the drag's resting place.
+          cardTop = tester.getTopLeft(row).dy;
+          debugPrint('timeline_b: card of K-05 not built, aligning the row');
         }
         position.jumpTo(
-            (target ?? pixels).clamp(0.0, position.maxScrollExtent));
+            (position.pixels + (cardTop - listTop)).clamp(0.0, position.maxScrollExtent));
         await tester.pump(const Duration(milliseconds: 500));
         drain();
       }
