@@ -1,0 +1,17 @@
+{
+ "canvas_h": 1920,
+ "canvas_w": 1080,
+ "cap": 1405,
+ "capture": "home",
+ "crop": {
+  "bottom": 1820,
+  "offset": 0,
+  "src_h": 1820,
+  "src_w": 1080
+ },
+ "frame": "01.png",
+ "lang": "en",
+ "phone_h": 1257,
+ "phone_top": 540,
+ "profile": "play"
+}

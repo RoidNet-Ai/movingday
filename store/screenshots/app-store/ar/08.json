@@ -1,0 +1,17 @@
+{
+ "canvas_h": 2796,
+ "canvas_w": 1290,
+ "cap": 2166,
+ "capture": "search",
+ "crop": {
+  "bottom": 2138,
+  "offset": 0,
+  "src_h": 2138,
+  "src_w": 1170
+ },
+ "frame": "08.png",
+ "lang": "ar",
+ "phone_h": 1924,
+ "phone_top": 660,
+ "profile": "apple"
+}

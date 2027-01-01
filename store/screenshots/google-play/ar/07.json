@@ -1,0 +1,17 @@
+{
+ "canvas_h": 1920,
+ "canvas_w": 1080,
+ "cap": 1405,
+ "capture": "chapter_b",
+ "crop": {
+  "bottom": null,
+  "offset": 0,
+  "src_h": 1900,
+  "src_w": 1080
+ },
+ "frame": "07.png",
+ "lang": "ar",
+ "phone_h": 1312,
+ "phone_top": 540,
+ "profile": "play"
+}
