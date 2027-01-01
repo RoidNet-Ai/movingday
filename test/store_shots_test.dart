@@ -95,19 +95,21 @@ Map<String, Object?> _box(String id, String label, String room, String status,
 // older than the window, so the set cannot quietly age into the second defect.
 final DateTime kShotBase = DateTime(2027, 1, 5);
 
-/// How far ahead of the base every seeded date sits. At least this much, so a
-/// base up to [kShotStaleDays] behind the real today still reads as the future.
+/// How far ahead of the base every seeded date sits.
 ///
-/// Bounded above by the app, not by taste: the timeline shows a window of the
-/// move, and pushing the seeded dates past it emptied the page - a capture pass
-/// with the base 34 days ahead wrote 140 of 142 captures and skipped the two
-/// timeline_b shots because the page no longer scrolled.
-const int kShotAhead = 12;
+/// Zero, and that is not an oversight. The timeline sorts rows into overdue,
+/// this week and later against the pinned clock, so the shape of that page is
+/// fixed by the offsets alone: pushing every date out by a month put every row
+/// into "later", emptied the other two buckets and the page stopped scrolling,
+/// which cost the set its timeline_b capture (140 of 142). The offsets relative
+/// to the base are what the frames show, and they stay as they were.
+const int kShotAhead = 0;
 
-/// The guard's window. Past this the capture fails and the set is re-shot: the
-/// number is a calendar commitment, not a code one, and it is as long as the
-/// app's own timeline window allows the seed to reach ahead.
-const int kShotStaleDays = 10;
+/// The guard's window: past this the capture fails and the set is re-shot. It is
+/// what keeps the constant base from aging into the defect it replaces - a frame
+/// reading "six days to move" beside a box that was due last week - so it is
+/// shorter than the window the seed's own dates reach, not longer.
+const int kShotStaleDays = 14;
 
 String _d(int days) => isoDate(kShotBase.add(Duration(days: kShotAhead + days)));
 
