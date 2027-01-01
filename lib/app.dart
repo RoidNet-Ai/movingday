@@ -11,6 +11,7 @@ import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
 import 'ui/intro.dart';
+import 'ui/paywall.dart';
 import 'ui/library_page.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
@@ -123,6 +124,10 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                       onDone: () {
                         setState(() => _intro = false);
                         unawaited(_rememberIntroSeen());
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (!mounted) return;
+                          unawaited(_showPaywallAfterIntro(context));
+                        });
                       },
                     )
                   : const RootShell(),
@@ -137,6 +142,16 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
 Future<void> _rememberIntroSeen() async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool('intro_seen', true);
+}
+
+/// The paywall once, right after the first-run steps. The flag is written
+/// before the sheet opens, so killing the app on it does not bring it back.
+Future<void> _showPaywallAfterIntro(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('paywall_after_intro') ?? false) return;
+  await prefs.setBool('paywall_after_intro', true);
+  if (!context.mounted) return;
+  await showPaywall(context);
 }
 
 /// The home tab, reachable from anywhere. The discount screen closes onto home
