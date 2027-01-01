@@ -349,7 +349,10 @@ void main() {
   // window the capture job fails with one line instead of shipping dates that
   // have passed.
   test('the capture base is inside its window', () {
-    if (!_captureMode) return;
+    if (!_captureMode) {
+      markTestSkipped('capture run only: --dart-define=CAPTURE_MODE=true');
+      return;
+    }
     final int age = DateTime.now().difference(kShotBase).inDays;
     expect(age, lessThanOrEqualTo(kShotStaleDays),
         reason: 'capture base is stale: kShotBase is $age days behind today, '
