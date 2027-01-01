@@ -79,13 +79,13 @@ text: Storage
 text: 5
 text: Your records
 text: K-03
-text: 7 Jan 2027 · Kitchen
+text: 12 Jan 2027 · Kitchen
 text: K-04
 text: K-01
-text: 6 Jan 2027 · Kitchen
+text: 11 Jan 2027 · Kitchen
 text: K-02
 text: K-05
-text: 4 Jan 2027 · Kitchen
+text: 9 Jan 2027 · Kitchen
 text: Export CSV
 text: Export PDF
 text: Print box labels

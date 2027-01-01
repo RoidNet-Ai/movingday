@@ -65,18 +65,18 @@ RootWidget
 root: AppScope
 error-widget: absent
 text: Packing without chaos
-text: Do this by 24 Dec 2026
+text: Do this by 29 Dec 2026
 text: Pack one room at a time and finish it before opening the next.
 text: 3 of 9 steps
 text: Moving day
-text: Do this by 14 Jan 2027
+text: Do this by 19 Jan 2027
 text: The day is logistics, not packing. Everything is already in a box.
 text: 1 of 10 steps
 text: The first week
-text: Do this by 21 Jan 2027
+text: Do this by 26 Jan 2027
 text: Unpack in the order you actually live, not the order you packed.
 text: 3 of 8 steps
 text: Room by room packing order
-text: Do this by 31 Dec 2026
+text: Do this by 5 Jan 2027
 text: Six rooms, what to pack first, and the things that must not ride on the van.
 text: 3 of 18 steps

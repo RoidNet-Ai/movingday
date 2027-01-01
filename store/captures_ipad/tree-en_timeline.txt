@@ -76,37 +76,37 @@ text: Overdue
 text: 3
 text: Delivered
 text: O-04
-text: 2 Jan 2027 · Office · Unpacked
+text: 7 Jan 2027 · Office · Unpacked
 text: BA-01
-text: 3 Jan 2027 · Bathroom · Unpacked
+text: 8 Jan 2027 · Bathroom · Unpacked
 text: K-05
-text: 4 Jan 2027 · Kitchen · Unpacked
+text: 9 Jan 2027 · Kitchen · Unpacked
 text: B-03
-text: 5 Jan 2027 · Bedroom · On the van
+text: 10 Jan 2027 · Bedroom · On the van
 text: L-03
-text: 5 Jan 2027 · Living room · On the van
+text: 10 Jan 2027 · Living room · On the van
 text: K-01
-text: 6 Jan 2027 · Kitchen · Delivered
+text: 11 Jan 2027 · Kitchen · Delivered
 text: K-02
 text: L-01
-text: 6 Jan 2027 · Living room · Delivered
+text: 11 Jan 2027 · Living room · Delivered
 text: and 4 more
 text: Later
 text: 8
 text: B-01
-text: 8 Jan 2027 · Bedroom · Packed
+text: 13 Jan 2027 · Bedroom · Packed
 text: B-02
-text: 8 Jan 2027 · Bedroom · Unpacked
+text: 13 Jan 2027 · Bedroom · Unpacked
 text: O-01
-text: 8 Jan 2027 · Office · Packed
+text: 13 Jan 2027 · Office · Packed
 text: O-02
-text: 9 Jan 2027 · Office · Unpacked
+text: 14 Jan 2027 · Office · Unpacked
 text: B-04
-text: 9 Jan 2027 · Bedroom · Packed
+text: 14 Jan 2027 · Bedroom · Packed
 text: O-03
-text: 10 Jan 2027 · Office · Packed
+text: 15 Jan 2027 · Office · Packed
 text: S-01
-text: 14 Jan 2027 · Storage · Packed
+text: 19 Jan 2027 · Storage · Packed
 text: S-02
-text: 15 Jan 2027 · Storage · Packed
+text: 20 Jan 2027 · Storage · Packed
 text: Add
