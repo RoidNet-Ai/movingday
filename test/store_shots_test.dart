@@ -825,37 +825,67 @@ void main() {
             await tester.pump();
           }
         }
-        // A row is not a card. Aligning K-05 to the top put the frame's top
-        // edge inside the "This week" card: the card above it was cut away
-        // above the frame, and the card's own title and first rows were gone.
-        // The window is placed on the card instead - the card that holds K-05
-        // is scrolled so its top edge sits at the top of the list - so the
-        // frame opens on a whole card with its title, in both languages and on
-        // both canvases. The bottom of the window is the composer's business:
-        // it cuts the capture at the gap after the last whole card, which it
-        // measures from the capture itself.
+        // A row is not a card, and a card is not a window. Aligning K-05 to
+        // the top put the frame's top edge inside the "This week" card, and no
+        // cut can repair a frame that opens mid-card. The window is chosen
+        // from the page's own geometry instead: walk the whole page, record
+        // every section card's extent in content coordinates, and take the
+        // deepest gap between two cards whose top plus one viewport still
+        // lands in a gap. Both frame edges then fall on the page's paper, in
+        // both languages and on both canvases, and the choice is a
+        // measurement rather than a hand-tuned offset.
         final listTop = tester.getTopLeft(find.byType(ListView).first).dy;
-        double? cardTop;
-        final row = find.text('K-05');
-        if (row.evaluate().isNotEmpty) {
-          final card = find
-              .ancestor(of: row.first, matching: find.byType(SectionCard))
-              .evaluate();
-          if (card.isNotEmpty) {
-            final box = card.first.renderObject as RenderBox;
-            cardTop = box.localToGlobal(Offset.zero).dy;
+        final listH = tester.getSize(find.byType(ListView).first).height;
+        final spans = <String, List<double>>{};
+        void record() {
+          for (final e in find.byType(SectionCard).evaluate()) {
+            final box = e.renderObject as RenderBox;
+            final top =
+                box.localToGlobal(Offset.zero).dy - listTop + position.pixels;
+            spans['${top.round()}'] = [top, top + box.size.height];
           }
         }
-        if (cardTop == null) {
-          // The card is not built on this pass; the row itself is the next
-          // best anchor, and it is still better than the drag's resting place.
-          cardTop = tester.getTopLeft(row).dy;
-          debugPrint('timeline_b: card of K-05 not built, aligning the row');
+
+        position.jumpTo(0);
+        await tester.pump();
+        record();
+        for (var step = 0;
+            step < 40 && position.pixels < position.maxScrollExtent;
+            step++) {
+          position.jumpTo((position.pixels + listH * 0.6)
+              .clamp(0.0, position.maxScrollExtent));
+          await tester.pump();
+          record();
         }
-        position.jumpTo(
-            (position.pixels + (cardTop - listTop)).clamp(0.0, position.maxScrollExtent));
-        await tester.pump(const Duration(milliseconds: 500));
-        drain();
+        final cards = spans.values.toList()
+          ..sort((a, b) => a[0].compareTo(b[0]));
+        // A point is clear when no card comes within `margin` of it.
+        bool clear(double y, double margin) =>
+            cards.every((c) => y + margin <= c[0] || y - margin >= c[1]);
+        double? target;
+        for (var i = cards.length - 1; i >= 0; i--) {
+          final gapTop = cards[i][1];
+          if (gapTop < 400) continue;
+          if (gapTop > position.maxScrollExtent) continue;
+          // The frame's bottom edge is cut by the composer, so it needs room
+          // in the gap below it as well: 24 points of paper on both sides of
+          // the edge, which is more than the shave the composer takes.
+          if (clear(gapTop, 4) && clear(gapTop + listH, 24)) {
+            target = gapTop;
+            break;
+          }
+        }
+        if (target == null) {
+          debugPrint('timeline_b: NO WINDOW on this pass opens and closes on '
+              'paper (${cards.length} cards, viewport $listH) - frame not '
+              'written, because any frame here would cut a card');
+        } else {
+          position.jumpTo(target.clamp(0.0, position.maxScrollExtent));
+          await tester.pump(const Duration(milliseconds: 500));
+          drain();
+          debugPrint('timeline_b: window opens at $target of '
+              '${position.maxScrollExtent} on this pass');
+        }
       }
       // Only where the page actually scrolled: on the iPad pass the whole
       // timeline fits one screen, the drag moves nothing, and a second shot
