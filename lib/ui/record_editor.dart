@@ -217,6 +217,14 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
                 child: Text(s.t('cancel')),
               ),
             ],
+            if (!_isNew) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _delete,
+                icon: const Icon(Icons.delete_outline),
+                label: Text(s.t('delete')),
+              ),
+            ],
             const SizedBox(height: 8),
             Text(
               s.t('storedOnPhone'),

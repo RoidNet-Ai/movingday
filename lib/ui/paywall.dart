@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -144,6 +145,19 @@ class _PaywallSheetState extends State<PaywallSheet> {
         TextButton(
           onPressed: _busy ? null : _restore,
           child: Text(s.t('proRestore')),
+        ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () => launchUrl(Uri.parse('https://roidnet.com/links/app-terms.html'), mode: LaunchMode.externalApplication),
+              child: Text(c.arabic ? 'شروط الاستخدام' : 'Terms of Use'),
+            ),
+            TextButton(
+              onPressed: () => launchUrl(Uri.parse('https://roidnet.com/links/app-privacy.html'), mode: LaunchMode.externalApplication),
+              child: Text(c.arabic ? 'سياسة الخصوصية' : 'Privacy Policy'),
+            ),
+          ],
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
