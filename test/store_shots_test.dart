@@ -859,32 +859,45 @@ void main() {
         }
         final cards = spans.values.toList()
           ..sort((a, b) => a[0].compareTo(b[0]));
-        // A point is clear when no card comes within `margin` of it.
-        bool clear(double y, double margin) =>
-            cards.every((c) => y + margin <= c[0] || y - margin >= c[1]);
+        // The card the frame holds is the crop the composer builds, and the
+        // composer shaves the last rows of the capture off (the home
+        // indicator's strip), so the window is the capture's height, not the
+        // list's. Both edges have to land on the page's paper: a frame that
+        // opens or closes inside a card cuts it, and no crop can repair that.
+        final ratio = tester.view.devicePixelRatio;
+        final shave = 31 / ratio; // rows the composer takes off the bottom
+        final window = listH - shave;
         double? target;
+        double? cut;
+        final gaps = <double>[];
+        for (final c in cards) {
+          gaps.add(c[1]);
+        }
         for (var i = cards.length - 1; i >= 0; i--) {
-          final gapTop = cards[i][1];
-          if (gapTop < 400) continue;
-          if (gapTop > position.maxScrollExtent) continue;
-          // The frame's bottom edge is cut by the composer, so it needs room
-          // in the gap below it as well: 24 points of paper on both sides of
-          // the edge, which is more than the shave the composer takes.
-          if (clear(gapTop, 4) && clear(gapTop + listH, 24)) {
-            target = gapTop;
-            break;
-          }
+          final top = cards[i][1];
+          if (top < 400) continue;
+          if (top > position.maxScrollExtent) continue;
+          final bottom = top + window;
+          final hit = gaps.where((g) => (g - bottom).abs() <= 6).toList();
+          if (hit.isEmpty) continue;
+          // At least one whole card has to sit between the two edges, or the
+          // window is two gaps and no content.
+          if (!cards.any((c) => c[0] >= top && c[1] <= bottom)) continue;
+          target = top;
+          cut = hit.first;
+          break;
         }
         if (target == null) {
           debugPrint('timeline_b: NO WINDOW on this pass opens and closes on '
-              'paper (${cards.length} cards, viewport $listH) - frame not '
+              'paper - viewport $listH, window $window, gaps $gaps - frame not '
               'written, because any frame here would cut a card');
         } else {
           position.jumpTo(target.clamp(0.0, position.maxScrollExtent));
           await tester.pump(const Duration(milliseconds: 500));
           drain();
-          debugPrint('timeline_b: window opens at $target of '
-              '${position.maxScrollExtent} on this pass');
+          debugPrint('timeline_b: window opens at $target, closes at $cut '
+              '(${(cut! - target).round()} pt) -> bottom ${(cut * ratio).round()} '
+              'px of ${(listH * ratio).round()}');
         }
       }
       // Only where the page actually scrolled: on the iPad pass the whole
