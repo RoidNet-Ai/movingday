@@ -290,6 +290,43 @@ def _write_sidecar(out, geometry, **facts):
         fh.write("\n")
 
 
+def _check_tracked(root, out):
+    """Refuse a run whose frames are not the frames in the tree.
+
+    The composer writes to an ignored directory and the copies a reviewer opens
+    live under store/screenshots. Nothing compared the two, so the tree could
+    carry a frame from an older capture while the run's artifact was correct -
+    which is exactly what a review found by hashing what it opened. Every frame
+    and sidecar this run wrote has to be byte-identical to its tracked copy, or
+    the run fails and names the files.
+    """
+    import hashlib
+    tracked = os.path.join(root, "store", "screenshots")
+    if os.path.abspath(out) == os.path.abspath(tracked):
+        return
+    def digest(path):
+        with open(path, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    stale = []
+    for dirpath, _dirs, names in sorted(os.walk(out)):
+        rel = os.path.relpath(dirpath, out)
+        for n in sorted(names):
+            if not n.lower().endswith((".png", ".json")):
+                continue
+            src = os.path.join(dirpath, n)
+            dst = os.path.join(tracked, rel, n)
+            name = os.path.normpath(os.path.join(rel, n))
+            if not os.path.exists(dst):
+                stale.append(name + " (not in the tree)")
+            elif digest(src) != digest(dst):
+                stale.append(name + " (differs)")
+    if stale:
+        raise SystemExit(
+            "the frames this run composed are not the frames in the tree, so a "
+            "reviewer would open a stale picture - copy them from this run's "
+            "artifact and re-run: " + ", ".join(stale))
+
+
 def pick_lang(value, lang):
     """One value per language, for the graphics: a plain value or an (en, ar) pair."""
     if isinstance(value, (tuple, list)):
@@ -582,6 +619,8 @@ def main():
     print("  frame                          fill")
     for rel, pct in sorted(FILL_ROWS):
         print("  %-30s %5.1f" % (rel, pct))
+
+    _check_tracked(root, args.out)
 
     # A frame with no sidecar is a frame no card-fill check can judge, and a
     # check that cannot judge must not read as a pass. Name them and stop.
