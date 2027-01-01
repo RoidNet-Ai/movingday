@@ -1,7 +1,7 @@
 name: movingday
 description: "A moving checklist with dates plus a box inventory: what is in each box, which room it belongs to, and what it is worth. Works offline, Arabic and English."
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.0
