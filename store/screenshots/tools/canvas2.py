@@ -50,7 +50,7 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, sub_lines=None):
+                phone_h=None, sub_lines=None, geometry=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -119,6 +119,15 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 "card height: the crop needs %d px, this canvas has %d at this "
                 "caption - narrow the profile's phone_w to %d px"
                 % (phone_h, cap, int(pr["phone_w"] * cap / phone_h)))
+    # The geometry is reported, not recomputed elsewhere: a caller that writes
+    # it down beside the frame gets the numbers this function laid the card out
+    # with, so the sidecar and the picture cannot disagree.
+    if geometry is not None:
+        geometry.update({
+            "canvas_w": int(W), "canvas_h": int(H),
+            "phone_top": int(phone_top), "phone_h": int(phone_h),
+            "cap": int(cap), "profile": profile,
+        })
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
