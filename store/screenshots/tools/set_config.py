@@ -183,7 +183,13 @@ FRAMES = [
         # "0 Overdue", a zero state her rules ban outright - is out of the crop.
         # Starting below that card instead left a third of the tablet frame
         # empty, which is the other rule this set has to meet.
-        offset={"apple": (0, 0), "play": (0, 0), "ipad": (584, 584)},
+        # 28 rows, not 0: the window opens on the gap under the summary card,
+        # and the top 22 rows of the capture are still that card's paper with
+        # its border under them - a thin strip of the previous card at the top
+        # edge, which the review caught in both languages. 28 puts the cut two
+        # rows into the gap, so the first thing in the frame is the gap and then
+        # the card's own top edge.
+        offset={"apple": (28, 28), "play": (0, 0), "ipad": (584, 584)},
         # The unscrolled timeline ends with the list card's own bottom border
         # clipping its last row, so no crop of it both fills a frame and ends
         # between two cards. Scrolled, the "Needed this week" card ends at 882
