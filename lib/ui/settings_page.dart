@@ -171,7 +171,7 @@ class SettingsPage extends StatelessWidget {
               if (arabic)
                 FilledButton(
                   onPressed: () => _open(
-                    'https://wa.me/963933025098?text=${Uri.encodeComponent('السلام عليكم، أنا قادم من تطبيق يوم النقل وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.')}',
+                    'https://wa.me/963933025098?text=${Uri.encodeComponent('السلام عليكم، أنا قادم من تطبيق (يوم النقل) وأرغب في الاستفسار عن الاستفسار عن خدمات تطوير التطبيقات المخصصة.')}',
                   ),
                   child: const Text('تواصل عبر واتساب'),
                 )
@@ -194,7 +194,7 @@ class SettingsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FactRow(label: s.t('version'), value: '1.0.1'),
+              FactRow(label: s.t('version'), value: '1.0.2'),
               FactRow(label: 'Package', value: c.spec.package),
             ],
           ),
@@ -218,7 +218,7 @@ class SettingsPage extends StatelessWidget {
     } catch (_) {}
     await _open(Platform.isAndroid
         ? 'https://play.google.com/store/apps/details?id=com.roidnet.movingday'
-        : 'https://roidnet.com');
+        : 'https://apps.apple.com/app/id6854758235');
   }
 
   Future<void> _restore(BuildContext context, AppController c) async {
