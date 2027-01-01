@@ -65,7 +65,13 @@ def shot(html, path, size):
            "--virtual-time-budget=1500", "--screenshot=" + out_path,
            "file://" + os.path.abspath(hp)]
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        # A 3840x2560 canvas takes far longer to paint than a phone frame, and
+        # with the compositor flag the shot waits for every stage: the search
+        # graphic timed out at 180 s and failed a run whose captures were all
+        # present. The budget scales with the canvas rather than being one
+        # number that is too small for the largest page.
+        budget = 180 if size[0] * size[1] < 4_000_000 else 420
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=budget)
     except FileNotFoundError as exc:
         raise RuntimeError("render failed: %s is not on this machine (%s)" % (CHROME, exc))
     # Chrome can return 0 before the file has landed, and a runner's disk is
