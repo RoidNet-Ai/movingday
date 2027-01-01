@@ -317,6 +317,8 @@ class AppSpec {
     required this.package,
     required this.nameEn,
     required this.nameAr,
+    required this.nameShortEn,
+    required this.nameShortAr,
     required this.taglineEn,
     required this.taglineAr,
     required this.motif,
@@ -341,6 +343,11 @@ class AppSpec {
   final String package;
   final String nameEn;
   final String nameAr;
+  /// The name the screen header shows. The store name is the long one, and a
+  /// header that prints it in full is a header that runs out of room: at 360 dp
+  /// it ended in an ellipsis, which is a defect a shopper sees in the frame.
+  final String nameShortEn;
+  final String nameShortAr;
   final String taglineEn;
   final String taglineAr;
   final String motif;
@@ -377,6 +384,12 @@ class AppSpec {
   final ProfileSpec? profile;
 
   String name(bool arabic) => arabic ? nameAr : nameEn;
+
+  /// The short name, or the full one when a pack has not set a short name.
+  String nameShort(bool arabic) {
+    final short = arabic ? nameShortAr : nameShortEn;
+    return short.trim().isEmpty ? name(arabic) : short;
+  }
   String tagline(bool arabic) => arabic ? taglineAr : taglineEn;
 
   FieldSpec? field(String id) {
@@ -420,6 +433,8 @@ class AppSpec {
       package: _s(m, 'package'),
       nameEn: _s(m, 'nameEn'),
       nameAr: _s(m, 'nameAr'),
+      nameShortEn: _s(m, 'nameShortEn', _s(m, 'nameEn')),
+      nameShortAr: _s(m, 'nameShortAr', _s(m, 'nameAr')),
       taglineEn: _s(m, 'taglineEn'),
       taglineAr: _s(m, 'taglineAr'),
       motif: _s(m, 'motif', 'home'),

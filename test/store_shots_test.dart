@@ -37,6 +37,7 @@ import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 import 'package:movingday/ui/settings_page.dart';
 import 'package:movingday/ui/signature_page.dart';
+import 'package:movingday/ui/widgets.dart';
 import 'package:movingday/ui/summary_page.dart';
 
 // Play is shot as its own pass: a frame must show the app laid out for a
@@ -81,12 +82,37 @@ Map<String, Object?> _box(String id, String label, String room, String status,
 // One house, halfway through a move: three rooms packed, one van already
 // unloaded, two boxes still open because they hold what the week needs.
 // The day the set is shot, and the day every seeded date is measured from.
-// A set shot against a clock fixed months ago ships dates that have already
-// passed: the frame then reads "14 days to move" beside a box that was due last
-// week, which is a mistake in the picture even when the app is right.
-final DateTime kShotBase = DateTime.now();
+//
+// A constant, not DateTime.now(). Seeded from today, every date in the set moves
+// one day per day: two runs a day apart differ in forty of sixty-two frames, a
+// reviewer diffing two commits cannot tell the calendar from the code, and the
+// committed set can never be reproduced. Seeded from a constant that is never
+// re-shot, the other defect appears - dates that have already passed, so a frame
+// reads "six days to move" beside a box that was due last week.
+//
+// Both are answered by keeping the base constant AND putting every seeded date
+// well ahead of it, so a base that has aged a little still shows a move that has
+// not happened yet. kShotStaleDays below fails the capture once the base is
+// older than the window, so the set cannot quietly age into the second defect.
+final DateTime kShotBase = DateTime(2027, 1, 5);
 
-String _d(int days) => isoDate(kShotBase.add(Duration(days: days)));
+/// How far ahead of the base every seeded date sits.
+///
+/// Zero, and that is not an oversight. The timeline sorts rows into overdue,
+/// this week and later against the pinned clock, so the shape of that page is
+/// fixed by the offsets alone: pushing every date out by a month put every row
+/// into "later", emptied the other two buckets and the page stopped scrolling,
+/// which cost the set its timeline_b capture (140 of 142). The offsets relative
+/// to the base are what the frames show, and they stay as they were.
+const int kShotAhead = 0;
+
+/// The guard's window: past this the capture fails and the set is re-shot. It is
+/// what keeps the constant base from aging into the defect it replaces - a frame
+/// reading "six days to move" beside a box that was due last week - so it is
+/// shorter than the window the seed's own dates reach, not longer.
+const int kShotStaleDays = 14;
+
+String _d(int days) => isoDate(kShotBase.add(Duration(days: kShotAhead + days)));
 
 final _recordsEn = [
   _box('r1', 'K-01', 'kitchen', 'delivered', _d(6), false,
@@ -321,6 +347,22 @@ Future<void> _expand(WidgetTester tester, int index) async {
 }
 
 void main() {
+  // The base is a constant, so the set is reproducible; this is what keeps it
+  // from aging into the defect the constant would otherwise cause. Past the
+  // window the capture job fails with one line instead of shipping dates that
+  // have passed.
+  test('the capture base is inside its window', () {
+    if (!_captureMode) {
+      markTestSkipped('capture run only: --dart-define=CAPTURE_MODE=true');
+      return;
+    }
+    final int age = DateTime.now().difference(kShotBase).inDays;
+    expect(age, lessThanOrEqualTo(kShotStaleDays),
+        reason: 'capture base is stale: kShotBase is $age days behind today, '
+            'past the $kShotStaleDays-day window. Move kShotBase forward and '
+            're-shoot the set.');
+  });
+
   setUpAll(() async {
     if (!_captureMode) {
       // A plain `flutter test` must never write into tracked store art.
@@ -384,7 +426,8 @@ void main() {
       // counted down 14 days to a move the rest of the set said was not planned
       // yet. A review is right to read that as a broken app: the screens are of
       // one household, on one day.
-      await controller.setMoveDate(kShotBase.add(const Duration(days: 14)));
+      await controller.setMoveDate(
+          kShotBase.add(const Duration(days: kShotAhead + 14)));
 
       // Framework assertions raised while a screen is drawn are drained: this
       // file writes pictures, it does not police the app.
@@ -765,24 +808,100 @@ void main() {
       // whole timeline fits one screen, and an unconditional jump would move it
       // a hundred pixels and write a second picture that is the same screen.
       if (position.maxScrollExtent > 100) {
-        final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
-        final rowTop = tester.getTopLeft(find.text('K-05')).dy;
-        position.jumpTo((position.pixels + (rowTop - listViewport))
-            .clamp(0.0, position.maxScrollExtent));
-        await tester.pump(const Duration(milliseconds: 500));
-        drain();
-      }
-      // On the 9:16 pass the list viewport is short enough that the aligned
-      // window always ends inside a row: the app clips whatever straddles its
-      // own viewport edge, and a frame cut from that capture shows a row sliced
-      // through its glyphs with the card's paper under it. Scrolling the list to
-      // its end puts the last row above the viewport edge with the page's own
-      // paper below it, so the capture contains no sliced row at all.
-      if (position.maxScrollExtent > 100 &&
-          tester.view.physicalSize.width == 1080) {
-        position.jumpTo(position.maxScrollExtent);
-        await tester.pump(const Duration(milliseconds: 500));
-        drain();
+        // A drag is a distance, not a position. On a taller viewport it passes
+        // more rows and K-05 is no longer built, so the finder below found
+        // nothing at 1900 and 2032 where it found the row at 1920 - the run
+        // stopped here and every capture after it was never written. Walk the
+        // list from its own top until the row exists, so the row is the row on
+        // every pass whatever its height.
+        if (find.text('K-05').evaluate().isEmpty) {
+          position.jumpTo(0);
+          await tester.pump();
+          for (var step = 0;
+              step < 80 && find.text('K-05').evaluate().isEmpty;
+              step++) {
+            position.jumpTo(
+                (position.pixels + 120).clamp(0.0, position.maxScrollExtent));
+            await tester.pump();
+          }
+        }
+        // A row is not a card, and a card is not a window. Aligning K-05 to
+        // the top put the frame's top edge inside the "This week" card, and no
+        // cut can repair a frame that opens mid-card. The window is chosen
+        // from the page's own geometry instead: walk the whole page, record
+        // every section card's extent in content coordinates, and take the
+        // deepest gap between two cards whose top plus one viewport still
+        // lands in a gap. Both frame edges then fall on the page's paper, in
+        // both languages and on both canvases, and the choice is a
+        // measurement rather than a hand-tuned offset.
+        final listTop = tester.getTopLeft(find.byType(ListView).first).dy;
+        final listH = tester.getSize(find.byType(ListView).first).height;
+        final spans = <String, List<double>>{};
+        void record() {
+          for (final e in find.byType(SectionCard).evaluate()) {
+            final box = e.renderObject as RenderBox;
+            final top =
+                box.localToGlobal(Offset.zero).dy - listTop + position.pixels;
+            spans['${top.round()}'] = [top, top + box.size.height];
+          }
+        }
+
+        position.jumpTo(0);
+        await tester.pump();
+        record();
+        for (var step = 0;
+            step < 40 && position.pixels < position.maxScrollExtent;
+            step++) {
+          position.jumpTo((position.pixels + listH * 0.6)
+              .clamp(0.0, position.maxScrollExtent));
+          await tester.pump();
+          record();
+        }
+        final cards = spans.values.toList()
+          ..sort((a, b) => a[0].compareTo(b[0]));
+        // The frame holds a crop of the capture, not the whole list viewport:
+        // the composer takes the app's bottom bar off before it draws the card
+        // (set_config's `bottom` for this frame, 2225 of 2532 on the 6.7-inch
+        // pass, nothing on 9:16). Both edges have to land on the page's own
+        // paper or the frame cuts a card, and on this page no window of the
+        // frame's height has paper at both ends: the phone viewport is 752
+        // points against a card pitch of about 311. So the pass takes the
+        // deepest gap whose bottom edge falls well inside a card's rows - a
+        // page that continues, rather than a heading with nothing under it,
+        // which is the shape the review rejected.
+        final ratio = tester.view.devicePixelRatio;
+        final screenH = tester.view.physicalSize.height / ratio;
+        final shave = tester.view.physicalSize.width == 1080 ? 0.0 : 307 / ratio;
+        final window = screenH - shave;
+        double? target;
+        double? cut;
+        for (var i = cards.length - 1; i >= 0; i--) {
+          final top = cards[i][1];
+          if (top < 200) continue;
+          if (top > position.maxScrollExtent) continue;
+          final bottom = top + window;
+          // The bottom edge has to be inside a card, and far enough into it
+          // that what is cut is rows and not the heading.
+          final inside = cards.any((c) =>
+              c[0] <= bottom - 120 && c[1] >= bottom);
+          if (!inside) continue;
+          if (!cards.any((c) => c[0] >= top && c[1] <= bottom)) continue;
+          target = top;
+          cut = bottom;
+          break;
+        }
+        if (target == null) {
+          debugPrint('timeline_b: NO WINDOW on this pass - viewport $listH, '
+              'window $window, card edges ${cards.map((c) => c[1].round()).toList()} '
+              '- frame not written, because any frame here would cut a heading');
+        } else {
+          position.jumpTo(target.clamp(0.0, position.maxScrollExtent));
+          await tester.pump(const Duration(milliseconds: 500));
+          drain();
+          debugPrint('timeline_b: window opens at ${target.round()} and closes '
+              'at ${cut!.round()} pt of ${screenH.round()} - bottom '
+              '${(cut * ratio).round()} px');
+        }
       }
       // Only where the page actually scrolled: on the iPad pass the whole
       // timeline fits one screen, the drag moves nothing, and a second shot

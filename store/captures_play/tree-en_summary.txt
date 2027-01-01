@@ -64,7 +64,7 @@ RootWidget
                                                                                                                         Overlay
 root: AppScope
 error-widget: absent
-text: MOVING DAY: CHECKLIST & BOXES
+text: MOVING DAY
 text: Move summary
 text: Where the move stands, in one look.
 text: 20 boxes
@@ -78,13 +78,13 @@ text: 3 of 20 Delivered
 text: 24 of 89 Tasks done
 text: Next up
 text: O-04
-text: 2 Jan 2027
+text: 7 Jan 2027
 text: BA-01
-text: 3 Jan 2027
+text: 8 Jan 2027
 text: K-05
-text: 4 Jan 2027
+text: 9 Jan 2027
 text: B-03
-text: 5 Jan 2027
+text: 10 Jan 2027
 text: Room by room
 text: Living room
 text: 3 boxes

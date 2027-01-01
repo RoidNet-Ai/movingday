@@ -56,10 +56,22 @@ def shot(html, path, size):
            "--user-data-dir=" + profile,
            "--force-device-scale-factor=1",
            "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+           # Virtual time expiring is not the compositor finishing: a render
+           # taken before the last paint landed came back with a corner of
+           # unpainted canvas in another lane, and the same race can drop a line
+           # of text, which reads as a legitimate crop and survives every band
+           # check. The flag is frame-neutral.
+           "--run-all-compositor-stages-before-draw",
            "--virtual-time-budget=1500", "--screenshot=" + out_path,
            "file://" + os.path.abspath(hp)]
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        # A 3840x2560 canvas takes far longer to paint than a phone frame, and
+        # with the compositor flag the shot waits for every stage: the search
+        # graphic timed out at 180 s and failed a run whose captures were all
+        # present. The budget scales with the canvas rather than being one
+        # number that is too small for the largest page.
+        budget = 180 if size[0] * size[1] < 4_000_000 else 420
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=budget)
     except FileNotFoundError as exc:
         raise RuntimeError("render failed: %s is not on this machine (%s)" % (CHROME, exc))
     # Chrome can return 0 before the file has landed, and a runner's disk is
@@ -247,11 +259,72 @@ def frame(shot_cfg, lang, out, profile="apple"):
         phone_top = prof["cap_lo"] + max(0, prof["H"] - prof["cap_lo"] - card_h) // 2
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = shot_cfg["cap_en"] if lang == "en" else shot_cfg["cap_ar"]
+    geometry = {}
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile, phone_h=card_h,
-                               phone_top=phone_top)
+                               phone_top=phone_top, geometry=geometry)
     size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
-    return shot(html, out, size)
+    # The three numbers a card-fill check needs, written beside the frame by the
+    # code that laid the card out: the phone's top and height on the canvas, and
+    # the canvas height they are measured against. A card taller than the canvas
+    # cannot be seen by any pixel check - the ink runs across the cut - so the
+    # number is what makes that failure visible, and it has to come from here or
+    # it is a second opinion about the same geometry.
+    made = shot(html, out, size)
+    _write_sidecar(out, geometry, lang=lang, profile=profile, capture=capture,
+                   crop={"offset": offset or 0, "bottom": bottom or None,
+                         "src_h": _h, "src_w": _w})
+    return made
+
+
+def _write_sidecar(out, geometry, **facts):
+    """One JSON beside every frame, holding the geometry the frame was drawn with."""
+    import json
+    path = os.path.splitext(out)[0] + ".json"
+    body = dict(geometry)
+    body.update(facts)
+    body["frame"] = os.path.basename(out)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fh:
+        json.dump(body, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+
+
+def _check_tracked(root, out):
+    """Refuse a run whose frames are not the frames in the tree.
+
+    The composer writes to an ignored directory and the copies a reviewer opens
+    live under store/screenshots. Nothing compared the two, so the tree could
+    carry a frame from an older capture while the run's artifact was correct -
+    which is exactly what a review found by hashing what it opened. Every frame
+    and sidecar this run wrote has to be byte-identical to its tracked copy, or
+    the run fails and names the files.
+    """
+    import hashlib
+    tracked = os.path.join(root, "store", "screenshots")
+    if os.path.abspath(out) == os.path.abspath(tracked):
+        return
+    def digest(path):
+        with open(path, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    stale = []
+    for dirpath, _dirs, names in sorted(os.walk(out)):
+        rel = os.path.relpath(dirpath, out)
+        for n in sorted(names):
+            if not n.lower().endswith((".png", ".json")):
+                continue
+            src = os.path.join(dirpath, n)
+            dst = os.path.join(tracked, rel, n)
+            name = os.path.normpath(os.path.join(rel, n))
+            if not os.path.exists(dst):
+                stale.append(name + " (not in the tree)")
+            elif digest(src) != digest(dst):
+                stale.append(name + " (differs)")
+    if stale:
+        raise SystemExit(
+            "the frames this run composed are not the frames in the tree, so a "
+            "reviewer would open a stale picture - copy them from this run's "
+            "artifact and re-run: " + ", ".join(stale))
 
 
 def pick_lang(value, lang):
@@ -546,6 +619,23 @@ def main():
     print("  frame                          fill")
     for rel, pct in sorted(FILL_ROWS):
         print("  %-30s %5.1f" % (rel, pct))
+
+    _check_tracked(root, args.out)
+
+    # A frame with no sidecar is a frame no card-fill check can judge, and a
+    # check that cannot judge must not read as a pass. Name them and stop.
+    missing = []
+    for dirpath, _dirs, names in sorted(os.walk(args.out)):
+        if "graphics" in dirpath or "header" in dirpath or "search" in dirpath:
+            continue
+        for n in sorted(names):
+            if n.lower().endswith(".png") and not os.path.exists(
+                    os.path.join(dirpath, os.path.splitext(n)[0] + ".json")):
+                missing.append(os.path.relpath(os.path.join(dirpath, n), args.out))
+    if missing:
+        raise SystemExit(
+            "frame(s) with no geometry sidecar, so no card-fill check can judge "
+            "them and an unknown would read as a pass: " + ", ".join(missing))
 
     mpath = manifest.write(args.out, root)
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))

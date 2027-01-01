@@ -266,6 +266,43 @@ class _RootShellState extends State<RootShell> {
     }
   }
 
+  /// How far the bar's own type has to shrink for every label to sit inside one
+  /// slot on one line. 1.0 means every label already fits.
+  ///
+  /// This is the guard, not a font size: a label that is too long for its slot
+  /// is a layout defect that shows at the narrowest width the app still ships,
+  /// and it shows in whichever language has the longest word for a tab.
+  static double _navFitScale(
+      BuildContext context, List<String> labels, int slots) {
+    if (labels.isEmpty || slots <= 0) return 1;
+    final theme = Theme.of(context);
+    final style = theme.navigationBarTheme.labelTextStyle
+            ?.resolve(const <WidgetState>{}) ??
+        theme.textTheme.labelMedium;
+    final screen = MediaQuery.sizeOf(context).width;
+    final width = screen < _contentMaxWidth ? screen : _contentMaxWidth;
+    // The bar leaves a gap between slots; 0.88 of an even share is what a label
+    // can use without touching its neighbour.
+    final slot = width / slots * 0.88;
+    final direction = Directionality.of(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    var scale = 1.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final drawn = painter.width;
+      if (drawn > slot && drawn > 0) {
+        final need = slot / drawn;
+        if (need < scale) scale = need;
+      }
+    }
+    return scale;
+  }
+
   static String _label(String id, dynamic s) {
     switch (id) {
       case 'home':
@@ -297,7 +334,15 @@ class _RootShellState extends State<RootShell> {
     // destinations share 320 dp, and a label that cannot wrap pushes the row
     // past the screen edge. The bar keeps its own readable size and the rest of
     // the app follows the system scale untouched.
-    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15);
+    // A label wider than its slot is text drawn past the edge of the screen.
+    // At 360 dp the Arabic wall tab was exactly that, and a store frame was the
+    // only place it showed. The bar measures its own labels and shrinks its own
+    // type until each one sits inside its slot on one line, so a long label in
+    // any language shrinks instead of running off the card.
+    final labels = [for (final id in nav) _label(id, s)];
+    final fit = _navFitScale(context, labels, nav.length);
+    final scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: fit < 1.15 ? fit : 1.15);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: _onBack,

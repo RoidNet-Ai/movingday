@@ -41,8 +41,14 @@ jobs:
       # size, and a tablet frame must show the app laid out for a tablet - not a
       # phone screenshot blown up. The iPad pass is 2064x2752 at 2x, the 13-inch
       # portrait size App Store Connect asks for.
+      # The capture dirs are committed, so a run that fails part-way leaves the
+      # frames it did not write sitting at the old size and the compositor
+      # builds from them: the Arabic Play pass held a timeline_b at 1920 after
+      # the pass moved to 1900. Clear them first, so every capture in the tree
+      # was written by this run or is absent.
       capture_command: >-
-        flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
+        rm -rf store/captures store/captures_play store/captures_play_tall store/captures_ipad
+        && flutter test --dart-define=CAPTURE_MODE=true test/store_shots_test.dart
         && flutter test --dart-define=CAPTURE_MODE=true
         --dart-define=CAPTURE_SUBDIR=captures_play
         --dart-define=SHOT_SIZE=1080x1900 test/store_shots_test.dart

@@ -64,8 +64,6 @@ RootWidget
                                                                                                                         Overlay
 root: AppScope
 error-widget: absent
-text: Currency
-text: USD
 text: Your data
 text: Export CSV
 text: Export PDF

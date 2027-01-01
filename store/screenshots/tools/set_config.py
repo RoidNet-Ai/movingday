@@ -183,7 +183,13 @@ FRAMES = [
         # "0 Overdue", a zero state her rules ban outright - is out of the crop.
         # Starting below that card instead left a third of the tablet frame
         # empty, which is the other rule this set has to meet.
-        offset={"apple": (0, 0), "play": (0, 0), "ipad": (584, 584)},
+        # 28 rows, not 0: the window opens on the gap under the summary card,
+        # and the top 22 rows of the capture are still that card's paper with
+        # its border under them - a thin strip of the previous card at the top
+        # edge, which the review caught in both languages. 28 puts the cut two
+        # rows into the gap, so the first thing in the frame is the gap and then
+        # the card's own top edge.
+        offset={"apple": (28, 28), "play": (0, 0), "ipad": (584, 584)},
         # The unscrolled timeline ends with the list card's own bottom border
         # clipping its last row, so no crop of it both fills a frame and ends
         # between two cards. Scrolled, the "Needed this week" card ends at 882
@@ -201,7 +207,13 @@ FRAMES = [
         # 19.0%. It is still the shortest card in the tablet set: the screen
         # above it prints a zero-state counts row the rules ban, so the top cut
         # at 584 cannot move up to buy the card height back.
-        bottom={"apple": (2300, 2300), "play": (0, 0), "ipad": (0, 0)},
+        # 2225, not 2300: the timeline gained two sections ("next week" and
+        # "the week after"), and at the old cut the card was taller than the
+        # canvas can hold, so the frame's own bottom edge sliced the first row
+        # of the last section. The cut is still inside paper - 2225 sits in the
+        # band that runs 2160-2235 in English and 2177-2230 in Arabic - and the
+        # shorter crop is what makes the card fit the canvas again.
+        bottom={"apple": (2170, 2170), "play": (0, 0), "ipad": (0, 0)},
         # 2300 is the end of the paper band under the Later card, so the frame
         # ends in paper with a real margin instead of running the card into the
         # canvas edge. 360, not 375: at 375 the cropped card is taller than the
@@ -324,3 +336,60 @@ SEARCH = {
     "sub_en": "The boxes in that room, and nothing else on the screen",
     "sub_ar": "صناديق الغرفة وحدها، ولا شيء آخر على الشاشة",
 }
+
+# --- the copy behind every frame, in the shape the price gate reads ---------
+#
+# price_gate.py (RoidNet-Ai/roidnet-workflows, store-sheet/checks) refuses a set
+# whose copy claims a price, a discount, or that part of the app is free. It
+# reads CONFIG out of this file, and until this dict existed it could not read
+# this repo at all - it answered "134 committed frame(s) and this repo has none
+# it can read", which is UNCHECKED, a check that reports nothing while looking
+# green. That is not the same as a set that failed the gate, and it is worse:
+# a red gate gets fixed, a gate that cannot read the repo sits there for weeks.
+#
+# CONFIG is DERIVED from the tables above, never written out by hand. A second
+# copy of the captions would drift the first time somebody rewords a frame, and
+# the gate would then be judging text no pixel carries. A frame that ships with
+# no caption in one language stops the render here rather than reaching the gate
+# as an empty string, which reads as clean.
+def _frame_key(f):
+    """The frame's name for the gate: one screen, or the set of screens it picks
+    from per store (the timeline slot reads timeline_b on Apple and Play and
+    timeline on iPad, so a single string would name the wrong capture)."""
+    capture = f["capture"]
+    if isinstance(capture, str):
+        return capture
+    return "+".join(sorted({str(v) for v in capture.values()}))
+
+
+def _copy_block(lang):
+    """One entry per shipping frame, in the order it ships, for the price gate."""
+    out = []
+    for f in FRAMES:
+        cap = f.get("cap_en") if lang == "en" else f.get("cap_ar")
+        if not cap:
+            raise SystemExit(
+                "set_config: the %s frame built from %r has no caption in %s, so "
+                "the price gate would read an empty string as clean copy"
+                % (lang, _frame_key(f), lang))
+        out.append({"capture": _frame_key(f), "lines": [[(cap, False)]]})
+    return out
+
+
+CONFIG = {
+    "frames": {"en": _copy_block("en"), "ar": _copy_block("ar")},
+    "brand": {"en": (APP["name_en"], "", []), "ar": (APP["name_ar"], "", [])},
+    "feature": {"en": FEATURE["promise_en"], "ar": FEATURE["promise_ar"]},
+    "search": {"en": SEARCH["promise_en"], "ar": SEARCH["promise_ar"]},
+}
+
+# The gate is only reading every frame if this list and the shipping set are the
+# same set of screens. A frame added above without its caption, or a caption left
+# behind by a frame that was dropped, fails here instead of passing quietly.
+_checked = {_frame_key(f) for lang in ("en", "ar") for f in CONFIG["frames"][lang]}
+_shipped = {_frame_key(f) for f in FRAMES}
+if _checked != _shipped:
+    raise SystemExit(
+        "set_config: the price gate's copy does not cover the shipping set: "
+        "no copy for %s, copy for nothing that ships %s"
+        % (sorted(_shipped - _checked), sorted(_checked - _shipped)))

@@ -1,0 +1,17 @@
+{
+ "canvas_h": 2752,
+ "canvas_w": 2064,
+ "cap": 2240,
+ "capture": "timeline",
+ "crop": {
+  "bottom": null,
+  "offset": 584,
+  "src_h": 2168,
+  "src_w": 2064
+ },
+ "frame": "06.png",
+ "lang": "ar",
+ "phone_h": 1639,
+ "phone_top": 560,
+ "profile": "ipad"
+}

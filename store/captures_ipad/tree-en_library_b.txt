@@ -65,33 +65,33 @@ RootWidget
 root: AppScope
 error-widget: absent
 text: Six weeks out
-text: Do this by 3 Dec 2026
+text: Do this by 8 Dec 2026
 text: The move is decided by what you do before you pack a single box.
 text: 6 of 18 steps
 text: Packing without chaos
-text: Do this by 24 Dec 2026
+text: Do this by 29 Dec 2026
 text: Pack one room at a time and finish it before opening the next.
 text: 3 of 9 steps
 text: Moving day
-text: Do this by 14 Jan 2027
+text: Do this by 19 Jan 2027
 text: The day is logistics, not packing. Everything is already in a box.
 text: 1 of 10 steps
 text: The first week
-text: Do this by 21 Jan 2027
+text: Do this by 26 Jan 2027
 text: Unpack in the order you actually live, not the order you packed.
 text: 3 of 8 steps
 text: Room by room packing order
-text: Do this by 31 Dec 2026
+text: Do this by 5 Jan 2027
 text: Six rooms, what to pack first, and the things that must not ride on the van.
 text: 3 of 18 steps
 text: What the van will not take
-text: Do this by 4 Jan 2027
+text: Do this by 9 Jan 2027
 text: Movers refuse by law and by insurance. Knowing this a week early avoids a skip on the last day.
 text: 2 of 5 steps
 text: The address change list
-text: Do this by 17 Dec 2026
+text: Do this by 22 Dec 2026
 text: Eight places to tell, in the order that hurts least if one is missed.
 text: 3 of 13 steps
 text: The week the boxes move
-text: Do this by 7 Jan 2027
+text: Do this by 12 Jan 2027
 text: A dated order that survives a late van, a lost key or a rainy morning.
