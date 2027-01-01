@@ -1,9 +1,9 @@
 {
   "app": "Moving Day",
-  "built_at": "2027-01-01T02:32:39+00:00",
+  "built_at": "2027-01-01T03:02:03+00:00",
   "head": "6676fbd",
   "head_short": "6676fbd",
-  "repo_head": "d2ce890b0ae67839a23d6d7f11f56264b4298e13",
+  "repo_head": "01cbff617b1be66989346b80937ad6dec70d89ec",
   "captures_commit": "6676fbd",
   "captures_dir": "store/captures",
   "frame_count": 62,
@@ -305,8 +305,8 @@
       "bottom": 0,
       "capture_file": "en_summary.png",
       "capture_sha256": "2443f36cf604bf8d4ed340692fa52f1f3e512da8cd483ec8956869c8741f36d2",
-      "sha256": "1a5f781561fb16c146914c121bcafb17ca4b5573ec4339b67755fd068ebaac1a",
-      "bytes": 1143703
+      "sha256": "9d62203933f14357a7e82e33409783a8ca632bec3c4f990bc7c03684aea7e247",
+      "bytes": 1161218
     },
     {
       "file": "app-store-ipad/en/06.png",
@@ -425,8 +425,8 @@
       "bottom": 0,
       "capture_file": "ar_summary.png",
       "capture_sha256": "a65c39f9c1a3e68089629fa5daeccc4dbbe14c0d7271af60d63b59b356a2bbfb",
-      "sha256": "daf8acbf496ca54ebb9753debc6924e57dcab1404a6ecec987b89152d1bfe6a7",
-      "bytes": 1127428
+      "sha256": "9cc37bd79da02d1a0ede0a922062123a55b8baf52ba0a22e77690d2a5da7341c",
+      "bytes": 1142258
     },
     {
       "file": "app-store-ipad/ar/06.png",

@@ -102,4 +102,8 @@ text: الحمام
 text: صندوقان
 text: المكتب
 text: المخزن
+text: وصلت بالفعل
+text: K-01
+text: K-02
+text: L-01
 text: وصل

@@ -102,4 +102,8 @@ text: Bathroom
 text: 2 boxes
 text: Office
 text: Storage
+text: Already here
+text: K-01
+text: K-02
+text: L-01
 text: Delivered
