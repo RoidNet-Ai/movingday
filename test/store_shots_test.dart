@@ -37,6 +37,7 @@ import 'package:movingday/ui/record_editor.dart';
 import 'package:movingday/ui/records_page.dart';
 import 'package:movingday/ui/settings_page.dart';
 import 'package:movingday/ui/signature_page.dart';
+import 'package:movingday/ui/widgets.dart';
 import 'package:movingday/ui/summary_page.dart';
 
 // Play is shot as its own pass: a frame must show the app laid out for a
@@ -824,22 +825,42 @@ void main() {
             await tester.pump();
           }
         }
-        final listViewport = tester.getTopLeft(find.byType(ListView).first).dy;
-        final rowTop = tester.getTopLeft(find.text('K-05')).dy;
-        position.jumpTo((position.pixels + (rowTop - listViewport))
-            .clamp(0.0, position.maxScrollExtent));
-        await tester.pump(const Duration(milliseconds: 500));
-        drain();
-      }
-      // On the 9:16 pass the list viewport is short enough that the aligned
-      // window always ends inside a row: the app clips whatever straddles its
-      // own viewport edge, and a frame cut from that capture shows a row sliced
-      // through its glyphs with the card's paper under it. Scrolling the list to
-      // its end puts the last row above the viewport edge with the page's own
-      // paper below it, so the capture contains no sliced row at all.
-      if (position.maxScrollExtent > 100 &&
-          tester.view.physicalSize.width == 1080) {
-        position.jumpTo(position.maxScrollExtent);
+        // A row is not a card. Aligning K-05 to the top put the top of the
+        // frame in the middle of the "This week" card: the card above it was
+        // cut away above the frame and the card's own title and first rows
+        // were gone. The window is placed on the page's own card edges
+        // instead: its top is the top of a section card, and its bottom falls
+        // in the gap between two cards. Both edges then land on the page's
+        // paper and no card is cut at either end.
+        final listTop = tester.getTopLeft(find.byType(ListView).first).dy;
+        final listBottom = tester.getBottomLeft(find.byType(ListView).first).dy;
+        final viewport = listBottom - listTop;
+        final pixels = position.pixels;
+        final cards = find.byType(SectionCard).evaluate().map((e) {
+          final box = e.renderObject as RenderBox;
+          final top = box.localToGlobal(Offset.zero).dy - listTop + pixels;
+          return (top: top, bottom: top + box.size.height);
+        }).toList()
+          ..sort((a, b) => a.top.compareTo(b.top));
+        double? target;
+        for (final card in cards) {
+          // Deep enough that the frame is about the timeline and not the
+          // page's own introduction, and scrollable to.
+          if (card.top < 600 || card.top > position.maxScrollExtent) continue;
+          final bottomEdge = card.top + viewport;
+          final straddles = cards.any(
+              (c) => c.top < bottomEdge - 1 && c.bottom > bottomEdge + 1);
+          if (!straddles) {
+            target = card.top;
+            break;
+          }
+        }
+        if (target == null) {
+          debugPrint('timeline_b: no window opens and closes on a card edge '
+              '(${cards.length} cards, viewport $viewport)');
+        }
+        position.jumpTo(
+            (target ?? pixels).clamp(0.0, position.maxScrollExtent));
         await tester.pump(const Duration(milliseconds: 500));
         drain();
       }
