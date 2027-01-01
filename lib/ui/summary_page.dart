@@ -65,6 +65,16 @@ class SummaryPage extends StatelessWidget {
           option.id,
     ];
 
+    // The boxes that have already arrived. The page counts them at the top and
+    // then never names one, so on a tablet the page ends with empty paper under
+    // a number nobody can act on. A list of what is already in is the thing you
+    // check against the van when one box is missing.
+    final arrived = boxes
+        .where((b) => '${b['status'] ?? ''}'.trim() == 'delivered')
+        .toList()
+      ..sort((a, b) => '${a[c.spec.record.titleField] ?? ''}'
+          .compareTo('${b[c.spec.record.titleField] ?? ''}'));
+
     // The next boxes to move, in date order, undelivered first.
     final upcoming = boxes
         .where((b) => '${b['status'] ?? ''}'.trim() != 'delivered')
@@ -242,6 +252,41 @@ class SummaryPage extends StatelessWidget {
                                     ?.copyWith(color: p.inkSoft),
                               ),
                             ],
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+          if (wide && arrived.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: s.t('deliveredBoxes'),
+              child: Column(
+                children: [
+                  for (final box in arrived)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${box[c.spec.record.titleField] ?? ''}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            optionLabel(
+                                roomField, '${box[roomField] ?? ''}'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: p.inkSoft),
                           ),
                         ],
                       ),
