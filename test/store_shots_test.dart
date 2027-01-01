@@ -81,12 +81,29 @@ Map<String, Object?> _box(String id, String label, String room, String status,
 // One house, halfway through a move: three rooms packed, one van already
 // unloaded, two boxes still open because they hold what the week needs.
 // The day the set is shot, and the day every seeded date is measured from.
-// A set shot against a clock fixed months ago ships dates that have already
-// passed: the frame then reads "14 days to move" beside a box that was due last
-// week, which is a mistake in the picture even when the app is right.
-final DateTime kShotBase = DateTime.now();
+//
+// A constant, not DateTime.now(). Seeded from today, every date in the set moves
+// one day per day: two runs a day apart differ in forty of sixty-two frames, a
+// reviewer diffing two commits cannot tell the calendar from the code, and the
+// committed set can never be reproduced. Seeded from a constant that is never
+// re-shot, the other defect appears - dates that have already passed, so a frame
+// reads "six days to move" beside a box that was due last week.
+//
+// Both are answered by keeping the base constant AND putting every seeded date
+// well ahead of it, so a base that has aged a little still shows a move that has
+// not happened yet. kShotStaleDays below fails the capture once the base is
+// older than the window, so the set cannot quietly age into the second defect.
+final DateTime kShotBase = DateTime(2027, 1, 5);
 
-String _d(int days) => isoDate(kShotBase.add(Duration(days: days)));
+/// How far ahead of the base every seeded date sits. At least this much, so a
+/// base up to [kShotStaleDays] behind the real today still reads as the future.
+const int kShotAhead = 34;
+
+/// The guard's window. Past this the capture fails and the set is re-shot: the
+/// number is a calendar commitment, not a code one.
+const int kShotStaleDays = 30;
+
+String _d(int days) => isoDate(kShotBase.add(Duration(days: kShotAhead + days)));
 
 final _recordsEn = [
   _box('r1', 'K-01', 'kitchen', 'delivered', _d(6), false,
@@ -321,6 +338,19 @@ Future<void> _expand(WidgetTester tester, int index) async {
 }
 
 void main() {
+  // The base is a constant, so the set is reproducible; this is what keeps it
+  // from aging into the defect the constant would otherwise cause. Past the
+  // window the capture job fails with one line instead of shipping dates that
+  // have passed.
+  test('the capture base is inside its window', () {
+    if (!_captureMode) return;
+    final int age = DateTime.now().difference(kShotBase).inDays;
+    expect(age, lessThanOrEqualTo(kShotStaleDays),
+        reason: 'capture base is stale: kShotBase is $age days behind today, '
+            'past the $kShotStaleDays-day window. Move kShotBase forward and '
+            're-shoot the set.');
+  });
+
   setUpAll(() async {
     if (!_captureMode) {
       // A plain `flutter test` must never write into tracked store art.
@@ -384,7 +414,8 @@ void main() {
       // counted down 14 days to a move the rest of the set said was not planned
       // yet. A review is right to read that as a broken app: the screens are of
       // one household, on one day.
-      await controller.setMoveDate(kShotBase.add(const Duration(days: 14)));
+      await controller.setMoveDate(
+          kShotBase.add(const Duration(days: kShotAhead + 14)));
 
       // Framework assertions raised while a screen is drawn are drained: this
       // file writes pictures, it does not police the app.
