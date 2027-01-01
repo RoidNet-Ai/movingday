@@ -30,7 +30,13 @@ class ExtraPage extends StatelessWidget {
 
     final overdue = <Map<String, dynamic>>[];
     final thisWeek = <Map<String, dynamic>>[];
-    final later = <Map<String, dynamic>>[];
+    // Later is split by week. One "later" section meant a move six weeks out put
+    // every row in it, so the page had a single section, nothing to scroll and
+    // no sense of the range before the move - which is the one thing a timeline
+    // is for.
+    final laterNext = <Map<String, dynamic>>[];
+    final laterAfter = <Map<String, dynamic>>[];
+    final laterRest = <Map<String, dynamic>>[];
     final undated = <Map<String, dynamic>>[];
     var delivered = 0;
 
@@ -47,7 +53,14 @@ class ExtraPage extends StatelessWidget {
       } else if (!day.isAfter(week)) {
         thisWeek.add(r);
       } else {
-        later.add(r);
+        switch (laterWeekBucket(day, today)) {
+          case 0:
+            laterNext.add(r);
+          case 1:
+            laterAfter.add(r);
+          default:
+            laterRest.add(r);
+        }
       }
     }
 
@@ -187,7 +200,9 @@ class ExtraPage extends StatelessWidget {
               const SizedBox(height: 16),
               bucket(s.t('tlOverdue'), overdue),
               bucket(s.t('tlThisWeek'), thisWeek),
-              bucket(s.t('tlLater'), later),
+              bucket(s.t('tlNextWeek'), laterNext),
+              bucket(s.t('tlWeekAfter'), laterAfter),
+              bucket(s.t('tlLater'), laterRest),
               bucket(s.t('tlNoDate'), undated),
             ],
           ],
@@ -195,6 +210,20 @@ class ExtraPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Which of the later sections a row belongs to: 0 for the week after this one,
+/// 1 for the week after that, 2 for everything further out.
+///
+/// This is the whole of the horizon fix, in one place a test can call: before
+/// it, every row past today+7 landed in the same section whatever its date.
+int laterWeekBucket(DateTime day, DateTime today) {
+  final days = DateTime(day.year, day.month, day.day)
+      .difference(DateTime(today.year, today.month, today.day))
+      .inDays;
+  if (days <= 14) return 0;
+  if (days <= 21) return 1;
+  return 2;
 }
 
 String _dateLine(
