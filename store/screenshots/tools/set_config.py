@@ -207,7 +207,7 @@ FRAMES = [
         # of the last section. The cut is still inside paper - 2225 sits in the
         # band that runs 2160-2235 in English and 2177-2230 in Arabic - and the
         # shorter crop is what makes the card fit the canvas again.
-        bottom={"apple": (2225, 2225), "play": (0, 0), "ipad": (0, 0)},
+        bottom={"apple": (2170, 2170), "play": (0, 0), "ipad": (0, 0)},
         # 2300 is the end of the paper band under the Later card, so the frame
         # ends in paper with a real margin instead of running the card into the
         # canvas edge. 360, not 375: at 375 the cropped card is taller than the
